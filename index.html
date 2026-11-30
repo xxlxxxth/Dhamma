@@ -6,7 +6,7 @@
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#a85a0c">
+<meta name="theme-color" content="#8f4a08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
    LAYOUT: single centred column, max 760px, one screen per step */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf8f2,#17130f);--card:light-dark(#ffffff,#221c16);--ink:light-dark(#2a2118,#f1e9dd);
---soft:light-dark(#6b5c4b,#c6b8a5);--line:light-dark(#e4dacb,#3a3128);--acc:light-dark(#a85a0c,#e7a04e);
+--soft:light-dark(#6b5c4b,#c6b8a5);--line:light-dark(#e4dacb,#3a3128);--acc:light-dark(#8f4a08,#e7a04e);
 --accbg:light-dark(#fbefdf,#3a2a18);--ok:light-dark(#1d6b3a,#6fd09a);--okbg:light-dark(#e6f5ec,#123222);
 --no:light-dark(#a3271c,#ff8f84);--nobg:light-dark(#fbe9e7,#3b1714);--onacc:light-dark(#ffffff,#1a120a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -422,6 +422,7 @@ function setupInstall(){
   const snooze = store.get('inst_snooze', 0);
   if (Date.now() < snooze) return;
   const isAndroid = DEV.android, isIOS = DEV.ios, inApp = DEV.inApp;
+  if (!isAndroid && !isIOS) return;
   const shareIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
   const show = (html, onBind) => {
     let box = document.getElementById('inst'); if (!box) { box = document.createElement('div'); box.id = 'inst'; document.body.appendChild(box); }
