@@ -27,7 +27,7 @@ Questions with `"k":"think"` are "connect and think" questions (tag ဆက်စ
 
 ## Progress
 - B.A Part (1) မိလိန္ဒပဉှာ: Part 1 (pp. 1–20) done — 14 questions (2 thinking), 4 lessons.
-- B.A Part 2 (pp. 21–46) done — 15 questions (4 thinking), 7 flashcards. Next: Part 3 starts p. 46 (PDF p. 55).
+- B.A Part 2 (pp. 21–46, 15 q) and Part 3 (pp. 46–75, 18 q) done. 19 flashcards. Next: Part 4 starts p. 76 (PDF p. 85).
 - Diploma Level (3): COMPLETE — Ch 1 (20 q), Ch 2 (21 q), Ch 3 (22 q, 5 lessons), Ch 4 Ratana Sutta pp. 101–174 (26 q), Ch 5 Ānanda pp. 175–209 (19 q). 58 flashcards.
   Lessons are a trial on L3 Ch 3 and B.A Part 1 — waiting for user feedback before adding to other chapters.
 - Level 3 old exam 1385 (17-12-2023): all 10 answers done.
