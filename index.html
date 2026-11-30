@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ဓမ္မ လေ့ကျင့်ခန်း</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, patient, like a kind teacher; nothing flashy, readers over 40
+   IDEA: a palm-leaf study card: one question at a time on a quiet page
+   PICTURE: the question card itself, large, with big answer buttons
+   COLOUR and TYPE: warm white, deep brown ink, saffron accent; Noto Sans Myanmar 21px, line-height 2
+   LAYOUT: single centred column, max 760px, one screen per step */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#17130f);--card:light-dark(#ffffff,#221c16);--ink:light-dark(#2a2118,#f1e9dd);
+--soft:light-dark(#6b5c4b,#c6b8a5);--line:light-dark(#e4dacb,#3a3128);--acc:light-dark(#a85a0c,#e7a04e);
+--accbg:light-dark(#fbefdf,#3a2a18);--ok:light-dark(#1d6b3a,#6fd09a);--okbg:light-dark(#e6f5ec,#123222);
+--no:light-dark(#a3271c,#ff8f84);--nobg:light-dark(#fbe9e7,#3b1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:30px;line-height:1.7;margin:8px 0 4px;font-weight:700}
+h2{font-size:25px;line-height:1.8;margin:4px 0 12px;font-weight:700}
+.lead{color:var(--soft);margin:0 0 24px;font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 16px;min-height:64px}
+.card:hover{border-color:var(--acc)}
+.card b{display:block;font-size:23px;line-height:1.8}
+.card span{display:block;color:var(--soft);font-size:18px;line-height:1.8}
+.card .tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:17px;margin-top:6px}
+.back{background:none;border:0;color:var(--acc);font-size:19px;padding:8px 0;min-height:44px;margin-bottom:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--soft);font-size:18px;flex-wrap:wrap}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 22px}
+.track i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.q{font-size:23px;line-height:2.05;font-weight:600;margin:0 0 22px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;min-height:64px;line-height:1.95}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .k{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700;font-size:19px;line-height:1;margin-top:4px}
+.opt.wrong{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.opt.wrong .k{background:var(--no);color:#fff}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.msg{border-radius:14px;padding:14px 18px;margin:6px 0 16px;font-size:20px}
+.msg.no{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
+.msg.ok{background:var(--okbg);border:2px solid var(--ok)}
+.msg.ok strong{color:var(--ok);display:block;font-size:22px}
+.msg .pg{display:inline-block;margin-top:6px;color:var(--soft);font-size:17px}
+.hint{background:var(--accbg);border-radius:14px;padding:12px 18px;margin:0 0 16px;font-size:19px}
+.btn{display:block;width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:14px;font-size:22px;font-weight:700;min-height:60px;margin:8px 0 12px}
+:root[data-theme=dark] .btn{color:#1a120a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#1a120a}}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600}
+.score{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px 18px;margin:0 0 20px}
+.score .big{font-size:52px;line-height:1.5;font-weight:700;color:var(--acc)}
+.note{color:var(--soft);font-size:17px;text-align:center;margin-top:28px;line-height:1.8}
+@media (max-width:600px){body{font-size:20px}.q{font-size:22px}h1{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const DATA = [{"id": "ba1", "level": "B.A Part (1)", "book": "မိလိန္ဒပဉှာ", "chapters": [{"id": "ba1-c1", "title": "အပိုင်း (၁)", "sub": "မိလိန္ဒမင်းနှင့် ရှင်နာဂသေနတို့၏ အချေအတင်ပြောဆိုချက်များ", "pages": "စာ ၁–၂၀", "qs": [{"p": "မြန်မာနိုင်ငံ ပဉ္စမ၊ ဆဋ္ဌ သင်္ဂါယနာ တင်တဲ့အခါ ခုဒ္ဒကနိကာယ် ကျမ်းစာရင်းထဲ ထပ်ထည့်လိုက်တဲ့ ကျမ်းသုံးကျမ်းက ဘာတွေလဲ။", "o": ["ဓမ္မပဒ၊ ဇာတက၊ အပဒါန", "နေတ္တိ၊ ပေဋကောပဒေသ၊ မိလိန္ဒပဉှာ", "ဝိသုဒ္ဓိမဂ်၊ အဘိဓမ္မတ္ထသင်္ဂဟ၊ မိလိန္ဒပဉှာ", "ထေရဂါထာ၊ ထေရီဂါထာ၊ ဗုဒ္ဓဝံသ"], "a": 1, "e": "\"မြန်မာနိုင်ငံ ပဉ္စမသင်္ဂါယနာနဲ့ ဆဋ္ဌသင်္ဂါယနာ တင်တဲ့အခါမှာ ခုဒ္ဒကနိကာယ် ကျမ်းစာရင်းမှာ နေတ္တိ၊ ပေဋကောပဒေသ၊ မိလိန္ဒပဉှာ သုံးကျမ်းကို ထပ်ထည့်လိုက်တယ်။\"", "pg": "စာ ၂"}, {"p": "သုံးကျမ်း ထပ်ထည့်ပြီးနောက် ခုဒ္ဒကနိကာယ် ကျမ်းပေါင်း ဘယ်နှစ်ကျမ်း ဖြစ်လာသလဲ။", "o": ["(၁၅) ကျမ်း", "(၁၆) ကျမ်း", "(၁၈) ကျမ်း", "(၁၉) ကျမ်း"], "a": 2, "e": "မူလစာရင်းမှာ မိလိန္ဒပဉှာ မပါ (၁၅)ကျမ်းသာ ရှိခဲ့တယ်။ သုံးကျမ်း ထပ်ထည့်တော့ \"ခုဒ္ဒကနိကာယ်ကျမ်းဟာ ဝိနည်း၊ အဘိဓမ္မာအပြင် (၁၈)ကျမ်း ဖြစ်လာတယ်။\"", "pg": "စာ ၂–၃"}, {"p": "\"အချေအတင်\" ဆိုတဲ့ စကားရဲ့ အဓိပ္ပာယ်က ဘာလဲ။", "o": ["နှစ်ဦးစလုံး သဘောတူညီချက်ကို ဖော်ပြခြင်း", "တစ်ဖက်က အပြစ်တင်လိုက်တာကို တစ်ဖက်က ချေပပြောဆိုခြင်း", "ဆရာက တပည့်ကို တရားဟောခြင်း", "စာပေကို ရွတ်ဆိုသင်ကြားခြင်း"], "a": 1, "e": "\"အချေအတင်\" ဆိုသည်မှာ တစ်ဖက်က အပြစ်တင်လိုက်တာကို တစ်ဖက်က ချေပပြောဆိုခြင်း ဖြစ်တယ်။ Debate လို့လည်း၊ Dialogue လို့လည်း ပြောလို့ရတယ်။", "pg": "စာ ၃–၄"}, {"p": "ဤကျမ်းအရ မိလိန္ဒပဉှာမှာ ပါတဲ့ \"ပဉှာ\" (မေးခွန်း) တွေဟာ ဘယ်လို မေးခွန်းမျိုးလဲ။", "o": ["ရိုးရိုး မေးခွန်းထုတ်တဲ့ မေးခွန်းမျိုး", "စာမေးပွဲအတွက် မေးခွန်းမျိုး", "ပြစ်တင်ပြောဆိုတဲ့ မေးခွန်းမျိုး", "ဆုတောင်းချက် မေးခွန်းမျိုး"], "a": 2, "e": "\"အဲဒီ မေးခွန်းထုတ်တာ ရိုးရိုးမေးခွန်းထုတ်တာမျိုး မဟုတ်ဘူး။ ပြစ်တင်ပြောဆိုတဲ့ မေးခွန်းတွေ ဖြစ်တယ်။\" ရှင်နာဂသေနက အကြောင်းအကျိုး ဖော်ပြပြီး ဖြေရှင်းပေးခဲ့တယ်။", "pg": "စာ ၄"}, {"p": "မြတ်စွာဘုရား ဗျာဒိတ်ပေးတော်မူချက်အရ မိလိန္ဒမင်းနဲ့ ရှင်နာဂသေနတို့ဟာ ပရိနိဗ္ဗာန်စံပြီး နှစ်ပေါင်း ဘယ်လောက်ကျော်မှာ ပေါ်ပေါက်လာမလဲ။", "o": ["(၁၀၀) ကျော်", "(၂၃၆) ကျော်", "(၅၀၀) ကျော်", "(၁၀၀၀) ကျော်"], "a": 2, "h": "ရှင်မဟာဗုဒ္ဓဃောသ ပေါ်တာက သာသနာနှစ် (၁၀၀၀) မှာပါ။", "e": "ဘုရားပရိနိဗ္ဗာန်စံပြီး နောက် နှစ်ပေါင်း (၅၀၀)ကျော်တဲ့အခါမှာ ပေါ်ပေါက်ကြလိမ့်မယ်လို့ ဗျာဒိတ်ပေးခဲ့တယ်။", "pg": "စာ ၆"}, {"p": "မိလိန္ဒမင်းကြီး ထီးနန်းစိုးစံနေတဲ့ မြို့က ဘယ်မြို့လဲ။", "o": ["သာဝတ္ထိမြို့", "ရာဇဂြိုဟ်မြို့", "သာဂလမြို့", "ပါဋလိပုတ်မြို့"], "a": 2, "e": "မိလိန္ဒမင်းကြီးဟာ ယောနကတိုင်း၊ သာဂလမြို့မှာ ထီးနန်းစိုးစံပြီး နေတယ်။", "pg": "စာ ၆"}, {"p": "ပညာရှိပုံ သုံးမျိုးထဲက \"မေဓာဝီ\" ဆိုတာ ဘာကို ဆိုလိုသလဲ။", "o": ["အရာရာမှာ စဉ်းစားဉာဏ်နဲ့ လုပ်တတ်ခြင်း", "ကျွမ်းကျင်ထက်မြက်ခြင်း", "လျှင်လျှင်မြန်မြန် သိနိုင်စွမ်းရှိတဲ့ ပညာ", "စာအများကြီး ကျက်မှတ်ထားခြင်း"], "a": 2, "e": "ပဏ္ဍိတ = အရာရာမှာ စဉ်းစားဉာဏ်နဲ့ လုပ်တတ်တယ်။ ဗျတ္တ = ကျွမ်းကျင်တယ်၊ ထက်မြက်တယ်။ မေဓာဝီ = လျှင်လျှင်မြန်မြန် သိနိုင်စွမ်းရှိတဲ့ ပညာရှိတယ်။", "pg": "စာ ၇"}, {"p": "မိလိန္ဒမင်းကြီး သင်ယူတတ်မြောက်ထားတဲ့ ကျမ်းပေါင်း ဘယ်နှစ်ကျမ်းလဲ။", "o": ["(၁၂) ကျမ်း", "(၁၅) ကျမ်း", "(၁၈) ကျမ်း", "(၁၉) ကျမ်း"], "a": 3, "e": "\"ဗဟူနိစဿ သတ္ထာနိ ဥဂ္ဂဟိတာနိ ဟောန္တိ\" အရ သုတိ (ဗေဒကျမ်း) မှ ဗုဒ္ဓဝစန (ပိဋကသုံးပုံ) အထိ ကျမ်းပေါင်း (၁၉)ကျမ်းကို သင်ယူတတ်မြောက်ထားတယ်။", "pg": "စာ ၈–၉"}, {"p": "ပူရဏကဿပက \"မြေကြီးက လောကကို စောင့်ရှောက်တယ်\" လို့ ဖြေတဲ့အခါ မိလိန္ဒမင်းကြီး ဘယ်လို ပြန်မေးသလဲ။", "o": ["မြေကြီး ဘယ်လောက် ကျယ်သလဲ", "သတ္တဝါတွေ သေပြီး အဝီစိငရဲ (မြေကြီးအောက်) ရောက်သွားကြတာကို မြေကြီးက ဘာလို့ မစောင့်ရှောက်တာလဲ", "မြေကြီးကို ဘယ်သူ ဖန်ဆင်းသလဲ", "မြေကြီးနဲ့ ရေ ဘယ်ဟာ ပိုအရေးကြီးသလဲ"], "a": 1, "e": "\"ယဒိ ပထဝီ လောကံ ပါလေတိ ... အထ ကသ္မာ အဝီစိနိရယံ ဂစ္ဆန္တာ သတ္တာ ပထဝိံ အတိက္ကမိတွာ ဂစ္ဆန္တိ\" — သတ္တဝါတွေ မြေကြီးအောက် ရောက်သွားတာကို မြေကြီးက ဘာလို့ မစောင့်ရှောက်တာလဲလို့ ပြန်မေးတော့ ပူရဏကဿပ နှုတ်ပိတ်သွားတယ်။", "pg": "စာ ၁၂–၁၃"}, {"p": "မက္ခလိဂေါသာလရဲ့ အယူအဆက ဘာလဲ။", "o": ["ကုသိုလ်ကံ အကုသိုလ်ကံ မရှိ၊ ဒီဘဝ မင်းမျိုးဖြစ်ရင် နောက်ဘဝလည်း မင်းမျိုးပဲ ဖြစ်မယ်", "ကံ၏ အကျိုးကြောင့် ဘဝ ပြောင်းလဲတတ်တယ်", "မြေကြီးက လောကကို စောင့်ရှောက်တယ်", "ပညာရှိမှ နိဗ္ဗာန်ရောက်မယ်"], "a": 0, "e": "မက္ခလိက ကုသိုလ်ကံ အကုသိုလ်ကံ မရှိ၊ အကျိုးတရားလည်း မရှိ၊ မင်းမျိုး ပုဏ္ဏားမျိုး စသည် ဒီဘဝ ဘာမျိုးဖြစ်ရင် နောက်ဘဝလည်း အဲဒီမျိုးပဲ ဖြစ်မယ်လို့ ယူတယ်။ မိလိန္ဒမင်းကြီးက \"ဒီဘဝ လက်ပြတ်တဲ့လူလည်း နောင်ဘဝ လက်ပြတ်ကြီး ဖြစ်မှာလား\" လို့ ပြန်မေးတော့ မပြောနိုင်ဘဲ ပါးစပ်ပိတ်သွားတယ်။", "pg": "စာ ၁၄"}, {"p": "အာယုပါလမထေရ်ကြီး နေတဲ့ ကျောင်းတိုက်ကြီး (ပရိဝုဏ်) ရဲ့ နာမည်က ဘာလဲ။", "o": ["ဇေတဝန် ကျောင်းတိုက်", "ရက္ခိတ ကုန်းပြင်", "သင်္ချေယျ ပရိဝုဏ်", "ဝေဠုဝန် ကျောင်း"], "a": 2, "e": "အာယုပါလမထေရ်ကြီးက သင်္ချေယျ ပရိဝုဏ်ကြီးထဲမှာ နေတယ် (စာ ၁၆)။ ပရိဝုဏ်ဆိုတာ ကျောင်းပေါင်းများစွာ စုထားတဲ့နေရာ၊ ကျောင်းတိုက်ကြီး။ ရက္ခိတဆိုတာကတော့ ဟိမဝန္တာတောင်ပေါ်က ရဟန္တာတွေ နေထိုင်ကြတဲ့ ကုန်းပြင် ဖြစ်တယ် (စာ ၁၅)။", "pg": "စာ ၁၅–၁၆"}, {"p": "အာယုပါလမထေရ်ကြီးရဲ့ အဖြေအရ ရဟန်းဝတ်ခြင်းရဲ့ အမြတ်ဆုံး အကျိုးက ဘာလဲ။", "o": ["လူများ၏ လှူဒါန်းမှုကို ရခြင်း", "အရဟတ္တဖိုလ်", "နတ်ပြည် ရောက်ခြင်း", "ပိဋကတ်သုံးပုံ တတ်မြောက်ခြင်း"], "a": 1, "e": "ဓမ္မစရိယ၊ သမစရိယ ကျင့်သုံးဖို့ ရဟန်းဝတ်တာ ဖြစ်ပြီး အမြတ်ဆုံး အကျိုးက အရဟတ္တဖိုလ်ပဲ။", "pg": "စာ ၁၇"}]}]}, {"id": "l3", "level": "Diploma Level (3)", "book": "Level (3) ပြဋ္ဌာန်းစာအုပ်", "chapters": [{"id": "l3-c1", "title": "အခန်း (၁)", "sub": "သူတော်ကောင်းတို့၏ စိတ်နေသဘောထား", "pages": "စာ ၁–၃၃", "qs": [{"p": "\"သူတော်ကောင်း\" ဆိုတဲ့ စကားကို ပါဠိဘာသာမှာ ဘယ်လို ခေါ်သလဲ။", "o": ["ပဏ္ဍိတ", "သပ္ပုရိသ", "ဗာလ", "မေဓာဝီ"], "a": 1, "e": "\"သူတော်ကောင်း\" ဆိုတဲ့စကားလုံးကို ပါဠိဘာသာမှာ \"သပ္ပုရိသ\" လို့ ခေါ်တယ်။ \"သန္တော ပုရိသော သပ္ပုရိသော\" — ငြိမ်သက်အေးချမ်းသောသူ။", "pg": "စာ ၁"}, {"p": "လူတစ်ယောက်ကို \"လူကောင်း\" လို့ ပြောတဲ့အခါ \"ကောင်းတယ်\" ဆိုတာ ဘာကို ရည်ညွှန်းသလဲ။", "o": ["ပညာအရည်အချင်း", "ငွေကြေး ပြည့်စုံမှု", "အကျင့်စာရိတ္တပိုင်း", "ရုပ်ရည် ခံ့ညားမှု"], "a": 2, "e": "\"တော်တယ်\" ဆိုတာ ပညာအရည်အချင်းကိုပြောတာ။ \"ကောင်းတယ်\" ဆိုတာ အကျင့်စာရိတ္တပိုင်းဆိုင်ရာကိုပြောတာ။", "pg": "စာ ၁"}, {"p": "\"သီလမေဝ သုတာ သေယျော\" အရ ဘာက ပိုပြီး ချီးမွမ်းထိုက်သလဲ။", "o": ["အကြားအမြင်ပညာက သီလထက် ပိုချီးမွမ်းထိုက်တယ်", "ကိုယ်ကျင့်သီလက အကြားအမြင်ပညာထက် ပိုချီးမွမ်းထိုက်တယ်", "ဒါနက သီလထက် ပိုချီးမွမ်းထိုက်တယ်", "နှစ်ခုစလုံး အတူတူပဲ"], "a": 1, "e": "\"သီလမေဝ သုတာ သေယျော — ကိုယ်ကျင့်သီလက အကြားအမြင်ပညာထက် ပိုပြီးချီးမွမ်းထိုက်တယ်\" လို့ဆိုတယ်။ သို့သော် သီလနဲ့ ပညာ နှစ်မျိုးလုံး ရှိမှ အလွန်တန်ဖိုးရှိတယ်။", "pg": "စာ ၂"}, {"p": "ဤကျမ်းအရ အဆင့်အမြင့်ဆုံး သူတော်ကောင်းဆိုတာ ဘယ်သူတွေလဲ။", "o": ["ဘုရား၊ ရဟန္တာ", "သိကြားမင်း၊ နတ်များ", "မိဘနှင့် ဆရာသမား", "စာပေတတ်ကျွမ်းသူများ"], "a": 0, "e": "\"အဆင့်အမြင့်ဆုံး သူတော်ကောင်းဆိုတာကတော့ ဘုရား၊ ရဟန္တာသာဖြစ်တယ်။\" အခြေခံအားဖြင့် သီလနဲ့ပညာရှိသူကို သူတော်ကောင်းလို့ ပြောရတယ်။", "pg": "စာ ၃"}, {"p": "အခြေခံသူတော်ကောင်းရဲ့ သီလဆိုတာ ဘာကို ကျင့်သုံးခြင်းလဲ။", "o": ["ဒေသနာ (၁၀)ပါး", "သုစရိုက်တရား (၁၀)ပါး", "ပါရမီ (၁၀)ပါး", "မင်္ဂလာ (၃၈)ပါး"], "a": 1, "e": "\"ဒီနေရာမှာ သီလဆိုတာ သုစရိုက်တရား(၁၀)ပါးကို ကျင့်သုံးခြင်းပဲ။ သုစရိုက်တရား ကျင့်သုံးတဲ့သူကို လူကောင်းလို့ ပြောရမယ်။\"", "pg": "စာ ၃"}, {"p": "တာဝတိံသနတ်တွေ သတ်မှတ်တဲ့ သူတော်ကောင်းရဲ့ အရည်အသွေး (၇)ရပ်ကို လူ့ဘဝတုန်းက ကျင့်သုံးခဲ့သူက ဘယ်သူလဲ။", "o": ["ဗြဟ္မာမင်း", "သိကြားမင်း", "မိလိန္ဒမင်း", "ဘူရိဒတ္တ နဂါးမင်း"], "a": 1, "e": "တာဝတိံသနတ်တွေ သတ်မှတ်တဲ့ အရည်အသွေး (၇)ရပ်က နတ်တို့ရဲ့ခေါင်းဆောင် သိကြားမင်းကိုယ်တိုင် လူ့ဘဝတုန်းက ကျင့်သုံးခဲ့တဲ့ ကျင့်ဝတ်တွေ ဖြစ်တယ်။", "pg": "စာ ၃–၄"}, {"p": "\"ဖရုသဝါစာ\" ဆိုတာ ဘယ်လို စကားမျိုးလဲ။", "o": ["အတင်းအဖျင်းစကား", "မုသားစကား", "ကြမ်းတမ်းတဲ့စကား", "အကျိုးမဲ့ ပြောပြောင်ကြောင်စကား"], "a": 2, "e": "\"ကြမ်းတမ်းတဲ့စကားမျိုးကို ဖရုသဝါစာ လို့ခေါ်တယ်။\" သူတော်ကောင်းဟာ ယဉ်ယဉ်ကျေးကျေး၊ သိမ်သိမ်မွေ့မွေ့ ပြောတတ်တယ်။", "pg": "စာ ၅"}, {"p": "\"ဘိန္နာနံ သန္ဓာတာ\" ဆိုတာ ဘာကို ဆိုလိုသလဲ။", "o": ["စိတ်ဝမ်းကွဲနေတဲ့သူတွေကို စေ့စပ်ပေးတယ်", "သူများအကြောင်း အတင်းအဖျင်းပြောတယ်", "မိဘကို လုပ်ကိုင်ကျွေးမွေးတယ်", "လူကြီးများကို လေးစားတယ်"], "a": 0, "e": "သူတော်ကောင်းဟာ အတင်းအဖျင်း မပြောဘူး။ \"ဘိန္နာနံ သန္ဓာတာ — စိတ်ဝမ်းကွဲနေတဲ့ သူတွေကို စေ့စပ်ပေးတယ်၊ ညီညွတ်အောင် လုပ်ပေးတယ်။\"", "pg": "စာ ၆"}, {"p": "မစ္ဆရိယ (၅)မျိုးထဲမှာ အဆိုးဆုံးက ဘာလဲ။", "o": ["အာဝါသမစ္ဆရိယ", "လာဘမစ္ဆရိယ", "ဝဏ္ဏမစ္ဆရိယ", "ဓမ္မမစ္ဆရိယ"], "a": 3, "e": "မစ္ဆရိယ (၅)မျိုး = အာဝါသ၊ ကုလ၊ လာဘ၊ ဝဏ္ဏ၊ ဓမ္မ။ \"အဲဒီထဲက ဓမ္မမစ္ဆရိယဟာ အဆိုးဆုံးပဲ။\" ကိုယ်သိတဲ့တရား သူများသိသွားရင် ကိုယ့်တန်ဖိုး ကျသွားမှာဆိုပြီး ဝန်တိုတာ။", "pg": "စာ ၈"}, {"p": "မစ္ဆရိယတရားဟာ ဘယ်တရားနဲ့ ယှဉ်တွဲလာသလဲ။", "o": ["လောဘနဲ့ တွဲတယ်", "ဒေါသနဲ့ တွဲတယ်", "မောဟနဲ့သာ တွဲတယ်", "ဘယ်တရားနဲ့မှ မတွဲဘူး"], "a": 1, "h": "ကိုယ်ကြီးပွားသလို သူများကို မကြီးပွားစေချင်တဲ့ စိတ်မျိုးပါ။", "e": "\"မစ္ဆရိယတရားဟာ ဘာနဲ့ယှဉ်တွဲလာလဲဆိုတော့ ဒေါသနှင့် ယှဉ်တွဲလာတာ။ လောဘနှင့် မတွဲဘူး။\" နှမြောတယ်လို့ လောဘနှင့်တွဲတယ်လို့ ထင်ကြတယ်၊ မဟုတ်ဘူး။", "pg": "စာ ၈"}, {"p": "မစ္ဆရိယတရားကို ဖယ်ရှားနိုင်တဲ့ တရားက ဘာလဲ။", "o": ["စာဂ — စွန့်ကြဲမှု၊ စွန့်လွတ်မှု", "သမထ — စိတ်တည်ငြိမ်မှု", "သစ္စာ — မှန်ကန်သောစကား", "ခန္တီ — သည်းခံမှု"], "a": 0, "e": "\"ဒီ မစ္ဆရိယတရား ဖယ်ရှားနိုင်ဖို့ရှိရင် ဘာတရား ထွန်းကားတုန်းဆိုတော့ စာဂ — စွန့်ကြဲမှု၊ စွန့်လွတ်မှု။\"", "pg": "စာ ၉–၁၀"}, {"p": "ရဟန်းတော်တစ်ပါး သစ်ပင်ခုတ်တဲ့အခါ သားလေးရဲ့ လက်မောင်းကို ခုတ်မိသွားပေမယ့် ဒေါသကို ထိန်းသိမ်းနိုင်ခဲ့သူက ဘယ်သူလဲ။", "o": ["ရဟန်းတော်ကိုယ်တိုင်", "ရုက္ခစိုးနတ်", "သိကြားမင်း", "ကျောင်းဒါယကာ"], "a": 1, "e": "ရုက္ခစိုးနတ်က ရဟန်းကို သတ်မယ်လို့ စိတ်ဖြစ်ပေမယ့် ဒေါသကို ပြန်ထိန်းလိုက်တယ်။ မြတ်စွာဘုရားက \"ကိုယ့်ဒေါသကို ကိုယ်ထိန်းနိုင်တဲ့သူဟာ တကယ့် ရထားထိန်းအစစ်ပဲ\" လို့ ချီးမွမ်းတယ်။", "pg": "စာ ၁၁–၁၃"}, {"p": "သီလကို အသက်ထက်တန်ဖိုးထားလို့ အလမ္ပာယ်သမား ဖမ်းတာကို မခုခံဘဲ ခံလိုက်သူက ဘယ်သူလဲ။", "o": ["ဘူရိဒတ္တ နဂါးမင်း", "စမရီ သားကောင်", "ရုက္ခစိုးနတ်", "အရှင်ပုဏ္ဏ"], "a": 0, "e": "ဇာတ်တော်ကြီးဆယ်ဘွဲ့ထဲက \"ဘူရိဒတ္တ\" နဂါးမင်းကြီးဟာ ဥပုသ်သီလဆောက်တည်တဲ့အခါ \"ငါ့အသက်ကို လာသတ်ချင် သတ်ပါစေ၊ ငါ့ကိုယ်ကျင့်တရားကတော့ မပျက်စေရဘူး\" လို့ အဓိဋ္ဌာန်ပြီး အလမ္ပာယ်သမား ဖမ်းတာကို မျက်စိမှိတ်ပြီး ခံလိုက်တယ်။", "pg": "စာ ၁၆"}, {"p": "မီးရထားမောင်းသမား (engine driver) ဟာ ခြေထောက်တစ်ဖက် ဖြတ်လိုက်ရတဲ့အခါ ဘယ်လိုပြောသလဲ။", "o": ["ငါ့ဘဝ ပျက်ပြီ", "ဒီတစ်ခါ ဖိနပ်တစ်ဖက်ပဲ ဝယ်ရတော့မယ်၊ တစ်ဖက်ဖိုးငွေ သက်သာသွားပြီ", "မီးရထားကုမ္ပဏီကို တရားစွဲမယ်", "ဘာမှ မပြောဘဲ ငိုကြွေးခဲ့တယ်"], "a": 1, "e": "\"သူငယ်ချင်းတို့ရေ၊ အရင်က ငါ ဖိနပ်နှစ်ဖက်ဝယ်ရတယ်၊ ဒီတစ်ခါ ငါ ဖိနပ်တစ်ဖက်ပဲ ဝယ်ရတော့မယ်၊ တစ်ဖက်ဖိုးငွေသက်သာသွားပြီ\"။ အကောင်းဘက်ကနေ ရှုမြင်တတ်တဲ့ (optimism) ပုံပင်ဖြစ်တယ်။", "pg": "စာ ၁၇–၁၈"}, {"p": "\"နန္ဒီ ဒုက္ခဿ မူလံ\" အရ ဒုက္ခရဲ့ အမြစ်က ဘာလဲ။", "o": ["ဒေါသ", "နန္ဒီ — နှစ်သက်စွဲလမ်းတဲ့ တဏှာရာဂ", "မစ္ဆရိယ", "အရောဂါ ဘယန္တရာယ်"], "a": 1, "e": "\"နန္ဒီ ဒုက္ခဿ မူလံ — နှစ်သက်စွဲလမ်းတဲ့ တဏှာရာဂသည် ဒုက္ခဖြစ်စေတဲ့ အကြောင်းရင်း။\" ဒါကြောင့် နန္ဒီကို မဖြစ်စေနဲ့လို့ မြတ်စွာဘုရားက ဆုံးမခဲ့တယ်။", "pg": "စာ ၂၁"}, {"p": "အရှင်ပုဏ္ဏ မြတ်စွာဘုရားရဲ့ ဩဝါဒကို ခံယူပြီး သွားရောက်နေထိုင်ခဲ့တဲ့ အရပ်က ဘယ်အရပ်လဲ။", "o": ["သာဂလ", "သုနာပရန္တ", "ရာဇဂြိုဟ်", "ဟိမဝန္တာ"], "a": 1, "e": "ပုဏ္ဏောဝါဒသုတ်မှာ မှတ်တမ်းတင်ထားတယ်။ အရှင်ပုဏ္ဏက \"သုနာပရန္တဆိုတဲ့ အရပ်ဒေသကို သွားနေပါ့မယ်\" လို့ လျှောက်တယ်။ လူကြမ်းတွေ လူဆိုးတွေ များတဲ့ အရပ်ဖြစ်ပေမယ့် စိတ်မဆိုးဘဲ ခံနိုင်မယ်လို့ ဖြေခဲ့တယ်။", "pg": "စာ ၂၅–၂၇"}, {"p": "သီလကို အသက်ထက်တန်ဖိုးထားရမယ့် သူတော်ကောင်းရဲ့ စိတ်နေသဘောထားကို ဥပမာပေးထားတဲ့ သတ္တဝါက ဘာလဲ။", "o": ["နဂါး", "စမရီ သားကောင် (မြီးဆံကို သေသည်အထိ စောင့်ရှောက်)", "ဆင်", "ခြင်္သေ့"], "a": 1, "e": "\"စမရီ သားကောင်ဟာ မြီးဆံအတွက် အသက်အသေခံသလို ကိုယ်ကျင့်တရားအတွက် အသက်အသေခံရဲ့တဲ့ စိတ်နေသဘောထားဟာ သူတော်ကောင်းရဲ့ စိတ်နေသဘောထား။\"", "pg": "စာ ၃၂"}]}]}];
+const app = document.getElementById('app');
+const MY = '၀၁၂၃၄၅၆၇၈၉';
+const my = n => String(n).replace(/\d/g, d => MY[d]);
+const KEYS = ['က','ခ','ဂ','ဃ'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st = {};
+
+function home(){
+  st = {};
+  app.innerHTML = `<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1>
+  <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် ထပ်ရွေးလို့ရပါတယ်။</p>
+  ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
+  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။</p>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+  scrollTo(0,0);
+}
+
+function level(li){
+  const L = DATA[li];
+  app.innerHTML = `<button class="back" id="bk">‹ အဆင့်များသို့</button>
+  <h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}</p>
+  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span></button>`).join('')}
+  <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>`;
+  document.getElementById('bk').onclick = home;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>start(li,+b.dataset.c));
+  scrollTo(0,0);
+}
+
+function start(li,ci,only){
+  const qs = DATA[li].chapters[ci].qs;
+  const order = only || qs.map((_,i)=>i);
+  st = {li,ci,order,pos:0,first:0,missed:[],tried:new Set(),done:false};
+  show();
+}
+
+function show(){
+  const C = DATA[st.li].chapters[st.ci];
+  const qi = st.order[st.pos], Q = C.qs[qi], n = st.order.length;
+  app.innerHTML = `<button class="back" id="bk">‹ အခန်းများသို့</button>
+  <div class="bar"><span>${esc(C.title)} — ${esc(C.sub)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
+  <div class="track"><i style="width:${(st.pos)/n*100}%"></i></div>
+  <p class="q">${esc(Q.p)}</p>
+  <div id="opts">${Q.o.map((t,i)=>`<button class="opt" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(t)}</span></button>`).join('')}</div>
+  <div id="fb"></div>`;
+  document.getElementById('bk').onclick = ()=>level(st.li);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  scrollTo(0,0);
+}
+
+function pick(i){
+  const C = DATA[st.li].chapters[st.ci];
+  const qi = st.order[st.pos], Q = C.qs[qi];
+  const btn = app.querySelector(`.opt[data-i="${i}"]`);
+  const fb = document.getElementById('fb');
+  if(i !== Q.a){
+    st.tried.add(qi);
+    btn.classList.add('wrong'); btn.disabled = true;
+    btn.querySelector('.k').textContent = '✗';
+    fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
+    return;
+  }
+  if(!st.tried.has(qi)) st.first++; else st.missed.push(qi);
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; if(+b.dataset.i!==Q.a && !b.classList.contains('wrong')) b.classList.add('dim'); });
+  btn.classList.add('right'); btn.querySelector('.k').textContent = '✓';
+  const last = st.pos === st.order.length-1;
+  fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div>
+  <button class="btn" id="nx">${last?'ရလဒ် ကြည့်မည်':'နောက်မေးခွန်း ›'}</button>`;
+  const nx = document.getElementById('nx');
+  nx.onclick = ()=>{ if(last) result(); else { st.pos++; show(); } };
+  nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+
+function result(){
+  const C = DATA[st.li].chapters[st.ci], n = st.order.length;
+  app.innerHTML = `<button class="back" id="bk">‹ အခန်းများသို့</button>
+  <h2>${esc(C.title)} — ပြီးဆုံးပါပြီ</h2>
+  <div class="score"><div>ပထမအကြိမ်တည်းနဲ့ မှန်တာ</div><div class="big">${my(st.first)} / ${my(n)}</div>
+  <div>${st.first===n?'အားလုံး မှန်ပါတယ်။ သာဓု ... သာဓု ... သာဓု':'မှားခဲ့တဲ့ မေးခွန်းတွေကို ထပ်လေ့ကျင့်နိုင်ပါတယ်။'}</div></div>
+  ${st.missed.length?`<button class="btn" id="rm">မှားခဲ့တဲ့ မေးခွန်း ${my(st.missed.length)} ခုကို ထပ်ဖြေမည်</button>`:''}
+  <button class="btn alt" id="ra">အစကနေ ပြန်ဖြေမည်</button>
+  <button class="btn alt" id="bc">အခန်းများသို့ ပြန်သွားမည်</button>`;
+  document.getElementById('bk').onclick = ()=>level(st.li);
+  document.getElementById('bc').onclick = ()=>level(st.li);
+  document.getElementById('ra').onclick = ()=>start(st.li,st.ci);
+  const rm = document.getElementById('rm');
+  if(rm) rm.onclick = ()=>start(st.li,st.ci,st.missed.slice());
+  scrollTo(0,0);
+}
+
+home();
+}
+</script>
+</body>
+</html>
