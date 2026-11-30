@@ -20,9 +20,15 @@ Glossary item: `[term, meaning, page, chapter]`. Exam question: `{q, ch, a: [ans
 4. Where the book does not state an exam answer word for word, say so in `warn`.
 5. Audience is over 40: large text, simple Burmese, big buttons, no tech jargon.
 
+## Lessons (beginners)
+Chapters can have `lessons`: `{t, pages, cards:[[text,page]], checks:[question], game:{type:'tf'|'match'|'order', ...}}`.
+tf items: `[statement, true/false, explanation, page]`; match: `pairs:[[left,right]]`; order: `items` in correct order.
+Questions with `"k":"think"` are "connect and think" questions (tag ဆက်စပ်စဉ်းစား) — still answered only from the book.
+
 ## Progress
-- B.A Part (1) မိလိန္ဒပဉှာ: Part 1 (pp. 1–20) done — 12 questions.
-- Diploma Level (3): Ch 1 (pp. 1–33, 17 q), Ch 2 (pp. 34–65, 18 q), Ch 3 (pp. 66–99, 19 q) done. 36 flashcards.
+- B.A Part (1) မိလိန္ဒပဉှာ: Part 1 (pp. 1–20) done — 14 questions (2 thinking), 4 lessons.
+- Diploma Level (3): Ch 1 (pp. 1–33, 20 q), Ch 2 (pp. 34–65, 21 q), Ch 3 (pp. 66–99, 22 q, 5 lessons) done. 36 flashcards.
+  Lessons are a trial on L3 Ch 3 and B.A Part 1 — waiting for user feedback before adding to other chapters.
   Next: Ch 4 Ratana Sutta (pp. 100–174, three parts), Ch 5 Ānanda's vipassanā (pp. 175–).
 - Level 3 old exam 1385 (17-12-2023): answers Q1–6 done; Q7–8 need Ch 4, Q9–10 need Ch 5.
 - Diploma Level (1): two old exam papers received, not started.

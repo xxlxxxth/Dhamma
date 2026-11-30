@@ -176,6 +176,26 @@ body.hasinst main{padding-bottom:260px}
 .ph .num{position:absolute;width:26px;height:26px;border-radius:50%;background:#d85a30;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .sh{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}
 .ph .sh{width:14px;height:14px}
+.tk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.lcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;font-size:1.02rem;line-height:2}
+.lcard .pg{display:block}
+.steps{display:flex;gap:6px;margin:4px 0 16px}.steps i{flex:1;height:8px;border-radius:5px;background:var(--line)}.steps i.on{background:var(--acc)}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px;min-height:64px}
+.lrow .no{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700}
+.lrow.dn .no{background:var(--ok);color:var(--onok)}
+.lrow small{display:block;color:var(--soft);font-size:.8rem}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mb{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:60px;padding:8px;font-size:.92rem;font-weight:600;line-height:1.7}
+.mb.sel{border-color:var(--acc);background:var(--accbg)}
+.mb.dn{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.mb.bad{border-color:var(--no);background:var(--nobg)}
+.ord{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.ord span{flex:1;font-weight:600;font-size:.95rem}
+.ord button{width:52px;height:52px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:1.1rem;font-weight:700}
+.ord.ok{border-color:var(--ok);background:var(--okbg)}
+.tf{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.tf p{margin:0 0 10px;font-weight:600}
+.tf .row button{min-height:56px}
 @media (prefers-reduced-motion:reduce){.track i{transition:none}.flash{transition:none}.flash.nudge{animation:none}}
 </style>
 </head>
@@ -227,10 +247,12 @@ function home(){
   app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
   <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
+  ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်း ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
   <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
   document.getElementById('hlp').onclick = () => help();
+  const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
 }
 
@@ -244,12 +266,12 @@ function level(li){
   ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
   ${(L.glossary||[]).length?`<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် ${my(L.glossary.length)} ခု</span></button>`:''}
   <div class="sec">အခန်းအလိုက် လေ့ကျင့်ရန်</div>
-  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${bestTag(c.id,c.qs.length)}</button>`).join('')}
+  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}</button>`).join('')}
   ${(L.exams||[]).length?`<div class="sec">မေးခွန်းဟောင်းများ</div>`+L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span></button>`).join(''):''}
   <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>`;
   const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
   const fc = document.getElementById('fc'); if (fc) fc.onclick = () => flash(li);
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const c = L.chapters[+b.dataset.c]; begin(li, pool(li,[+b.dataset.c]), c.title, c.id); });
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const ci = +b.dataset.c, c = L.chapters[ci]; if (c.lessons) chapter(li, ci); else begin(li, pool(li,[ci]), c.title, c.id); });
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exam(li,+b.dataset.x));
   scrollTo(0,0);
 }
@@ -295,7 +317,7 @@ function show(){
   backBtn('ထွက်မည်', ()=>level(st.li));
   app.innerHTML = `<div class="bar"><span>${esc(st.title)}${st.bestId?'':' · '+esc(C.title)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
   <div class="track"><i style="width:${st.pos/n*100}%"></i></div>
-  <p class="q">${esc(Q.p)}</p>
+  ${Q.k==='think'?'<span class="tk">ဆက်စပ်စဉ်းစား</span>':''}<p class="q">${esc(Q.p)}</p>
   <div>${it.order.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${KEYS[k]}</span><span>${esc(Q.o[oi])}</span></button>`).join('')}</div>
   <div id="fb"></div>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o, b));
@@ -556,6 +578,108 @@ function help(kind){
   document.getElementById('hb').onclick = home;
   scrollTo(0,0);
 }
+
+function chapter(li, ci){
+  const L = DATA[li], C = L.chapters[ci];
+  backBtn('အခန်းများသို့', ()=>level(li));
+  app.innerHTML = `<h1>${esc(C.title)}</h1><p class="lead">${esc(C.sub)} · ${esc(C.pages)}</p>
+  <div class="sec" style="margin-top:0;border:0;padding-top:0">(၁) သင်ခန်းစာများ — အစကနေ လေ့လာရန်</div>
+  ${C.lessons.map((ls,i)=>{ const dn = store.get('les_'+C.id+'_'+i,false); return `<button class="lrow ${dn?'dn':''}" data-i="${i}"><span class="no">${dn?'✓':my(i+1)}</span><span><b>${esc(ls.t)}</b><small>${esc(ls.pages)}</small></span></button>`; }).join('')}
+  <div class="sec">(၂) စာမေးပွဲ — သိပြီးသူများ စမ်းသပ်ရန်</div>
+  <button class="btn" id="qz">မေးခွန်း ${my(C.qs.length)} ပုဒ် ဖြေမည်</button>${bestTag(C.id,C.qs.length)}`;
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lesson(li,ci,+b.dataset.i));
+  document.getElementById('qz').onclick = () => begin(li, pool(li,[ci]), C.title, C.id);
+  scrollTo(0,0);
+}
+
+function lesson(li, ci, i){
+  const L = DATA[li], C = L.chapters[ci], LS = C.lessons[i];
+  store.set('resume', { l: L.id, c: C.id, i });
+  const phases = ['read', ...LS.checks.map((_,k)=>'c'+k), 'game', 'done'];
+  let ph = 0;
+  backBtn('သင်ခန်းစာများသို့', ()=>chapter(li,ci));
+  const head = () => `<div class="bar"><span>${esc(C.title)} · သင်ခန်း ${my(i+1)}</span><span>${esc(LS.pages)}</span></div>
+    <div class="steps">${phases.slice(0,-1).map((_,k)=>`<i class="${k<=ph?'on':''}"></i>`).join('')}</div>`;
+  const next = () => { ph++; draw(); };
+  const draw = () => {
+    const p = phases[ph];
+    if (p === 'read') {
+      app.innerHTML = head() + `<h2>${esc(LS.t)}</h2>${LS.cards.map(c=>`<div class="lcard">${esc(c[0])}<span class="pg">(${esc(c[1])})</span></div>`).join('')}<button class="btn" id="nx">နားလည်ပြီ — စစ်ကြည့်မည် ›</button>`;
+      document.getElementById('nx').onclick = next;
+    } else if (p[0] === 'c') {
+      const Q = LS.checks[+p.slice(1)], ord = shuffle(Q.o.map((_,k)=>k));
+      app.innerHTML = head() + `${Q.k==='think'?'<span class="tk">ဆက်စပ်စဉ်းစား</span>':'<span class="tk">ချက်ချင်း စစ်ကြည့်ရအောင်</span>'}<p class="q">${esc(Q.p)}</p>
+        ${ord.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${KEYS[k]}</span><span>${esc(Q.o[oi])}</span></button>`).join('')}<div id="fb"></div>`;
+      app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const oi = +b.dataset.o, fb = document.getElementById('fb');
+        if (oi !== Q.a) { b.classList.add('wrong'); b.disabled = true; b.querySelector('.k').textContent='✗'; fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>`; return; }
+        app.querySelectorAll('.opt').forEach(x=>{ x.disabled = true; if (+x.dataset.o!==Q.a && !x.classList.contains('wrong')) x.classList.add('dim'); });
+        b.classList.add('right'); b.querySelector('.k').textContent='✓';
+        fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div><button class="btn" id="nx">ဆက်သွားမည် ›</button>`;
+        document.getElementById('nx').onclick = next;
+      });
+    } else if (p === 'game') {
+      app.innerHTML = head() + `<span class="tk">ကစားရင်း မှတ်မယ်</span><p class="q">${esc(LS.game.prompt)}</p><div id="gm"></div><div id="fb"></div>`;
+      GAMES[LS.game.type](LS.game, document.getElementById('gm'), () => {
+        document.getElementById('fb').innerHTML = `<div class="msg ok"><strong>✓ အားလုံး မှန်ပါတယ်</strong>${LS.game.pg?`<span class="pg">(${esc(LS.game.pg)})</span>`:''}</div><button class="btn" id="nx">သင်ခန်း ပြီးဆုံးမည် ›</button>`;
+        document.getElementById('nx').onclick = next;
+      });
+    } else {
+      store.set('les_'+C.id+'_'+i, true);
+      const nextI = i+1 < C.lessons.length ? i+1 : null;
+      store.set('resume', nextI!=null ? { l: L.id, c: C.id, i: nextI } : null);
+      app.innerHTML = `<div class="score"><div class="big" style="color:var(--ok)">✓</div><h2>သင်ခန်း ${my(i+1)} ပြီးပါပြီ</h2><div>${esc(LS.t)}</div></div>
+        ${nextI!=null?`<button class="btn" id="nl">နောက်သင်ခန်း — ${esc(C.lessons[nextI].t)} ›</button>`:`<button class="btn" id="qz">သင်ခန်းစာ အားလုံး ပြီးပါပြီ — စာမေးပွဲ ဖြေမည် ›</button>`}
+        <button class="btn alt" id="bc">သင်ခန်းစာများသို့</button>`;
+      const nl = document.getElementById('nl'); if (nl) nl.onclick = () => lesson(li, ci, nextI);
+      const qz = document.getElementById('qz'); if (qz) qz.onclick = () => begin(li, pool(li,[ci]), C.title, C.id);
+      document.getElementById('bc').onclick = () => chapter(li, ci);
+    }
+    scrollTo(0,0);
+  };
+  draw();
+}
+
+const GAMES = {
+  tf(g, el, done){
+    let left = g.items.length;
+    el.innerHTML = g.items.map((it,k)=>`<div class="tf" id="tf${k}"><p>${esc(it[0])}</p><div class="row"><button class="btn alt" data-k="${k}" data-v="1">✓ မှန်</button><button class="btn alt" data-k="${k}" data-v="0">✗ မှား</button></div><div class="fbk"></div></div>`).join('');
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      const k = +b.dataset.k, it = g.items[k], box = document.getElementById('tf'+k), ok = (b.dataset.v==='1') === it[1];
+      if (box.dataset.done) return;
+      if (!ok) { b.classList.add('bad'); b.style.borderColor='var(--no)'; box.querySelector('.fbk').innerHTML = `<div class="msg no">ထပ်စဉ်းစားကြည့်ပါ။</div>`; return; }
+      box.dataset.done = 1; box.style.borderColor='var(--ok)'; box.style.background='var(--okbg)';
+      box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      box.querySelector('.fbk').innerHTML = `<div style="font-size:.88rem">${it[1]?'✓ မှန်ပါတယ်':'✗ မှားပါတယ်'} — ${esc(it[2])} <span class="pg">(${esc(it[3])})</span></div>`;
+      if (--left === 0) done();
+    });
+  },
+  match(g, el, done){
+    const R = shuffle(g.pairs.map((_,k)=>k)); let sel = null, left = g.pairs.length;
+    el.innerHTML = `<p class="note" style="text-align:start;margin:0 0 10px">ဘယ်ဘက်က တစ်ခု၊ ညာဘက်က တစ်ခု နှိပ်ပြီး တွဲပါ။</p><div class="mgrid">${g.pairs.map((p,k)=>`<button class="mb" data-l="${k}">${esc(p[0])}</button><button class="mb" data-r="${R[k]}">${esc(g.pairs[R[k]][1])}</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ if (b.classList.contains('dn')) return; el.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel = +b.dataset.l; });
+    el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+      if (sel===null || b.classList.contains('dn')) return;
+      const lb = el.querySelector(`[data-l="${sel}"]`);
+      if (+b.dataset.r === sel) { lb.classList.remove('sel'); lb.classList.add('dn'); b.classList.add('dn'); lb.disabled = b.disabled = true; sel = null; if (--left===0) done(); }
+      else { b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'), 800); }
+    });
+  },
+  order(g, el, done){
+    let cur = shuffle(g.items.map((_,k)=>k)); if (cur.every((v,k)=>v===k) && cur.length>1) cur.reverse();
+    const draw = () => {
+      el.innerHTML = `<p class="note" style="text-align:start;margin:0 0 10px">▲ ▼ ခလုတ်နဲ့ အပေါ်/အောက် ရွှေ့ပြီး အစဉ်လိုက် စီပါ။</p>${cur.map((v,k)=>`<div class="ord" id="o${k}"><span>${my(k+1)}။ ${esc(g.items[v])}</span><button data-u="${k}" aria-label="အပေါ်ရွှေ့" ${k?'':'disabled'}>▲</button><button data-d="${k}" aria-label="အောက်ရွှေ့" ${k<cur.length-1?'':'disabled'}>▼</button></div>`).join('')}<button class="btn" id="ck">စစ်ကြည့်မည်</button><div id="om"></div>`;
+      el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.u; [cur[k-1],cur[k]]=[cur[k],cur[k-1]]; draw(); });
+      el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.d; [cur[k+1],cur[k]]=[cur[k],cur[k+1]]; draw(); });
+      document.getElementById('ck').onclick = () => {
+        let right = 0; cur.forEach((v,k)=>{ if (v===k) { right++; document.getElementById('o'+k).classList.add('ok'); } });
+        if (right === cur.length) { el.querySelectorAll('button').forEach(b=>b.disabled=true); done(); }
+        else document.getElementById('om').innerHTML = `<div class="msg no">${my(right)} / ${my(cur.length)} နေရာ မှန်ပါတယ်။ အစိမ်းရောင် မဟုတ်တာတွေကို ထပ်ရွှေ့ကြည့်ပါ။</div>`;
+      };
+    };
+    draw();
+  }
+};
 
 function exam(li,xi){
   const L = DATA[li], X = L.exams[xi];
