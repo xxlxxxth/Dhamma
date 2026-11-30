@@ -27,11 +27,18 @@ Questions with `"k":"think"` are "connect and think" questions (tag ဆက်စ
 
 ## Progress
 - B.A Part (1) မိလိန္ဒပဉှာ: Part 1 (pp. 1–20) done — 14 questions (2 thinking), 4 lessons.
-- Diploma Level (3): Ch 1 (pp. 1–33, 20 q), Ch 2 (pp. 34–65, 21 q), Ch 3 (pp. 66–99, 22 q, 5 lessons) done. 36 flashcards.
+- Diploma Level (3): COMPLETE — Ch 1 (20 q), Ch 2 (21 q), Ch 3 (22 q, 5 lessons), Ch 4 Ratana Sutta pp. 101–174 (26 q), Ch 5 Ānanda pp. 175–209 (19 q). 58 flashcards.
   Lessons are a trial on L3 Ch 3 and B.A Part 1 — waiting for user feedback before adding to other chapters.
-  Next: Ch 4 Ratana Sutta (pp. 100–174, three parts), Ch 5 Ānanda's vipassanā (pp. 175–).
-- Level 3 old exam 1385 (17-12-2023): answers Q1–6 done; Q7–8 need Ch 4, Q9–10 need Ch 5.
+- Level 3 old exam 1385 (17-12-2023): all 10 answers done.
 - Diploma Level (1): two old exam papers received, not started.
+
+## Reference books (local only, NOT in the repo — copyrighted)
+The founder's Abhidhamma books were provided: Fundamental Abhidhamma Part I (English, text layer, 247 pp.),
+and three Burmese Abhidhamma booklets (one in legacy Win-Innwa font encoding, two scanned).
+Ask the user to re-upload if a new session needs them. Use for labelled Abhidhamma connections in answers.
+
+## Usage tip
+Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legible, half the cost.
 
 ## Services
 - Mistake reports: Web3Forms (key in template.html, `REPORT_KEY`), arrive by email.
