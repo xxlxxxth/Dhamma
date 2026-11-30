@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2226%22%20fill%3D%22%237A1F12%22/%3E%3Cg%20fill%3D%22%23F2C14E%22%3E%3Cpath%20d%3D%22M55%2028%20C66%2042%2066%2062%2055%2078%20C44%2062%2044%2042%2055%2028%20Z%22/%3E%3Cpath%20d%3D%22M55%2078%20C40%2074%2030%2060%2030%2046%20C42%2050%2052%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2078%20C70%2074%2080%2060%2080%2046%20C68%2050%2058%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2080%20C38%2082%2024%2074%2018%2062%20C32%2060%2046%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Cpath%20d%3D%22M55%2080%20C72%2082%2086%2074%2092%2062%20C78%2060%2064%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2284%22%20width%3D%2250%22%20height%3D%224%22%20rx%3D%222%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1b1311">
@@ -27,6 +28,12 @@ html{font-size:21px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:clip}
 main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem}
+.logo svg{width:44px;height:44px;flex:none}
+.hero{text-align:center;margin:6px 0 22px}
+.hero svg{width:96px;height:96px}
+.hero h1{margin:8px 0 0}
+.hero .sub{color:var(--acc);font-size:.9rem;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .zoom{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:.8rem}
@@ -173,6 +180,7 @@ body.hasinst main{padding-bottom:260px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lotus" viewBox="0 0 110 110"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E"><path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><path d="M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z" opacity=".85"/><path d="M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z" opacity=".85"/><path d="M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z" opacity=".65"/><path d="M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z" opacity=".65"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></symbol></defs></svg>
 <main>
 <div class="top"><span id="topl"></span>
 <div class="tools"><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
@@ -212,11 +220,11 @@ document.getElementById('mlight').onclick = () => applyTheme('light');
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { topl.innerHTML = label ? `<button class="back" id="bk">‹ ${label}</button>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus"/></svg><button class="back" id="bk">‹ ${label}</button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
 function home(){
   backBtn('', null);
-  app.innerHTML = `<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1>
+  app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
   <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
   <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
