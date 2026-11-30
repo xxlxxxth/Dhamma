@@ -184,7 +184,15 @@ body.hasinst main{padding-bottom:260px}
 .lrow .no{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700}
 .lrow.dn .no{background:var(--ok);color:var(--onok)}
 .lrow small{display:block;color:var(--soft);font-size:.8rem}
-.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:0}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mmid{border-inline-start:2px dashed var(--line);margin:34px 0 0 10px}
+.mh{font-size:.8rem;font-weight:700;color:var(--mut);text-align:center;height:24px}
+.mcol.L .mb{background:var(--accbg);border-color:var(--acc);border-inline-start-width:6px}
+.mcol.R .mb{border-inline-end-width:6px;border-style:solid}
+.mcol .mb.dn{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.mcol .mb.sel{box-shadow:0 0 0 3px var(--acc)}
+.mb .n{display:inline-block;min-width:1.6em;font-weight:800;color:var(--acc);margin-inline-end:4px}
 .mb{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:60px;padding:8px;font-size:.92rem;font-weight:600;line-height:1.7}
 .mb.sel{border-color:var(--acc);background:var(--accbg)}
 .mb.dn{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
@@ -247,7 +255,7 @@ function home(){
   app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
   <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
-  ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်း ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
+  ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
   <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
@@ -585,7 +593,7 @@ function chapter(li, ci){
   app.innerHTML = `<h1>${esc(C.title)}</h1><p class="lead">${esc(C.sub)} · ${esc(C.pages)}</p>
   <div class="sec" style="margin-top:0;border:0;padding-top:0">(၁) သင်ခန်းစာများ — အစကနေ လေ့လာရန်</div>
   ${C.lessons.map((ls,i)=>{ const dn = store.get('les_'+C.id+'_'+i,false); return `<button class="lrow ${dn?'dn':''}" data-i="${i}"><span class="no">${dn?'✓':my(i+1)}</span><span><b>${esc(ls.t)}</b><small>${esc(ls.pages)}</small></span></button>`; }).join('')}
-  <div class="sec">(၂) စာမေးပွဲ — သိပြီးသူများ စမ်းသပ်ရန်</div>
+  <div class="sec">(၂) စာမေးပွဲ — လေ့လာပြီးသူများ စမ်းသပ်ရန်</div>
   <button class="btn" id="qz">မေးခွန်း ${my(C.qs.length)} ပုဒ် ဖြေမည်</button>${bestTag(C.id,C.qs.length)}`;
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lesson(li,ci,+b.dataset.i));
   document.getElementById('qz').onclick = () => begin(li, pool(li,[ci]), C.title, C.id);
@@ -598,7 +606,7 @@ function lesson(li, ci, i){
   const phases = ['read', ...LS.checks.map((_,k)=>'c'+k), 'game', 'done'];
   let ph = 0;
   backBtn('သင်ခန်းစာများသို့', ()=>chapter(li,ci));
-  const head = () => `<div class="bar"><span>${esc(C.title)} · သင်ခန်း ${my(i+1)}</span><span>${esc(LS.pages)}</span></div>
+  const head = () => `<div class="bar"><span>${esc(C.title)} · သင်ခန်းစာ ${my(i+1)}</span><span>${esc(LS.pages)}</span></div>
     <div class="steps">${phases.slice(0,-1).map((_,k)=>`<i class="${k<=ph?'on':''}"></i>`).join('')}</div>`;
   const next = () => { ph++; draw(); };
   const draw = () => {
@@ -621,15 +629,15 @@ function lesson(li, ci, i){
     } else if (p === 'game') {
       app.innerHTML = head() + `<span class="tk">ကစားရင်း မှတ်မယ်</span><p class="q">${esc(LS.game.prompt)}</p><div id="gm"></div><div id="fb"></div>`;
       GAMES[LS.game.type](LS.game, document.getElementById('gm'), () => {
-        document.getElementById('fb').innerHTML = `<div class="msg ok"><strong>✓ အားလုံး မှန်ပါတယ်</strong>${LS.game.pg?`<span class="pg">(${esc(LS.game.pg)})</span>`:''}</div><button class="btn" id="nx">သင်ခန်း ပြီးဆုံးမည် ›</button>`;
+        document.getElementById('fb').innerHTML = `<div class="msg ok"><strong>✓ အားလုံး မှန်ပါတယ်</strong>${LS.game.pg?`<span class="pg">(${esc(LS.game.pg)})</span>`:''}</div><button class="btn" id="nx">သင်ခန်းစာ ပြီးဆုံးမည် ›</button>`;
         document.getElementById('nx').onclick = next;
       });
     } else {
       store.set('les_'+C.id+'_'+i, true);
       const nextI = i+1 < C.lessons.length ? i+1 : null;
       store.set('resume', nextI!=null ? { l: L.id, c: C.id, i: nextI } : null);
-      app.innerHTML = `<div class="score"><div class="big" style="color:var(--ok)">✓</div><h2>သင်ခန်း ${my(i+1)} ပြီးပါပြီ</h2><div>${esc(LS.t)}</div></div>
-        ${nextI!=null?`<button class="btn" id="nl">နောက်သင်ခန်း — ${esc(C.lessons[nextI].t)} ›</button>`:`<button class="btn" id="qz">သင်ခန်းစာ အားလုံး ပြီးပါပြီ — စာမေးပွဲ ဖြေမည် ›</button>`}
+      app.innerHTML = `<div class="score"><div class="big" style="color:var(--ok)">✓</div><h2>သင်ခန်းစာ ${my(i+1)} ပြီးပါပြီ</h2><div>${esc(LS.t)}</div></div>
+        ${nextI!=null?`<button class="btn" id="nl">နောက်သင်ခန်းစာ — ${esc(C.lessons[nextI].t)} ›</button>`:`<button class="btn" id="qz">သင်ခန်းစာ အားလုံး ပြီးပါပြီ — စာမေးပွဲ ဖြေမည် ›</button>`}
         <button class="btn alt" id="bc">သင်ခန်းစာများသို့</button>`;
       const nl = document.getElementById('nl'); if (nl) nl.onclick = () => lesson(li, ci, nextI);
       const qz = document.getElementById('qz'); if (qz) qz.onclick = () => begin(li, pool(li,[ci]), C.title, C.id);
@@ -656,12 +664,13 @@ const GAMES = {
   },
   match(g, el, done){
     const R = shuffle(g.pairs.map((_,k)=>k)); let sel = null, left = g.pairs.length;
-    el.innerHTML = `<p class="note" style="text-align:start;margin:0 0 10px">ဘယ်ဘက်က တစ်ခု၊ ညာဘက်က တစ်ခု နှိပ်ပြီး တွဲပါ။</p><div class="mgrid">${g.pairs.map((p,k)=>`<button class="mb" data-l="${k}">${esc(p[0])}</button><button class="mb" data-r="${R[k]}">${esc(g.pairs[R[k]][1])}</button>`).join('')}</div>`;
+    const KA='ကခဂဃငစဆဇ';
+    el.innerHTML = `<p class="note" style="text-align:start;margin:0 0 10px">ဘယ်ဘက် (ရွှေရောင်) က တစ်ခု နှိပ်ပါ၊ ပြီးရင် ညာဘက်က သူနဲ့ ကိုက်ညီတာကို နှိပ်ပါ။</p><div class="mgrid"><div class="mcol L"><div class="mh">① ဒီဘက်က ရွေးပါ</div>${g.pairs.map((p,k)=>`<button class="mb" data-l="${k}"><span class="n">${my(k+1)}။</span>${esc(p[0])}</button>`).join('')}</div><div class="mmid"></div><div class="mcol R"><div class="mh">② ဒီဘက်နဲ့ တွဲပါ</div>${R.map((r,k)=>`<button class="mb" data-r="${r}"><span class="n">${KA[k]}။</span>${esc(g.pairs[r][1])}</button>`).join('')}</div></div>`;
     el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ if (b.classList.contains('dn')) return; el.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel = +b.dataset.l; });
     el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
       if (sel===null || b.classList.contains('dn')) return;
       const lb = el.querySelector(`[data-l="${sel}"]`);
-      if (+b.dataset.r === sel) { lb.classList.remove('sel'); lb.classList.add('dn'); b.classList.add('dn'); lb.disabled = b.disabled = true; sel = null; if (--left===0) done(); }
+      if (+b.dataset.r === sel) { lb.classList.remove('sel'); lb.classList.add('dn'); b.classList.add('dn'); lb.disabled = b.disabled = true; b.querySelector('.n').textContent = '✓'+my(sel+1)+'။'; lb.querySelector('.n').textContent = '✓'+my(sel+1)+'။'; sel = null; if (--left===0) done(); }
       else { b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'), 800); }
     });
   },
