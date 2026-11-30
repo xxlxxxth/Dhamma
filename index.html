@@ -122,6 +122,13 @@ button:disabled{cursor:default}
 .repbox{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;margin:0 0 12px}
 .repbox textarea{width:100%;min-height:120px;font:inherit;font-size:.8rem;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
 .help ol{padding-inline-start:1.4em}.help li{margin-bottom:8px}
+#inst{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px;display:flex;justify-content:center}
+#inst .in{max-width:760px;width:100%;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:14px 16px;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+#inst b{display:block;font-size:1rem;line-height:1.8}
+#inst p{margin:4px 0 10px;font-size:.88rem;line-height:1.9;color:var(--soft)}
+#inst .row a.btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#inst svg{width:1.3em;height:1.3em;vertical-align:-.25em;color:var(--acc)}
+body.hasinst main{padding-bottom:260px}
 @media (prefers-reduced-motion:reduce){.track i{transition:none}}
 </style>
 </head>
@@ -369,6 +376,51 @@ async function flushReports(){
   store.set('reports', left);
 }
 
+function setupInstall(){
+  const ua = navigator.userAgent || '';
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) return;
+  const snooze = store.get('inst_snooze', 0);
+  if (Date.now() < snooze) return;
+  const isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const inApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\/|Telegram/i.test(ua);
+  const shareIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
+  const show = (html, onBind) => {
+    let box = document.getElementById('inst'); if (!box) { box = document.createElement('div'); box.id = 'inst'; document.body.appendChild(box); }
+    box.innerHTML = `<div class="in" role="region" aria-label="App အဖြစ် ထည့်ရန်">${html}</div>`;
+    document.body.classList.add('hasinst');
+    const later = box.querySelector('#ilater');
+    if (later) later.onclick = () => { store.set('inst_snooze', Date.now() + 7*864e5); box.remove(); document.body.classList.remove('hasinst'); };
+    if (onBind) onBind(box);
+  };
+  const hide = () => { const b = document.getElementById('inst'); if (b) b.remove(); document.body.classList.remove('hasinst'); };
+  if (inApp && isAndroid) {
+    const url = location.host + location.pathname;
+    const intent = `intent://${url}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+    show(`<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>
+      <div class="row"><a class="btn" href="${intent}">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ</button></div>`);
+    return;
+  }
+  if (inApp && isIOS) {
+    show(`<b>Safari ဖြင့် ဖွင့်ပါ</b><p>ညာဘက်အောက် (သို့) အပေါ်ရှိ <b style="display:inline">⋯</b> ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို ရွေးပါ။ ထို့နောက် Home Screen မှာ ထည့်နိုင်ပါပြီ။</p>
+      <button class="btn alt" id="ilater">နောက်မှ</button>`);
+    return;
+  }
+  if (isIOS) {
+    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်ရန်</b><p>(၁) အောက်ခြေရှိ ${shareIcon} ကို နှိပ်ပါ။<br>(၂) "Add to Home Screen" ကို နှိပ်ပါ။ (၃) "Add" ကို နှိပ်ပါ။</p>
+      <button class="btn alt" id="ilater">နောက်မှ</button>`);
+    return;
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    const prompt = e;
+    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်မလား</b><p>ထည့်ထားရင် နောက်တစ်ခါ Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</p>
+      <div class="row"><button class="btn" id="igo">App အဖြစ် ထည့်မည်</button><button class="btn alt" id="ilater">နောက်မှ</button></div>`,
+      box => box.querySelector('#igo').onclick = async () => { try { prompt.prompt(); const r = await prompt.userChoice; if (r && r.outcome === 'accepted') hide(); } catch(err) { hide(); help(); } });
+  });
+  window.addEventListener('appinstalled', hide);
+}
+
 function help(){
   backBtn('ပင်မစာမျက်နှာသို့', home);
   app.innerHTML = `<div class="help"><h1>ဖုန်းမှာ App လို ထည့်နည်း</h1>
@@ -394,6 +446,7 @@ function exam(li,xi){
 
 home();
 flushReports();
+setupInstall();
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
 }
 </script>
