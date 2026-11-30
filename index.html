@@ -6,7 +6,8 @@
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#8f4a08">
+<meta name="theme-color" content="#1b1311">
+<script>try{var th=JSON.parse(localStorage.getItem('dq_theme')||'"dark"');document.documentElement.dataset.theme=th;}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,18 +17,22 @@
    PICTURE: the question card itself, large, with big answer buttons
    COLOUR and TYPE: warm white, deep brown ink, saffron accent; Noto Sans Myanmar, adjustable size, line-height 2
    LAYOUT: single centred column, max 760px, one screen per step */
-:root{color-scheme:light dark;
---bg:light-dark(#fbf8f2,#17130f);--card:light-dark(#ffffff,#221c16);--ink:light-dark(#2a2118,#f1e9dd);
---soft:light-dark(#6b5c4b,#c6b8a5);--line:light-dark(#e4dacb,#3a3128);--acc:light-dark(#8f4a08,#e7a04e);
---accbg:light-dark(#fbefdf,#3a2a18);--ok:light-dark(#1d6b3a,#6fd09a);--okbg:light-dark(#e6f5ec,#123222);
---no:light-dark(#a3271c,#ff8f84);--nobg:light-dark(#fbe9e7,#3b1714);--onacc:light-dark(#ffffff,#1a120a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#1b1311;--card:#261a16;--ink:#f2e8da;--soft:#c4b3a0;--line:#3d2c24;--acc:#e6b65a;--accbg:#3a2418;--onacc:#1b1311;
+--ok:#86d6a4;--okbg:#16301f;--onok:#16301f;--no:#ff978b;--nobg:#3a1915;--onno:#3a1915}
+:root[data-theme=light]{color-scheme:light;
+--bg:#f5eee1;--card:#fbf6ec;--ink:#2a1a14;--soft:#6b5450;--line:#e3d6c3;--acc:#7a1f12;--accbg:#f3e2b8;--onacc:#f7e1a8;
+--ok:#1d6b3a;--okbg:#e2efe2;--onok:#ffffff;--no:#a3271c;--nobg:#f8e4df;--onno:#ffffff}
 html{font-size:21px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:clip}
 main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .zoom{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:.8rem}
+.mode{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mode button{border:0;background:none;min-height:48px;padding:0 12px;font-size:.8rem;font-weight:600;color:var(--soft)}
+.mode button.on{background:var(--acc);color:var(--onacc)}
 .zoom button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:.95rem}
 h1{font-size:1.45rem;line-height:1.7;margin:4px 0 4px;font-weight:700}
 h2{font-size:1.2rem;line-height:1.8;margin:4px 0 12px;font-weight:700}
@@ -53,9 +58,9 @@ button:disabled{cursor:default}
 .opt:hover:not(:disabled){border-color:var(--acc)}
 .k{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.9rem;line-height:1;margin-top:.2rem}
 .opt.wrong{background:var(--nobg);border-color:var(--no)}
-.opt.wrong .k{background:var(--no);color:#fff}
+.opt.wrong .k{background:var(--no);color:var(--onno)}
 .opt.right{background:var(--okbg);border-color:var(--ok)}
-.opt.right .k{background:var(--ok);color:#fff}
+.opt.right .k{background:var(--ok);color:var(--onok)}
 .opt.dim{opacity:.55}
 .msg{border-radius:14px;padding:14px 18px;margin:6px 0 16px;font-size:.95rem}
 .msg.no{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
@@ -156,8 +161,8 @@ body.hasinst main{padding-bottom:260px}
 .ph .sheet{position:absolute;left:0;right:0;bottom:0;top:72px;background:#f4f3ef;border-radius:14px 14px 0 0;border-top:1px solid #dcdad3;font-size:11px;padding:8px}
 .ph .sheet .r{padding:0 4px;height:25px;line-height:24px;border-bottom:1px solid #e2e0d9;color:#6b6a65;white-space:nowrap}
 .ph .sheet .hi{color:#1f1e1c;font-weight:700}
-.ph .bn{position:absolute;left:6px;right:6px;bottom:8px;border:2px solid #a85a0c;border-radius:10px;padding:6px;background:#fff;font-size:10px}
-.ph .bn i{display:block;background:#a85a0c;color:#fff;border-radius:6px;text-align:center;padding:4px 0;margin-top:4px;font-style:normal}
+.ph .bn{position:absolute;left:6px;right:6px;bottom:8px;border:2px solid #7a1f12;border-radius:10px;padding:6px;background:#fff;font-size:10px}
+.ph .bn i{display:block;background:#7a1f12;color:#f7e1a8;border-radius:6px;text-align:center;padding:4px 0;margin-top:4px;font-style:normal}
 .ph .dlg2{line-height:16px;position:absolute;left:12px;right:12px;top:90px;background:#fff;border-radius:12px;border:1px solid #c9c7bf;padding:10px;font-size:11px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .ph .dlg2 .bt{display:flex;justify-content:flex-end;gap:12px;margin-top:10px;color:#185fa5;font-weight:700}
 .ph .ring{position:absolute;border:3px solid #d85a30;border-radius:10px}
@@ -170,7 +175,8 @@ body.hasinst main{padding-bottom:260px}
 <body>
 <main>
 <div class="top"><span id="topl"></span>
-<div class="zoom" aria-label="စာလုံးအရွယ်"><span>စာလုံး</span><button id="zm" aria-label="စာလုံးသေး">A−</button><button id="zp" aria-label="စာလုံးကြီး">A+</button></div></div>
+<div class="tools"><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
+<div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး">A−</button><button id="zp" aria-label="စာလုံးကြီး">A+</button></div></div></div>
 <div id="app"></div>
 </main>
 <script>
@@ -194,6 +200,16 @@ const applyZoom = () => { zi = Math.max(0, Math.min(SIZES.length-1, zi)); docume
 document.getElementById('zm').onclick = () => { zi--; applyZoom(); };
 document.getElementById('zp').onclick = () => { zi++; applyZoom(); };
 applyZoom();
+const applyTheme = th => {
+  document.documentElement.dataset.theme = th; store.set('theme', th);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = th === 'light' ? '#f5eee1' : '#1b1311';
+  const d = document.getElementById('mdark'), l = document.getElementById('mlight');
+  d.classList.toggle('on', th === 'dark'); l.classList.toggle('on', th === 'light');
+  d.setAttribute('aria-pressed', th === 'dark'); l.setAttribute('aria-pressed', th === 'light');
+};
+document.getElementById('mdark').onclick = () => applyTheme('dark');
+document.getElementById('mlight').onclick = () => applyTheme('light');
+applyTheme(store.get('theme', 'dark'));
 
 let st = {};
 const backBtn = (label, fn) => { topl.innerHTML = label ? `<button class="back" id="bk">‹ ${label}</button>` : ''; if (label) document.getElementById('bk').onclick = fn; };
@@ -484,7 +500,7 @@ const PICS = {
   iosInApp: () => `<div class="ph"><div class="tb"><span>Done</span><span></span><span></span></div>${lines(5)}<div class="bb"><span>‹</span><span>›</span><span style="font-size:18px">⋯</span></div><div class="menu" style="bottom:42px;right:6px;width:126px"><div>Copy link</div><div class="hi">Open in Safari</div></div>${ring('bottom:3px;right:16px;width:34px;height:30px',1,'bottom:4px;right:56px')}${ring('bottom:41px;right:4px;width:130px;height:34px',2,'bottom:108px;right:8px')}</div>`,
   iosShare: () => `<div class="ph">${lines(5,16)}<div class="bb"><span>‹</span><span>${SHARE}</span><span>⧉</span></div>${ring('bottom:3px;left:56px;width:36px;height:30px',1,'bottom:40px;left:62px')}</div>`,
   iosSheet: () => `<div class="ph"><div class="sheet"><div style="display:flex;gap:6px;height:32px"><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span></div><div class="r">Copy</div><div class="r">Add Bookmark</div><div class="r">Add to Favourites</div><div class="r hi">Add to Home Screen ⊞</div><div style="text-align:center;color:#d85a30;font-size:15px">⇣ ⇣</div></div>${ring('top:184px;left:4px;right:4px;height:30px',2,'top:218px;right:8px')}</div>`,
-  iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#fbf3e4;border:1px solid #e2c49c"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',3,'top:36px;right:10px')}</div>`,
+  iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',3,'top:36px;right:10px')}</div>`,
   ipadShare: () => `<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>${SHARE}</span></div>${lines(4)}${ring('top:2px;right:2px;width:32px;height:28px',1,'top:36px;right:6px')}</div>`
 };
 const step = (pic, title, text) => `<div class="st">${PICS[pic]()}<div class="tx"><b>${title}</b>${text}</div></div>`;
