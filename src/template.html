@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ဓမ္မ လေ့ကျင့်ခန်း</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1b1311">
+<script>try{var th=JSON.parse(localStorage.getItem('dq_theme')||'"dark"');document.documentElement.dataset.theme=th;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, patient, like a kind teacher; nothing flashy, readers over 40
+   IDEA: a palm-leaf study card: one question at a time on a quiet page
+   PICTURE: the question card itself, large, with big answer buttons
+   COLOUR and TYPE: warm white, deep brown ink, saffron accent; Noto Sans Myanmar, adjustable size, line-height 2
+   LAYOUT: single centred column, max 760px, one screen per step */
+:root{color-scheme:dark;
+--bg:#1b1311;--card:#261a16;--ink:#f2e8da;--soft:#c4b3a0;--line:#3d2c24;--acc:#e6b65a;--accbg:#3a2418;--onacc:#1b1311;
+--ok:#86d6a4;--okbg:#16301f;--onok:#16301f;--no:#ff978b;--nobg:#3a1915;--onno:#3a1915}
+:root[data-theme=light]{color-scheme:light;
+--bg:#f5eee1;--card:#fbf6ec;--ink:#2a1a14;--soft:#6b5450;--line:#e3d6c3;--acc:#7a1f12;--accbg:#f3e2b8;--onacc:#f7e1a8;
+--ok:#1d6b3a;--okbg:#e2efe2;--onok:#ffffff;--no:#a3271c;--nobg:#f8e4df;--onno:#ffffff}
+html{font-size:21px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:clip}
+main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.zoom{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:.8rem}
+.mode{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mode button{border:0;background:none;min-height:48px;padding:0 12px;font-size:.8rem;font-weight:600;color:var(--soft)}
+.mode button.on{background:var(--acc);color:var(--onacc)}
+.zoom button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:.95rem}
+h1{font-size:1.45rem;line-height:1.7;margin:4px 0 4px;font-weight:700}
+h2{font-size:1.2rem;line-height:1.8;margin:4px 0 12px;font-weight:700}
+.lead{color:var(--soft);margin:0 0 22px;font-size:.92rem}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button:disabled{cursor:default}
+.card{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 14px;min-height:64px}
+.card:hover{border-color:var(--acc)}
+.card b{display:block;font-size:1.08rem;line-height:1.8}
+.card span{display:block;color:var(--soft);font-size:.86rem;line-height:1.8}
+.card .tag,.tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.8rem;margin:6px 8px 0 0}
+.tag.best{background:var(--okbg);color:var(--ok)}
+.card.hl{border-color:var(--acc);background:var(--accbg)}
+.back{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--ink);font-size:.9rem;font-weight:600;padding:6px 20px;min-height:54px}
+.back:hover{border-color:var(--acc)}
+.sec{font-size:1.05rem;font-weight:700;margin:28px 0 12px;padding-top:16px;border-top:2px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--soft);font-size:.86rem;flex-wrap:wrap}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 22px}
+.track i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.q{font-size:1.1rem;line-height:2.05;font-weight:600;margin:0 0 20px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;min-height:64px;line-height:1.95}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.k{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.9rem;line-height:1;margin-top:.2rem}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.wrong .k{background:var(--no);color:var(--onno)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);color:var(--onok)}
+.opt.dim{opacity:.55}
+.msg{border-radius:14px;padding:14px 18px;margin:6px 0 16px;font-size:.95rem}
+.msg.no{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
+.msg.ok{background:var(--okbg);border:2px solid var(--ok)}
+.msg.ok strong{color:var(--ok);display:block;font-size:1.05rem}
+.pg{display:inline-block;margin-top:6px;color:var(--soft);font-size:.8rem}
+.hint{background:var(--accbg);border-radius:14px;padding:12px 18px;margin:0 0 16px;font-size:.9rem}
+.btn{display:block;width:100%;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:12px;font-size:1.05rem;font-weight:700;min-height:60px;margin:8px 0 12px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.45}
+.score{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 18px;margin:0 0 20px}
+.big{font-size:2.4rem;line-height:1.5;font-weight:700;color:var(--acc)}
+.note{color:var(--soft);font-size:.8rem;text-align:center;margin-top:28px;line-height:1.8}
+.chk{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin:0 0 12px;min-height:64px}
+.chk .box{flex:none;width:2rem;height:2rem;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}
+.chk.on{border-color:var(--acc);background:var(--accbg)}
+.chk.on .box{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.chk small{display:block;color:var(--soft);font-size:.8rem;line-height:1.7}
+.stepper{display:flex;align-items:center;justify-content:center;gap:22px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:6px 0 16px}
+.stepper button{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:1.4rem;font-weight:700}
+.stepper b{font-size:2rem;min-width:3.5ch;text-align:center;color:var(--acc)}
+.rc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 14px}
+.rc h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc h3 span{color:var(--soft);font-weight:600}
+.meter{height:10px;background:var(--nobg);border-radius:6px;overflow:hidden;margin:8px 0 10px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.miss{border-top:1px solid var(--line);padding:12px 0 4px}
+.miss p{margin:0 0 6px;font-weight:600}
+.miss .y{color:var(--no);font-size:.9rem}
+.miss .r{color:var(--ok);font-size:.9rem;font-weight:600}
+.miss .e{font-size:.88rem;color:var(--soft)}
+.allok{color:var(--ok);font-size:.9rem}
+.xq{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+.xq .n{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.8rem;font-weight:700;margin-right:8px}
+.xq .c{color:var(--soft);font-size:.8rem}
+.xq p{margin:8px 0 12px;font-weight:600;line-height:2}
+.show{background:var(--accbg);color:var(--acc);border:2px solid var(--acc);border-radius:12px;padding:6px 18px;min-height:52px;font-size:.9rem;font-weight:700}
+.ans{margin-top:14px;padding:14px 16px;background:var(--okbg);border:2px solid var(--ok);border-radius:12px;white-space:pre-wrap;font-size:.95rem;line-height:2}
+.warn{margin-top:10px;padding:10px 14px;background:var(--accbg);border-radius:10px;font-size:.86rem;line-height:1.9;white-space:normal}
+.pend{color:var(--soft);font-size:.86rem;margin-top:4px}
+.fwrap{perspective:1100px;margin:0 0 16px}
+.flash{position:relative;display:block;width:100%;min-height:280px;background:none;border:0;padding:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.35,.6,.25,1)}
+.flash.flip{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flash .front{background:var(--card);border:2px solid var(--acc)}
+.flash .back{background:var(--okbg);border:2px solid var(--ok);transform:rotateY(180deg)}
+.flash.nudge{animation:nudge 6s ease-in-out infinite}
+@keyframes nudge{0%,82%,100%{transform:rotateY(0)}88%{transform:rotateY(-8deg)}94%{transform:rotateY(4deg)}}
+.flash .t{font-size:1.45rem;font-weight:700;line-height:1.9;color:var(--acc)}
+.flash .m{font-size:1.05rem;line-height:2;font-weight:600}
+.flash .lab{color:var(--ok);font-size:.85rem;margin-bottom:6px}
+.flash .s{display:block;color:var(--soft);font-size:.8rem;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row .btn{margin:0}
+.tip{margin-top:10px;padding:12px 14px;background:var(--card);border:2px dashed var(--acc);border-radius:12px;font-size:.88rem;line-height:1.9;white-space:normal}
+.tip b{color:var(--acc)}
+.rep{display:block;width:100%;background:var(--card);border:2px dashed var(--line);border-radius:14px;color:var(--soft);font-size:.86rem;padding:8px 14px;min-height:56px;margin:4px 0 12px}
+.rep:hover{border-color:var(--no);color:var(--no)}
+.ov{position:fixed;inset:0;background:rgba(20,14,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+@media(min-width:620px){.ov{align-items:center}}
+.dlg{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px 18px;border:2px solid var(--line)}
+.dlg h2{margin:0 0 6px}
+.dlg .qq{background:var(--card);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--soft);margin:0 0 14px}
+.dlg label{display:block;font-weight:700;margin:12px 0 8px}
+.dlg textarea{width:100%;min-height:130px;font:inherit;font-size:1rem;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.dlg textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:60px;padding:6px 10px;font-weight:600}
+.pick button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.done{text-align:center;padding:14px 0}
+.done .big{font-size:2.6rem}
+.repbox{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;margin:0 0 12px}
+.repbox textarea{width:100%;min-height:120px;font:inherit;font-size:.8rem;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
+.help ol{padding-inline-start:1.4em}.help li{margin-bottom:8px}
+#inst{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px;display:flex;justify-content:center}
+#inst .in{max-width:760px;width:100%;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:14px 16px;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+#inst b{display:block;font-size:1rem;line-height:1.8}
+#inst p{margin:4px 0 10px;font-size:.88rem;line-height:1.9;color:var(--soft)}
+#inst .row a.btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+#inst svg{width:1.3em;height:1.3em;vertical-align:-.25em;color:var(--acc)}
+body.hasinst main{padding-bottom:260px}
+.devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.devs button{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:58px;font-weight:600;font-size:.86rem;padding:4px}
+.devs button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.st .tx{font-size:.95rem;line-height:1.9}
+.st .tx b{display:block;color:var(--acc);font-size:.85rem}
+.or{text-align:center;color:var(--soft);font-size:.85rem;margin:-4px 0 10px}
+@media(max-width:520px){.st{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ph{width:150px;height:280px;border:3px solid #5f5e5a;border-radius:24px;position:relative;background:#fff;overflow:hidden;flex:none;font-family:system-ui,sans-serif;color:#2c2c2a}
+.ph.tab{width:230px;height:170px;border-radius:16px}
+.ph .bar{height:8px;border-radius:4px;background:#ecebe6;margin:9px 12px}
+.ph .tb{height:32px;border-bottom:1px solid #e5e3dc;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;color:#5f5e5a}
+.ph .bb{position:absolute;left:0;right:0;bottom:0;height:38px;border-top:1px solid #e5e3dc;display:flex;justify-content:space-around;align-items:center;font-size:15px;color:#5f5e5a}
+.ph .menu{position:absolute;background:#fff;border:1px solid #c9c7bf;border-radius:8px;font-size:11px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ph .menu div{padding:6px 9px;height:30px;line-height:18px;white-space:nowrap;color:#6b6a65}
+.ph .menu .hi{color:#1f1e1c;font-weight:700}
+.ph .sheet{position:absolute;left:0;right:0;bottom:0;top:72px;background:#f4f3ef;border-radius:14px 14px 0 0;border-top:1px solid #dcdad3;font-size:11px;padding:8px}
+.ph .sheet .r{padding:0 4px;height:25px;line-height:24px;border-bottom:1px solid #e2e0d9;color:#6b6a65;white-space:nowrap}
+.ph .sheet .hi{color:#1f1e1c;font-weight:700}
+.ph .bn{position:absolute;left:6px;right:6px;bottom:8px;border:2px solid #7a1f12;border-radius:10px;padding:6px;background:#fff;font-size:10px}
+.ph .bn i{display:block;background:#7a1f12;color:#f7e1a8;border-radius:6px;text-align:center;padding:4px 0;margin-top:4px;font-style:normal}
+.ph .dlg2{line-height:16px;position:absolute;left:12px;right:12px;top:90px;background:#fff;border-radius:12px;border:1px solid #c9c7bf;padding:10px;font-size:11px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.ph .dlg2 .bt{display:flex;justify-content:flex-end;gap:12px;margin-top:10px;color:#185fa5;font-weight:700}
+.ph .ring{position:absolute;border:3px solid #d85a30;border-radius:10px}
+.ph .num{position:absolute;width:26px;height:26px;border-radius:50%;background:#d85a30;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sh{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}
+.ph .sh{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}.flash{transition:none}.flash.nudge{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span id="topl"></span>
+<div class="tools"><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
+<div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး">A−</button><button id="zp" aria-label="စာလုံးကြီး">A+</button></div></div></div>
+<div id="app"></div>
+</main>
+<script>
+{
+const DATA = /*DATA*/;
+// အမှားသတင်းပို့ချက်များကို email ဖြင့် လက်ခံရန် Web3Forms access key
+const REPORT_KEY = '8678f483-c179-49a3-a695-7e19e5ac73a3';
+const app = document.getElementById('app'), topl = document.getElementById('topl');
+const MY = '၀၁၂၃၄၅၆၇၈၉';
+const my = n => String(n).replace(/\d/g, d => MY[d]);
+const KEYS = ['က','ခ','ဂ','ဃ'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem('dq_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('dq_'+k, JSON.stringify(v)); }catch(e){} }
+};
+const SIZES = [18,21,24,27,30];
+let zi = store.get('zoom', 1);
+const applyZoom = () => { zi = Math.max(0, Math.min(SIZES.length-1, zi)); document.documentElement.style.fontSize = SIZES[zi]+'px'; store.set('zoom', zi); };
+document.getElementById('zm').onclick = () => { zi--; applyZoom(); };
+document.getElementById('zp').onclick = () => { zi++; applyZoom(); };
+applyZoom();
+const applyTheme = th => {
+  document.documentElement.dataset.theme = th; store.set('theme', th);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = th === 'light' ? '#f5eee1' : '#1b1311';
+  const d = document.getElementById('mdark'), l = document.getElementById('mlight');
+  d.classList.toggle('on', th === 'dark'); l.classList.toggle('on', th === 'light');
+  d.setAttribute('aria-pressed', th === 'dark'); l.setAttribute('aria-pressed', th === 'light');
+};
+document.getElementById('mdark').onclick = () => applyTheme('dark');
+document.getElementById('mlight').onclick = () => applyTheme('light');
+applyTheme(store.get('theme', 'dark'));
+
+let st = {};
+const backBtn = (label, fn) => { topl.innerHTML = label ? `<button class="back" id="bk">‹ ${label}</button>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+
+function home(){
+  backBtn('', null);
+  app.innerHTML = `<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1>
+  <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
+  ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
+  <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
+  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+  document.getElementById('hlp').onclick = () => help();
+  scrollTo(0,0);
+}
+
+function bestTag(id, n){ const b = store.get('best_'+id, null); return b==null ? '' : `<span class="tag best">အကောင်းဆုံး ${my(b)} / ${my(n)}</span>`; }
+
+function level(li){
+  const L = DATA[li];
+  backBtn('အဆင့်များသို့', home);
+  const done = L.chapters.filter(c=>store.get('best_'+c.id,null)!=null).length;
+  app.innerHTML = `<h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}<br>လေ့ကျင့်ပြီး အခန်း ${my(done)} / ${my(L.chapters.length)}</p>
+  ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
+  ${(L.glossary||[]).length?`<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် ${my(L.glossary.length)} ခု</span></button>`:''}
+  <div class="sec">အခန်းအလိုက် လေ့ကျင့်ရန်</div>
+  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${bestTag(c.id,c.qs.length)}</button>`).join('')}
+  ${(L.exams||[]).length?`<div class="sec">မေးခွန်းဟောင်းများ</div>`+L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span></button>`).join(''):''}
+  <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>`;
+  const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
+  const fc = document.getElementById('fc'); if (fc) fc.onclick = () => flash(li);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const c = L.chapters[+b.dataset.c]; begin(li, pool(li,[+b.dataset.c]), c.title, c.id); });
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exam(li,+b.dataset.x));
+  scrollTo(0,0);
+}
+
+function pool(li, cis){ return cis.flatMap(ci => DATA[li].chapters[ci].qs.map((q,qi)=>({ci,qi}))); }
+
+function mixSetup(li){
+  const L = DATA[li];
+  let sel = new Set(store.get('mixsel_'+L.id, L.chapters.map((_,i)=>i)).filter(i=>i<L.chapters.length));
+  let n = store.get('mixn_'+L.id, 20);
+  backBtn('အခန်းများသို့', ()=>level(li));
+  const draw = () => {
+    const total = [...sel].reduce((s,i)=>s+L.chapters[i].qs.length,0);
+    const nn = Math.min(n, total);
+    app.innerHTML = `<h1>ရောနှော စမ်းသပ်မည်</h1><p class="lead">${esc(L.level)} · လေ့ကျင့်မည့် အခန်းများကို ရွေးပါ</p>
+    <button class="chk ${sel.size===L.chapters.length?'on':''}" id="all"><span class="box">${sel.size===L.chapters.length?'✓':''}</span><span><b>အခန်းအားလုံး</b><small>${my(sel.size)} / ${my(L.chapters.length)} ခန်း ရွေးထားသည်</small></span></button>
+    ${L.chapters.map((c,i)=>`<button class="chk ${sel.has(i)?'on':''}" data-t="${i}"><span class="box">${sel.has(i)?'✓':''}</span><span><b>${esc(c.title)}</b><small>${esc(c.sub)} · ${my(c.qs.length)} ပုဒ်</small></span></button>`).join('')}
+    <div class="sec">မေးခွန်း အရေအတွက်</div>
+    <div class="stepper"><button id="m" aria-label="လျှော့">−</button><b>${my(nn)}</b><button id="p" aria-label="တိုး">+</button></div>
+    <p class="note" style="margin-top:0">ရွေးထားတဲ့ အခန်းတွေထဲမှာ မေးခွန်း စုစုပေါင်း ${my(total)} ပုဒ် ရှိပါတယ်။</p>
+    <button class="btn" id="go" ${total?'':'disabled'}>မေးခွန်း စတင်မည်</button>`;
+    document.getElementById('all').onclick = () => { sel = sel.size===L.chapters.length ? new Set() : new Set(L.chapters.map((_,i)=>i)); draw(); };
+    app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.t; sel.has(i)?sel.delete(i):sel.add(i); draw(); });
+    document.getElementById('m').onclick = () => { n = Math.max(5, Math.min(nn,n) - 5); draw(); };
+    document.getElementById('p').onclick = () => { n = Math.min(total, Math.min(nn,n) + 5); draw(); };
+    document.getElementById('go').onclick = () => {
+      store.set('mixsel_'+L.id, [...sel]); store.set('mixn_'+L.id, n);
+      begin(li, shuffle(pool(li,[...sel].sort())).slice(0, nn), 'ရောနှော စမ်းသပ်ချက်', null);
+    };
+  };
+  draw(); scrollTo(0,0);
+}
+
+function begin(li, items, title, bestId){
+  st = { li, title, bestId, items: shuffle(items).map(it => ({...it, order: shuffle([0,1,2,3]), wrong: [] })), pos: 0 };
+  show();
+}
+
+function cur(){ const it = st.items[st.pos]; return { it, C: DATA[st.li].chapters[it.ci], Q: DATA[st.li].chapters[it.ci].qs[it.qi] }; }
+
+function show(){
+  const { it, C, Q } = cur(), n = st.items.length;
+  backBtn('ထွက်မည်', ()=>level(st.li));
+  app.innerHTML = `<div class="bar"><span>${esc(st.title)}${st.bestId?'':' · '+esc(C.title)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
+  <div class="track"><i style="width:${st.pos/n*100}%"></i></div>
+  <p class="q">${esc(Q.p)}</p>
+  <div>${it.order.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${KEYS[k]}</span><span>${esc(Q.o[oi])}</span></button>`).join('')}</div>
+  <div id="fb"></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o, b));
+  scrollTo(0,0);
+}
+
+function pick(oi, btn){
+  const { it, Q } = cur();
+  const fb = document.getElementById('fb');
+  if (oi !== Q.a){
+    if (!it.wrong.includes(oi)) it.wrong.push(oi);
+    btn.classList.add('wrong'); btn.disabled = true; btn.querySelector('.k').textContent = '✗';
+    fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
+    return;
+  }
+  app.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; if (+b.dataset.o!==Q.a && !b.classList.contains('wrong')) b.classList.add('dim'); });
+  btn.classList.add('right'); btn.querySelector('.k').textContent = '✓';
+  const last = st.pos === st.items.length-1;
+  fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div>
+  <button class="btn" id="nx">${last?'ရလဒ် ကြည့်မည်':'နောက်မေးခွန်း ›'}</button>
+  <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>`;
+  document.getElementById('rp').onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
+  const nx = document.getElementById('nx');
+  nx.onclick = () => { if (last) result(); else { st.pos++; show(); } };
+  nx.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+}
+
+function result(){
+  const L = DATA[st.li], n = st.items.length;
+  const first = st.items.filter(i=>!i.wrong.length).length;
+  const pct = Math.round(first/n*100);
+  if (st.bestId){ const b = store.get('best_'+st.bestId, -1); if (first > b) store.set('best_'+st.bestId, first); }
+  const missed = st.items.filter(i=>i.wrong.length);
+  const byCh = {};
+  st.items.forEach(i => { (byCh[i.ci] = byCh[i.ci] || []).push(i); });
+  const recap = Object.keys(byCh).map(Number).sort((a,b)=>a-b).map(ci => {
+    const C = L.chapters[ci], arr = byCh[ci], ok = arr.filter(i=>!i.wrong.length).length, bad = arr.filter(i=>i.wrong.length);
+    return `<div class="rc"><h3>${esc(C.title)} — ${esc(C.sub)}<span>${my(ok)} / ${my(arr.length)}</span></h3>
+    <div class="meter"><i style="width:${ok/arr.length*100}%"></i></div>
+    ${bad.length ? bad.map(i => { const Q = C.qs[i.qi]; return `<div class="miss"><p>${esc(Q.p)}</p>
+      <div class="y">✗ သင်ရွေးခဲ့သည် — ${i.wrong.map(w=>esc(Q.o[w])).join('၊ ')}</div>
+      <div class="r">✓ အဖြေမှန် — ${esc(Q.o[Q.a])}</div>
+      <div class="e">${esc(Q.e)} <span class="pg">(${esc(Q.pg)})</span></div></div>`; }).join('')
+      : `<div class="allok">ဤအခန်းမှ မေးခွန်းအားလုံး ပထမအကြိမ်တည်းနဲ့ မှန်ပါတယ်။</div>`}
+    </div>`;
+  }).join('');
+  backBtn('အခန်းများသို့', ()=>level(st.li));
+  app.innerHTML = `<h2>${esc(st.title)} — ပြီးဆုံးပါပြီ</h2>
+  <div class="score"><div>ပထမအကြိမ်တည်းနဲ့ မှန်တာ</div><div class="big">${my(first)} / ${my(n)}</div><div>(${my(pct)} ရာခိုင်နှုန်း)</div>
+  <div>${first===n?'အားလုံး မှန်ပါတယ်။ သာဓု ... သာဓု ... သာဓု':'အောက်မှာ အခန်းအလိုက် အမှားများကို ပြန်လည်လေ့လာနိုင်ပါတယ်။'}</div></div>
+  ${missed.length?`<button class="btn" id="rm">မှားခဲ့တဲ့ မေးခွန်း ${my(missed.length)} ပုဒ်ကို ထပ်ဖြေမည်</button>`:''}
+  <button class="btn alt" id="ra">အစကနေ ပြန်ဖြေမည် (အစီအစဉ်အသစ်)</button>
+  <div class="sec">အခန်းအလိုက် ပြန်လည်သုံးသပ်ချက်</div>${recap}
+  <button class="btn alt" id="bc">အခန်းများသို့ ပြန်သွားမည်</button>`;
+  const base = st.items.map(i=>({ci:i.ci,qi:i.qi})), t = st.title, bid = st.bestId, li = st.li;
+  const rm = document.getElementById('rm'); if (rm) rm.onclick = () => begin(li, missed.map(i=>({ci:i.ci,qi:i.qi})), 'အမှားများ ပြန်ဖြေခြင်း', null);
+  document.getElementById('ra').onclick = () => begin(li, base, t, bid);
+  document.getElementById('bc').onclick = () => level(li);
+  scrollTo(0,0);
+}
+
+function flash(li){
+  const L = DATA[li];
+  let deck = L.glossary.map((g,i)=>i), pos = 0;
+  backBtn('အခန်းများသို့', ()=>level(li));
+  const draw = () => {
+    const g = L.glossary[deck[pos]];
+    const hint = !store.get('flipped', false);
+    app.innerHTML = `<h2>ပါဠိ ဝေါဟာရ ကတ်များ</h2>
+    <div class="bar"><span>${esc(g[3])}</span><span>ကတ် ${my(pos+1)} / ${my(deck.length)}</span></div>
+    <div class="track"><i style="width:${(pos+1)/deck.length*100}%"></i></div>
+    <div class="fwrap"><button class="flash${hint?' nudge':''}" id="card" aria-label="ကတ်ကို လှန်ရန်">
+      <span class="face front"><span class="t">${esc(g[0])}</span><span class="s">☝ နှိပ်ပြီး လှန်ကြည့်ပါ</span></span>
+      <span class="face back" aria-hidden="true"><span class="lab">အဓိပ္ပာယ်</span><span class="m">${esc(g[1])}</span><span class="s">(${esc(g[2])})</span></span>
+    </button></div>
+    <div class="row"><button class="btn alt" id="pv" ${pos?'':'disabled'}>‹ ရှေ့ကတ်</button><button class="btn" id="nv">${pos<deck.length-1?'နောက်ကတ် ›':'အစသို့'}</button></div>
+    <button class="btn alt" id="sh">ကတ်များကို ရောမွှေမည်</button>
+    <button class="rep" id="rp">⚑ ဤကတ်မှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>`;
+    const card = document.getElementById('card');
+    card.onclick = () => { card.classList.remove('nudge'); const f = card.classList.toggle('flip'); card.querySelector('.back').setAttribute('aria-hidden', !f); card.querySelector('.front').setAttribute('aria-hidden', f); store.set('flipped', true); };
+    document.getElementById('pv').onclick = () => { if (pos) { pos--; draw(); } };
+    document.getElementById('nv').onclick = () => { pos = pos<deck.length-1 ? pos+1 : 0; draw(); };
+    document.getElementById('sh').onclick = () => { deck = shuffle(deck); pos = 0; draw(); };
+    document.getElementById('rp').onclick = () => report({ level: L.level, where: 'ပါဠိကတ် · ' + g[3], q: g[0] + ' — ' + g[1], pg: g[2] });
+  };
+  draw(); scrollTo(0,0);
+}
+
+function report(info){
+  let part = '';
+  const parts = ['မေးခွန်း','အဖြေများ','ရှင်းလင်းချက်','စာမျက်နှာ နံပါတ်','စာလုံးပေါင်း','အခြား'];
+  const ov = document.createElement('div'); ov.className = 'ov';
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  const form = () => {
+    ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rh">
+    <h2 id="rh">အမှား သတင်းပို့ရန်</h2>
+    <div class="qq">${esc(info.where)} · ${esc(info.q)}</div>
+    <label>(၁) ဘယ်နေရာမှာ မှားနေသလဲ</label>
+    <div class="pick">${parts.map(p=>`<button data-p="${esc(p)}" class="${p===part?'on':''}">${p===part?'✓ ':''}${esc(p)}</button>`).join('')}</div>
+    <label for="rmsg">(၂) ဘာမှားနေသလဲ ရေးပေးပါ</label>
+    <textarea id="rmsg" placeholder="ဥပမာ — စာအုပ် စာမျက်နှာ ၁၅ မှာ ... လို့ ရေးထားပါတယ်"></textarea>
+    <p class="note" style="text-align:start;margin:6px 0 0">မေးခွန်းနဲ့ စာမျက်နှာကို အလိုအလျောက် ထည့်ပေးပါမယ်။</p>
+    <button class="btn" id="rsend">ပို့မည်</button>
+    <button class="btn alt" id="rcancel">မပို့တော့ပါ</button></div>`;
+    const ta = ov.querySelector('#rmsg'); ta.value = form.text || '';
+    ta.oninput = () => form.text = ta.value;
+    ov.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { part = b.dataset.p; form(); });
+    ov.querySelector('#rcancel').onclick = close;
+    ov.querySelector('#rsend').onclick = async () => {
+      const msg = ta.value.trim();
+      if (!part && !msg) { ta.focus(); ta.placeholder = 'ဘယ်နေရာမှာ မှားလဲ ရွေးပါ (သို့) ရေးပေးပါ'; return; }
+      const rep = { ...info, part: part || '—', msg: msg || '—', at: new Date().toISOString() };
+      const ok = await sendReport(rep);
+      if (!ok) { const q = store.get('reports', []); q.push(rep); store.set('reports', q); }
+      ov.innerHTML = `<div class="dlg"><div class="done"><div class="big" style="color:var(--ok)">✓</div><h2>ကျေးဇူးတင်ပါတယ်</h2>
+      <p>${ok ? 'သတင်းပို့ချက် ရောက်ရှိသွားပါပြီ။ စစ်ဆေးပြီး ပြင်ဆင်ပေးပါမယ်။' : 'သတင်းပို့ချက်ကို ဖုန်းထဲမှာ သိမ်းထားပါပြီ။ အင်တာနက် ရတဲ့အခါ အလိုအလျောက် ပို့ပေးပါမယ်။'}</p>
+      <button class="btn" id="rok">ပိတ်မည်</button></div></div>`;
+      ov.querySelector('#rok').onclick = close; ov.querySelector('#rok').focus();
+    };
+  };
+  form.text = '';
+  form(); document.body.appendChild(ov);
+  ov.onclick = e => { if (e.target === ov) close(); };
+}
+
+async function sendReport(r){
+  if (!REPORT_KEY) return false;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ access_key: REPORT_KEY, subject: 'ဓမ္မ လေ့ကျင့်ခန်း — အမှားသတင်းပို့ချက်', from_name: 'Dhamma Quiz',
+        'အဆင့်': r.level, 'အခန်း': r.where, 'မေးခွန်း': r.q, 'အဖြေမှန် (လက်ရှိ)': r.ans || '—', 'စာမျက်နှာ': r.pg, 'မှားသည့်နေရာ': r.part, 'ရှင်းပြချက်': r.msg, 'အချိန်': r.at }) });
+    const j = await res.json(); return !!j.success;
+  } catch(e) { return false; }
+}
+
+async function flushReports(){
+  const q = store.get('reports', []); if (!q.length || !REPORT_KEY) return;
+  const left = []; for (const r of q) { if (!(await sendReport(r))) left.push(r); }
+  store.set('reports', left);
+}
+
+function setupInstall(){
+  const ua = navigator.userAgent || '';
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) return;
+  const snooze = store.get('inst_snooze', 0);
+  if (Date.now() < snooze) return;
+  const isAndroid = DEV.android, isIOS = DEV.ios, inApp = DEV.inApp;
+  if (!isAndroid && !isIOS) return;
+  const shareIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
+  const show = (html, onBind) => {
+    let box = document.getElementById('inst'); if (!box) { box = document.createElement('div'); box.id = 'inst'; document.body.appendChild(box); }
+    box.innerHTML = `<div class="in" role="region" aria-label="App အဖြစ် ထည့်ရန်">${html}</div>`;
+    document.body.classList.add('hasinst');
+    const later = box.querySelector('#ilater');
+    if (later) later.onclick = () => { store.set('inst_snooze', Date.now() + 7*864e5); box.remove(); document.body.classList.remove('hasinst'); };
+    const pics = box.querySelector('#ipics'); if (pics) pics.onclick = () => { box.remove(); document.body.classList.remove('hasinst'); help(); };
+    if (onBind) onBind(box);
+  };
+  const picBtn = `<button class="btn alt" id="ipics" style="margin-top:10px">ပုံနဲ့ အဆင့်ဆင့် ကြည့်မည်</button>`;
+  const hide = () => { const b = document.getElementById('inst'); if (b) b.remove(); document.body.classList.remove('hasinst'); };
+  if (inApp && isAndroid) {
+    const url = location.host + location.pathname;
+    const intent = `intent://${url}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+    show(`<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>
+      <div class="row"><a class="btn" href="${intent}">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>${picBtn}`);
+    return;
+  }
+  if (inApp && isIOS) {
+    show(`<b>Safari ဖြင့် ဖွင့်ပါ</b><p>ညာဘက်အောက် (သို့) အပေါ်ရှိ <b style="display:inline">⋯</b> ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို ရွေးပါ။ ထို့နောက် Home Screen မှာ ထည့်နိုင်ပါပြီ။</p>
+      <div class="row"><button class="btn" id="ipics">ပုံနဲ့ ကြည့်မည်</button><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>`);
+    return;
+  }
+  if (isIOS) {
+    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်ရန်</b><p>(၁) ${DEV.iPad?'ညာဘက်အပေါ်':'အောက်ခြေ'}ရှိ ${shareIcon} ကို နှိပ်ပါ။<br>(၂) စာရင်းကို အောက်ကိုဆွဲချပြီး "Add to Home Screen" ကို နှိပ်ပါ။ (၃) "Add" ကို နှိပ်ပါ။</p>
+      <div class="row"><button class="btn" id="ipics">ပုံနဲ့ ကြည့်မည်</button><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>`);
+    return;
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    const prompt = e;
+    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်မလား</b><p>ထည့်ထားရင် နောက်တစ်ခါ Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</p>
+      <div class="row"><button class="btn" id="igo">App အဖြစ် ထည့်မည်</button><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>${picBtn}`,
+      box => box.querySelector('#igo').onclick = async () => { try { prompt.prompt(); const r = await prompt.userChoice; if (r && r.outcome === 'accepted') hide(); } catch(err) { hide(); help(); } });
+  });
+  window.addEventListener('appinstalled', hide);
+}
+
+const DEV = (() => {
+  const ua = navigator.userAgent || '';
+  const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const iPhone = /iPhone|iPod/.test(ua);
+  const android = /Android/i.test(ua);
+  const inApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\/|Telegram/i.test(ua);
+  return { kind: iPad ? 'ipad' : iPhone ? 'iphone' : 'android', android, ios: iPad || iPhone, iPad, inApp };
+})();
+
+const SHARE = '<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const lines = (n, top) => `<div style="padding-top:${top||10}px">${Array.from({length:n},(_,i)=>`<div class="bar" style="width:${[70,85,60,80,55][i%5]}%"></div>`).join('')}</div>`;
+const ring = (s, n, ns) => `<div class="ring" style="${s}"></div><div class="num" style="${ns}">${my(n)}</div>`;
+const PICS = {
+  bannerChrome: () => `<div class="ph">${lines(5,16)}<div class="bn">Chrome ဖြင့် ဖွင့်ပါ<i>Chrome ဖြင့် ဖွင့်မည်</i></div>${ring('bottom:10px;left:10px;right:10px;height:28px',1,'bottom:80px;right:10px')}</div>`,
+  msgrMenu: () => `<div class="ph"><div class="tb"><span>✕</span><span></span><span style="font-size:17px">⋮</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:122px"><div>Refresh</div><div>Copy link</div><div class="hi">Open in Chrome</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:87px;right:4px;width:126px;height:34px',2,'top:124px;right:52px')}</div>`,
+  viberMenu: () => `<div class="ph"><div class="tb"><span>‹</span><span></span><span style="font-size:17px">⋮</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:122px"><div>Share</div><div>Copy link</div><div class="hi">Open in browser</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:87px;right:4px;width:126px;height:34px',2,'top:124px;right:52px')}</div>`,
+  installBanner: () => `<div class="ph">${lines(5,16)}<div class="bn">ဖုန်းမှာ App အဖြစ် ထည့်မလား<i>App အဖြစ် ထည့်မည်</i></div>${ring('bottom:10px;left:10px;right:10px;height:28px',1,'bottom:80px;right:10px')}</div>`,
+  installDialog: () => `<div class="ph" style="background:#d9d8d3">${lines(3,16)}<div class="dlg2"><b>Install app?</b><div style="margin-top:6px;color:#6b6a65">ဓမ္မ လေ့ကျင့်ခန်း</div><div class="bt"><span style="color:#6b6a65">Cancel</span><span>Install</span></div></div>${ring('top:142px;right:12px;width:56px;height:28px',2,'top:176px;right:26px')}</div>`,
+  chromeMenu: () => `<div class="ph"><div class="tb"><span>⌂</span><span></span><span style="font-size:17px">⋮</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:126px"><div>New tab</div><div>Bookmarks</div><div>Share…</div><div class="hi">Add to Home screen</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:117px;right:4px;width:130px;height:34px',2,'top:154px;right:52px')}</div>`,
+  iosInApp: () => `<div class="ph"><div class="tb"><span>Done</span><span></span><span></span></div>${lines(5)}<div class="bb"><span>‹</span><span>›</span><span style="font-size:18px">⋯</span></div><div class="menu" style="bottom:42px;right:6px;width:126px"><div>Copy link</div><div class="hi">Open in Safari</div></div>${ring('bottom:3px;right:16px;width:34px;height:30px',1,'bottom:4px;right:56px')}${ring('bottom:41px;right:4px;width:130px;height:34px',2,'bottom:108px;right:8px')}</div>`,
+  iosShare: () => `<div class="ph">${lines(5,16)}<div class="bb"><span>‹</span><span>${SHARE}</span><span>⧉</span></div>${ring('bottom:3px;left:56px;width:36px;height:30px',1,'bottom:40px;left:62px')}</div>`,
+  iosSheet: () => `<div class="ph"><div class="sheet"><div style="display:flex;gap:6px;height:32px"><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span></div><div class="r">Copy</div><div class="r">Add Bookmark</div><div class="r">Add to Favourites</div><div class="r hi">Add to Home Screen ⊞</div><div style="text-align:center;color:#d85a30;font-size:15px">⇣ ⇣</div></div>${ring('top:184px;left:4px;right:4px;height:30px',2,'top:218px;right:8px')}</div>`,
+  iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',3,'top:36px;right:10px')}</div>`,
+  ipadShare: () => `<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>${SHARE}</span></div>${lines(4)}${ring('top:2px;right:2px;width:32px;height:28px',1,'top:36px;right:6px')}</div>`
+};
+const step = (pic, title, text) => `<div class="st">${PICS[pic]()}<div class="tx"><b>${title}</b>${text}</div></div>`;
+const GUIDES = {
+  android: () => `
+    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    ${step('bannerChrome','အဆင့် (၁)','အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။')}
+    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>
+    ${step('msgrMenu','Messenger','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။')}
+    ${step('viberMenu','Viber','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။')}
+    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>
+    ${step('installBanner','အဆင့် (၁)','အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။')}
+    ${step('installDialog','အဆင့် (၂)','"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}
+    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>
+    ${step('chromeMenu','Chrome menu','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Add to Home screen" (သို့) "Install app" ကို နှိပ်ပါ။ စာရင်းထဲမှာ မမြင်ရရင် အောက်ကို ဆွဲချကြည့်ပါ။')}
+    <p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>`,
+  iphone: () => `
+    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    ${step('iosInApp','အဆင့် (၁)','⋯ (သို့) ⋮ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။ ⋯ က အပေါ် (သို့) အောက်မှာ ရှိနိုင်ပါတယ်။')}
+    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
+    ${step('iosShare','အဆင့် (၁)','အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။ မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို ရှာပါ။')}
+    ${step('iosSheet','အဆင့် (၂)','စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
+    ${step('iosAdd','အဆင့် (၃)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
+  ipad: () => `
+    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    ${step('iosInApp','အဆင့် (၁)','⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
+    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
+    ${step('ipadShare','အဆင့် (၁)','iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။')}
+    ${step('iosSheet','အဆင့် (၂)','စာရင်းကို အောက်ကို ဆွဲချပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
+    ${step('iosAdd','အဆင့် (၃)','"Add" ကို နှိပ်ပါ။')}`
+};
+
+function help(kind){
+  kind = kind || DEV.kind;
+  const ib = document.getElementById('inst'); if (ib) { ib.remove(); document.body.classList.remove('hasinst'); }
+  backBtn('ပင်မစာမျက်နှာသို့', home);
+  const names = { android: 'Android ဖုန်း / တက်ဘလက်', iphone: 'iPhone', ipad: 'iPad' };
+  app.innerHTML = `<h1>ဖုန်းမှာ App လို ထည့်နည်း</h1>
+  <p class="lead">တစ်ကြိမ် ထည့်ထားရင် Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။ ကိုယ့်ဖုန်း အမျိုးအစားကို ရွေးပါ။</p>
+  <div class="devs">${Object.keys(names).map(k=>`<button data-d="${k}" class="${k===kind?'on':''}">${names[k]}</button>`).join('')}</div>
+  ${GUIDES[kind]()}
+  <p class="note">ပုံများသည် ဥပမာပုံကြမ်း ဖြစ်ပြီး ဖုန်းအမျိုးအစား၊ ဗားရှင်းအလိုက် အနည်းငယ် ကွဲပြားနိုင်ပါတယ်။</p>
+  <button class="btn alt" id="hb">ပင်မစာမျက်နှာသို့ ပြန်သွားမည်</button>`;
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>help(b.dataset.d));
+  document.getElementById('hb').onclick = home;
+  scrollTo(0,0);
+}
+
+function exam(li,xi){
+  const L = DATA[li], X = L.exams[xi];
+  backBtn('အခန်းများသို့', ()=>level(li));
+  app.innerHTML = `<h1>${esc(X.title)}</h1><p class="lead">${esc(L.level)} · ${esc(X.sub)}<br>${esc(X.note)}</p>
+  ${X.qs.map((q,i)=>`<div class="xq"><span class="n">${my(i+1)}</span><span class="c">${esc(q.ch)}</span><p>${esc(q.q)}</p>
+   ${q.pending?`<div class="pend">အဖြေကို ဤအခန်း ဖတ်ပြီး စစ်ဆေးပြီးမှ ထည့်ပေးပါမည်။</div>`:
+   `<button class="show" data-s="${i}">အဖြေ ကြည့်မည်</button><div class="ans" id="a${i}" hidden>${esc(q.a.join('\n'))}\n<span class="pg">(${esc(q.pg)})</span>${q.warn?`<div class="warn">သတိပြုရန် — ${esc(q.warn)}</div>`:''}${q.tip?`<div class="tip"><b>ဖြေဆိုရန် အကြံပြုချက် —</b> ${esc(q.tip)}</div>`:''}<button class="rep" data-r="${i}" style="margin-top:12px">⚑ ဤအဖြေမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button></div>`}</div>`).join('')}`;
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ const q = X.qs[+b.dataset.r]; report({ level: L.level, where: X.title + ' · မေးခွန်း ' + my(+b.dataset.r+1), q: q.q, pg: q.pg }); });
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const a=document.getElementById('a'+b.dataset.s); a.hidden=!a.hidden; b.textContent=a.hidden?'အဖြေ ကြည့်မည်':'အဖြေ ဖုံးမည်'; });
+  scrollTo(0,0);
+}
+
+home();
+flushReports();
+setupInstall();
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
+}
+</script>
+</body>
+</html>
