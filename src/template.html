@@ -242,6 +242,10 @@ body.hasinst main{padding-bottom:260px}
 #toast{position:fixed;left:16px;right:16px;bottom:18px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 16px;font-size:.9rem;text-align:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:1}
 #updbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:.92rem;font-weight:700;min-height:56px}
+.cdc .hr{border-top:1px dashed var(--line);margin:8px 0}
+.enc{background:var(--accbg);border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:.88rem;text-align:start;line-height:1.9}
+.enc .src{display:block;color:var(--soft);font-size:.78rem}
+.score+.enc,.enc+#rm{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -438,6 +442,11 @@ function result(){
   app.innerHTML = `<h2>${esc(st.title)} — ပြီးဆုံးပါပြီ</h2>
   <div class="score"><div>ပထမအကြိမ်တည်းနဲ့ မှန်တာ</div><div class="big">${my(first)} / ${my(n)}</div><div>(${my(pct)} ရာခိုင်နှုန်း)</div>
   <div>${first===n?'အားလုံး မှန်ပါတယ်။ သာဓု ... သာဓု ... သာဓု':'အောက်မှာ အခန်းအလိုက် အမှားများကို ပြန်လည်လေ့လာနိုင်ပါတယ်။'}</div></div>
+  ${(()=>{ const lb = ENC[L.id] || [];
+     const PERFECT = [['အားလုံး ပထမအကြိမ်မှာပဲ မှန်ပါတယ်။ ကိုယ်ထင်ထားတာထက် ပိုသိနေပါပြီ၊ ဆက်လေ့လာပါ 🙂',''], ENC.gen[0]].concat(lb.filter(x=>/၃၀၄|၂၀၀/.test(x[1])));
+     const SOME = [ENC.gen[1], ['မှားခဲ့တဲ့ မေးခွန်းတွေကို ရက်ခြားပြီး ပြန်မေးပေးပါမယ်။ ပြန်ဖြေလေ ပိုမှတ်မိလေပါပဲ။',''], ENC.gen[2]].concat(lb.filter(x=>/၂၉၃/.test(x[1])));
+     const LOW = [ENC.gen[1], ['မှားခဲ့တာတွေကို အောက်မှာ စာမျက်နှာနဲ့တကွ ပြန်ကြည့်ပြီး မနက်ဖြန် ထပ်ဖြေကြည့်ပါ။ နည်းနည်းချင်းပါပဲ။',''], ENC.gen[0]].concat(lb.filter(x=>/၁၁၂|၂၀၀/.test(x[1])));
+     return encHTML(pickOne(first===n ? PERFECT : pct >= 50 ? SOME : LOW)); })()}
   ${missed.length?`<button class="btn" id="rm">မှားခဲ့တဲ့ မေးခွန်း ${my(missed.length)} ပုဒ်ကို ထပ်ဖြေမည်</button>`:''}
   <button class="btn alt" id="ra">အစကနေ ပြန်ဖြေမည် (အစီအစဉ်အသစ်)</button>
   <div class="sec">အခန်းအလိုက် ပြန်လည်သုံးသပ်ချက်</div>${recap}
@@ -833,13 +842,32 @@ function whyScreen(li, go){
 // ---- countdown on/off (asked once, ⏳ switch on every page)
 const cdOn = () => store.get('cd', null) === true;
 function syncCd(){ const b = document.getElementById('cdt'); if (!b) return; const anyDate = DATA.some(L => L.examDate); b.style.display = anyDate ? '' : 'none'; b.classList.toggle('on', cdOn()); b.setAttribute('aria-pressed', cdOn()); }
+// encouragement: book lines show their source page; everyday lines have none
+const ENC = {
+  gen: [['တစ်နေ့ နည်းနည်းချင်း လေ့ကျင့်ရုံနဲ့ မှတ်ဉာဏ် တဖြည်းဖြည်း ခိုင်လာပါတယ်။',''],
+        ['မှားမှာ မကြောက်ပါနဲ့၊ ဒီမှာ မှားဖူးပြီး အမှန်ကို သိသွားရင် စာမေးပွဲရောက်တဲ့အခါ ပိုမှတ်မိနေပါလိမ့်မယ်။',''],
+        ['စာကို ထပ်ခါထပ်ခါ ဖတ်တာထက် ဖတ်ပြီးသားကို ပြန်ဖြေကြည့်တာက ပိုမှတ်မိစေပါတယ်။',''],
+        ['ကိုယ်ထင်ထားတာထက် ပိုသိနေပါပြီ၊ ဆက်လေ့လာပါ 🙂',''],
+        ['ဒီနေ့ မေးခွန်း အနည်းငယ် ဖြေရင်ပဲ ဒီနေ့အတွက် လုံလောက်ပါပြီ။','']],
+  ba1: [['"လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့ သက်ဆိုင်တယ်။"','မိလိန္ဒပဉှာ · စာမျက်နှာ ၃၀၄'],
+        ['"သဒ္ဓါယ တရတီ ဩဃံ" — ယုံကြည်မှုနဲ့ ဖြတ်ကူးနိုင်တယ်။','မိလိန္ဒပဉှာ · စာမျက်နှာ ၁၁၂–၁၁၃'],
+        ['"မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့ အတွက် ဖြစ်တယ်။"','မိလိန္ဒပဉှာ · စာမျက်နှာ ၂၉၃']],
+  l3:  [['အပ္ပမာဒ — သတိတရားနဲ့ ထာဝရ သတိရှိနေပါ။','Diploma (၃) · စာမျက်နှာ ၂၀၀']]
+};
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const encHTML = it => `<div class="enc">🪷 ${it[0]}${it[1] ? `<span class="src">— ${it[1]}</span>` : ''}</div>`;
+const encPool = Ls => { let a = ENC.gen.slice(); Ls.forEach(L => { if (ENC[L.id]) a = a.concat(ENC[L.id]); }); return a; };
 function countdownHTML(Ls){
   if (!cdOn()) return '';
   const groups = {};
   Ls.forEach(L => { if (L.examDate && daysLeft(L) >= 0) (groups[L.examDate] = groups[L.examDate] || []).push(L); });
   return Object.keys(groups).sort().map(d => { const Lg = groups[d], n = daysLeft(Lg[0]);
-    return `<div class="cdc"><div class="s">${Lg.map(L => esc(L.level)).join(' နှင့် ')} စာမေးပွဲ</div><div class="n">${n === 0 ? 'ယနေ့' : my(n) + ' ရက်'}</div><div class="s">${fmtDay(examDay(Lg[0]))}</div></div>`; }).join('');
+    const enc = n === 0 ? ['အောင်မြင်ပါစေ 🪷 စိတ်အေးအေးနဲ့ ဖြေပါ။', ''] : n === 1 ? ['မနက်ဖြန်အတွက် ဒီည စောစော အနားယူပါ — အိပ်ရေးဝတာလည်း မှတ်ဉာဏ်အတွက် အရေးကြီးပါတယ်။', ''] : pickOne(encPool(Lg));
+    return `<div class="cdc"><div class="s">${Lg.map(L => esc(L.level)).join(' · ')}</div>
+    ${n === 0 ? `<div class="n">ယနေ့ စာမေးပွဲ</div>` : `<div class="s">စာမေးပွဲနေ့ ရောက်ရန်</div><div class="n">${n === 1 ? 'မနက်ဖြန်' : my(n) + ' ရက်'}</div><div class="s">${n === 1 ? 'စာမေးပွဲ ဖြေရမည်' : 'လိုပါသည်'}</div>`}
+    <div class="hr"></div><div>📅 စာမေးပွဲနေ့ — <b>${fmtDayShort(examDay(Lg[0]))}</b></div>${encHTML(enc)}</div>`; }).join('');
 }
+const fmtDayShort = n => { const x = dayToDate(n); return MONTHS[x.m] + ' ' + my(x.d) + ' ရက် (' + WDAYS[x.w] + ')'; };
 function askCdHTML(){
   if (store.get('cd', null) !== null || !DATA.some(L => L.examDate)) return '';
   return `<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ဘယ်စာမျက်နှာမှာမဆို အပေါ်က ⏳ ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>`;
@@ -860,7 +888,7 @@ function weekHTML(){
   const a = dayToDate(mon), b = dayToDate(mon + 6);
   return `<div class="wk"><b>ဒီအပတ် ${my(n)} ရက် လေ့လာခဲ့ပြီ</b><div class="wrow">${cells.join('')}</div>
   <div class="s">${MONTHS[a.m]} ${my(a.d)} – ${a.m === b.m ? '' : MONTHS[b.m] + ' '}${my(b.d)} · စုစုပေါင်း မေးခွန်း ${my(total)} ပုဒ် ဖြေပြီးပါပြီ</div>
-  <div class="s" style="margin-top:6px">${CHEER[Math.floor(Math.random() * CHEER.length)]}</div></div>`;
+  ${days.indexOf(t - 1) < 0 && days.some(x => x < t) ? `<div class="s" style="margin-top:6px">${CHEER[Math.floor(Math.random() * CHEER.length)]}</div>` : ''}</div>`;
 }
 
 // ---- sharing (phone's Share menu, copy as backup)

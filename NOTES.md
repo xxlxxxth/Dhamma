@@ -82,3 +82,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   Q8 (citta/cetasika can't be separated — Nāgasena & Buddhaghosa similes), Q9 (who can attain nibbāna;
   knowing its happiness before attaining), Q10 (dukkha that can't be removed; aim) are pending — answer them
   when writing Parts 16+.
+- Countdown card: "စာမေးပွဲနေ့ ရောက်ရန် / N ရက် / လိုပါသည်" + date line + a random encouraging line (ENC:
+  everyday lines + verified book lines with page). Day before / exam day have fixed lines.
+- Recap (end of any quiz) shows an encouraging line matched to the result (all right / ≥50% / <50%).
+- Week card's missed-day message shows only if yesterday was skipped.
