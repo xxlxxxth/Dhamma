@@ -78,3 +78,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Updates for home-screen users: build.py stamps a build id (<!--build:...--> + const BUILD).
   When the app returns to the screen (visibilitychange/pageshow, max once a minute) it fetches the page;
   if the id changed it reloads at once on home/level pages, otherwise shows a bar "tap to reopen".
+- B.A old exam ba1-x1388 (Batch 4, 28-6-2026): Q1–Q7 answered (Parts 1, 2, 5–6, 8, 11–12, 13, 16 pp. 311–314).
+  Q8 (citta/cetasika can't be separated — Nāgasena & Buddhaghosa similes), Q9 (who can attain nibbāna;
+  knowing its happiness before attaining), Q10 (dukkha that can't be removed; aim) are pending — answer them
+  when writing Parts 16+.
