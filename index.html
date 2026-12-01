@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261201153251-->
+<!--build:20261201153918-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2226%22%20fill%3D%22%237A1F12%22/%3E%3Cg%20fill%3D%22%23F2C14E%22%3E%3Cpath%20d%3D%22M55%2028%20C66%2042%2066%2062%2055%2078%20C44%2062%2044%2042%2055%2028%20Z%22/%3E%3Cpath%20d%3D%22M55%2078%20C40%2074%2030%2060%2030%2046%20C42%2050%2052%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2078%20C70%2074%2080%2060%2080%2046%20C68%2050%2058%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2080%20C38%2082%2024%2074%2018%2062%20C32%2060%2046%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Cpath%20d%3D%22M55%2080%20C72%2082%2086%2074%2092%2062%20C78%2060%2064%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2284%22%20width%3D%2250%22%20height%3D%224%22%20rx%3D%222%22/%3E%3C/g%3E%3C/svg%3E">
@@ -36,7 +36,7 @@ main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
 .lotusb{position:relative;width:96px;height:96px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lotusb svg{width:96px;height:96px;display:block}
 .lotusb .ring{position:absolute;top:-4px;left:-4px;right:-4px;bottom:-4px;border-radius:30px;border:2px solid var(--acc);opacity:0;pointer-events:none}
-.lotusb.lh .ring{animation:lring 2.2s ease-out infinite}
+.lotusb.lh .ring{animation:lring 3.5s ease-out infinite}
 @keyframes lring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
 .lhint{color:var(--acc);font-size:.85rem;margin-top:6px;transition:opacity .4s}
 .wis{display:none;text-align:start;background:var(--accbg);border-radius:14px;padding:12px 14px;margin:14px 0 0;line-height:1.9;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
@@ -84,7 +84,8 @@ button:disabled{cursor:default}
 .msg{border-radius:14px;padding:14px 18px;margin:6px 0 16px;font-size:.95rem}
 .msg.no{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
 .msg.ok{background:var(--okbg);border:2px solid var(--ok)}
-.msg.ok strong{color:var(--ok);display:block;font-size:1.05rem}
+.msg strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.msg.ok strong{color:var(--ok)}
 .pg{display:inline-block;margin-top:6px;color:var(--soft);font-size:.8rem}
 .hint{background:var(--accbg);border-radius:14px;padding:12px 18px;margin:0 0 16px;font-size:.9rem}
 .btn{display:block;width:100%;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:12px;font-size:1.05rem;font-weight:700;min-height:60px;margin:8px 0 12px}
@@ -267,7 +268,8 @@ body.hasinst main{padding-bottom:260px}
 @media (prefers-reduced-motion:reduce){#spl,#spl b,#tip.show,.a-drop,.a-turn,.a-in,.a-out,.a-no{animation-duration:.01s}#spl{animation-delay:.6s}}
 #toast{position:fixed;left:16px;right:16px;bottom:18px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 16px;font-size:.9rem;text-align:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:1}
-#updbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:.92rem;font-weight:700;min-height:56px}
+@keyframes updIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#updbar{display:block;width:100%;margin:0 0 14px;text-align:center;animation:updIn .4s ease;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:.92rem;font-weight:700;min-height:56px}
 .cdc .hr{border-top:1px dashed var(--line);margin:8px 0}
 .enc{background:var(--accbg);border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:.88rem;text-align:start;line-height:1.9}
 .enc .src{display:block;color:var(--soft);font-size:.78rem}
@@ -417,7 +419,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const WISSRC = { ba: "B.A Part (1) · မိလိန္ဒပဉှာ", l3: "Diploma Level (3)" };
   const PETALS = [["M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z", ".65", 58], ["M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z", ".65", -58], ["M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z", ".85", 34], ["M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z", ".85", -34]];
   const lotusHint = () => !store.get("lotus_tap", false) && store.get("lotus_vis", 0) < 6;
-  const lotusBtnHTML = () => '<button class="lotusb'.concat(lotusHint() ? " lh" : "", '" id="lotusb" aria-label="ကြာပွင့်ကို နှိပ်ပြီး ဉာဏ်အလင်း စကားတစ်ခု ဖတ်ရန်"><span class="ring"></span><svg viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E">').concat(PETALS.map((p) => '<g class="pt" data-a="'.concat(p[2], '" transform="rotate(0 55 79)"><path d="').concat(p[0], '" opacity="').concat(p[1], '"/></g>')).join(""), '<path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></svg></button>');
+  const lotusBtnHTML = () => '<button class="lotusb lh" id="lotusb" aria-label="ကြာပွင့်ကို နှိပ်ပြီး ဉာဏ်အလင်း စကားတစ်ခု ဖတ်ရန်"><span class="ring"></span><svg viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E">'.concat(PETALS.map((p) => '<g class="pt" data-a="'.concat(p[2], '" transform="rotate(0 55 79)"><path d="').concat(p[0], '" opacity="').concat(p[1], '"/></g>')).join(""), '<path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></svg></button>');
   const lotusHintHTML = () => lotusHint() ? '<div class="lhint" id="lhint">ကြာပွင့်ကို နှိပ်ကြည့်ပါ</div>' : "";
   function bindLotus() {
     const b = document.getElementById("lotusb");
@@ -458,7 +460,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (busy) return;
       busy = true;
       store.set("lotus_tap", true);
-      b.classList.remove("lh");
       const h = document.getElementById("lhint");
       if (h) h.style.opacity = 0;
       const box = document.getElementById("wis");
@@ -1496,7 +1497,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261201153251";
+  const BUILD = "20261201153918";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
@@ -1515,7 +1516,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         bar.id = "updbar";
         bar.textContent = "🪷 မေးခွန်းအသစ်/ပြင်ဆင်ချက် ရောက်ပါပြီ — နှိပ်ပြီး ပြန်ဖွင့်ပါ";
         bar.onclick = () => location.reload();
-        document.body.appendChild(bar);
+        const tp = document.querySelector(".top");
+        if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling);
+        else document.body.appendChild(bar);
+        try {
+          window.scrollTo(0, 0);
+        } catch (e) {
+        }
       }
     }).catch(() => {
     });
