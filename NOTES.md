@@ -3,6 +3,19 @@
 Free practice site for Suta Dhamma exams (Pyinnya Bhumi University), for older students.
 Live through Vercel from the `main` branch. `index.html` is generated — edit `src/` and rebuild.
 
+
+## RULE ZERO — textbook only, never memory (learned 1 Dec 2026)
+- The site promises every question is checked against the textbook. Outside knowledge is NOT allowed,
+  even when it is genuine (e.g. p.134 book prints "ယထာဘူတံ ဇာနာတိ ပဿတိ"; I had written the familiar
+  sutta form "ပဇာနာတိ" from memory). The ONLY correct form is the one printed on the page.
+- Familiar phrases are the danger zone (Pali especially): that is when I stop reading and start remembering.
+- Every quoted word (Burmese or Pali) must be copied from a ZOOMED crop (200 dpi+), letter by letter.
+  Never type a quote first and "confirm" it afterwards — copy from the page.
+- CHECKING MUST USE A DIFFERENT METHOD (user's subtraction rule): re-reading the page while looking at my
+  own text is NOT a check — same path, same bias. Real check = transcribe the zoomed crop BLIND (by a reader
+  that has never seen my text, e.g. a fresh helper agent), then compare the two strings with CODE
+  (character diff), not by eye. Any difference → zoom on that exact spot and settle it from the page.
+
 ## Files
 - `src/data.json` — all levels, chapters, questions, glossary (flashcards), old exams
 - `src/template.html` — page design and features; `/*DATA*/` is replaced by data.json
@@ -113,3 +126,10 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   unreadable = dropped, balance across levels, user approves list (file) before going live.
 - Later (when user has usage): add all levels + basic Abhidhamma books (keep those PDFs OUT of the repo; only short cited quotes in app).
 - Also: relabel existing encouragement sources "Diploma (၃)" → "Diploma Level (၃)".
+
+## RULE ONE — prove the method small before going big (learned 1 Dec 2026)
+- Before any large job (many questions, many pages, any batch), first ask: "how could this method be wrong,
+  and how would I know?" Design the independent check FIRST, not after.
+- Pilot on a small sample (~10–20 items) WITH the independent check, count the errors, show the user the
+  error rate, and only then scale up. A flaw found at item 20 is cheap; found at item 400 it costs everything.
+- Tell the user about uncertainty in the method up front, not after the work is done.
