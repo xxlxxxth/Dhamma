@@ -9,7 +9,9 @@ for L in data:
     for c in L['chapters']:
         for i, q in enumerate(c['qs']):
             assert len(q['o']) == 4 and 0 <= q['a'] < 4, (c['id'], i)
-html = (root / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False))
+import time
+build_id = time.strftime('%Y%m%d%H%M%S')
+html = (root / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False)).replace('/*BUILD*/', build_id)
 start = html.index("<script>\n(function(){ 'use strict';") + len('<script>\n')
 end = html.index('</script>', start)
 esb = shutil.which('esbuild') or '/opt/npm-tools/node_modules/esbuild/bin/esbuild'

@@ -75,3 +75,6 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Own-life reflection step in every lesson after reading (think / optional voice / skip; no typing).
 - Voice: checks MediaRecorder + getUserMedia; otherwise a "this phone can't record" message (+ in-app hint).
 - Messenger/Viber: if the page fails or stays blank (3 s in-app), the early script shows "⋯ → Open in Safari/Chrome".
+- Updates for home-screen users: build.py stamps a build id (<!--build:...--> + const BUILD).
+  When the app returns to the screen (visibilitychange/pageshow, max once a minute) it fetches the page;
+  if the id changed it reloads at once on home/level pages, otherwise shows a bar "tap to reopen".
