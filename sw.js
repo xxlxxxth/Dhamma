@@ -1,5 +1,5 @@
 // Network first: always try for the newest version, fall back to the saved copy when offline.
-const CACHE = 'dhamma-quiz-v33';
+const CACHE = 'dhamma-quiz-v34';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting()));
 });
