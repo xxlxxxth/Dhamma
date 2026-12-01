@@ -61,3 +61,17 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   Share: "share the app" button at bottom of home; small "ask a friend" button after a correct answer.
   Explain-it and your-own-life: short "why" box first; no typing; voice note optional, with
   "this phone/browser can't record" message when MediaRecorder/getUserMedia is missing.
+
+## Study features (built 1 Dec 2026) — code block "STUDY FEATURES" in template.html
+- Daily practice per level: due reviews first, then new; count = unmastered ÷ days to examDate (5–25), else 10.
+  Fixed for the day (store today_<level>). Spaced boxes 0,1,3,7,14,30 days (store srs_<level>).
+  "Ready" = box ≥ 2 = right on first try on two different days. Ready bars on chapter cards.
+- Why-testing screen shown once before the first daily practice.
+- ⏳ countdown: asked once (cd null/true/false), switch in the top bar on every page. examDate in data.json per level.
+- Week row (dates + this-week count + total answered + random encouragement) on home, only after first answer.
+- Share app (home, bottom) and "ask a friend" (after a correct answer) → navigator.share, else copy.
+  Shared link #q=<chapterId>.<index> opens that single question.
+- Explain-it on old exam questions: why box → optional voice note → tick answer lines → score saved (exm_...).
+- Own-life reflection step in every lesson after reading (think / optional voice / skip; no typing).
+- Voice: checks MediaRecorder + getUserMedia; otherwise a "this phone can't record" message (+ in-app hint).
+- Messenger/Viber: if the page fails or stays blank (3 s in-app), the early script shows "⋯ → Open in Safari/Chrome".

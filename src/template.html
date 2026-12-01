@@ -205,23 +205,59 @@ body.hasinst main{padding-bottom:260px}
 .tf p{margin:0 0 10px;font-weight:600}
 .tf .row button{min-height:56px}
 @media (prefers-reduced-motion:reduce){.track i{transition:none}.flash{transition:none}.flash.nudge{animation:none}}
+
+/* study features */
+.cdt{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--soft);font-size:1.1rem;opacity:.6}
+.cdt.on{opacity:1;border-color:var(--acc);background:var(--accbg)}
+.cdc{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:12px 16px;margin:0 0 14px;text-align:center}
+.cdc .n{font-size:2rem;font-weight:700;color:var(--acc);line-height:1.6}
+.cdc .s{color:var(--soft);font-size:.85rem}
+.wk{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.wk b{color:var(--acc)}
+.wk .s{color:var(--soft);font-size:.82rem;line-height:1.8}
+.wrow{display:flex;justify-content:space-between;margin:8px 0 4px}
+.wd{width:2.1em;height:2.1em;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--soft)}
+.wd.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+.wd.now{border-width:3px;border-color:var(--acc)}
+.card.ok{border-color:var(--ok);background:var(--okbg)}
+.rb{display:block;height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0 0}
+.rb i{display:block;height:100%;background:var(--ok)}
+.card span.rbt{font-size:.78rem}
+.why{background:var(--card);border-left:5px solid var(--acc);padding:10px 14px;margin:0 0 14px;font-size:.9rem;line-height:1.9}
+.why b{color:var(--acc)}
+.lcard.hl{border-color:var(--acc);background:var(--accbg)}
+.sm{display:inline-block;background:none;border:2px solid var(--line);color:var(--soft);border-radius:22px;padding:4px 16px;font-size:.85rem;min-height:48px;margin:0 0 8px}
+.micbox{text-align:center;margin:6px 0 10px}
+.mic{width:96px;height:96px;border-radius:50%;border:3px solid var(--acc);background:var(--card);font-size:2.2rem;margin:4px auto}
+.mic.on{background:var(--nobg);border-color:var(--no)}
+.micbox .s{color:var(--soft);font-size:.82rem}
+.micbox audio{width:100%;margin-top:8px}
+.nomic{border:2px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--soft);font-size:.88rem;line-height:1.9}
+.pt{display:flex;gap:12px;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:.92rem;line-height:1.9;white-space:pre-wrap}
+.pt .box{flex:none;width:1.6em;height:1.6em;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700}
+.pt.on{border-color:var(--ok);background:var(--okbg)}
+.pt.on .box{background:var(--ok);border-color:var(--ok);color:var(--onok)}
+.show.ex{border-color:var(--acc);color:var(--acc)}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 16px;font-size:.9rem;text-align:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lotus" viewBox="0 0 110 110"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E"><path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><path d="M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z" opacity=".85"/><path d="M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z" opacity=".85"/><path d="M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z" opacity=".65"/><path d="M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z" opacity=".65"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></symbol></defs></svg>
 <main>
 <div class="top"><span id="topl"></span>
-<div class="tools"><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
+<div class="tools"><button id="cdt" class="cdt" aria-label="စာမေးပွဲ ကျန်ရက် ပြ/ဖျောက်" aria-pressed="false">⏳</button><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
 <div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး">A−</button><button id="zp" aria-label="စာလုံးကြီး">A+</button></div></div></div>
 <div id="app"><p class="note" style="text-align:center;padding:40px 0">ဖွင့်နေပါသည်…</p></div>
 </main>
 <script>
 if(!Array.prototype.flatMap){Array.prototype.flatMap=function(f,t){var r=[];for(var i=0;i<this.length;i++){var v=f.call(t,this[i],i,this);if(Array.isArray(v))r.push.apply(r,v);else r.push(v);}return r;};}
-window.__dqErr=function(m){try{var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok')){a.innerHTML='<div style="padding:24px 8px;line-height:2"><b>ဤဖုန်းတွင် ဖွင့်ရာ၌ ပြဿနာ ရှိနေပါသည်။</b><br>အမှားကို အလိုအလျောက် သတင်းပို့ပြီးပါပြီ။ မကြာမီ ပြင်ပေးပါမည်။<br><small style="opacity:.7">'+String(m).slice(0,160).replace(/</g,'&lt;')+'</small></div>';}
+window.__dqErr=function(m){try{var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok')){var ia=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\/|Telegram/i.test(navigator.userAgent),io=/iPhone|iPad|iPod/.test(navigator.userAgent);
+a.innerHTML='<div style="padding:24px 8px;line-height:2">'+(ia?'<div style="border:2px solid #e6b65a;border-radius:14px;padding:12px 14px;margin-bottom:14px"><b>'+(io?'Messenger / Viber ထဲမှာ မပွင့်ရင် ⋯ ကိုနှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။':'Messenger / Viber ထဲမှာ မပွင့်ရင် ⋮ ကိုနှိပ်ပြီး "Open in Chrome" (သို့) "Open in browser" ကို နှိပ်ပါ။')+'</b></div>':'')+'<b>ဤဖုန်းတွင် ဖွင့်ရာ၌ ပြဿနာ ရှိနေပါသည်။</b><br>အမှားကို အလိုအလျောက် သတင်းပို့ပြီးပါပြီ။ မကြာမီ ပြင်ပေးပါမည်။<br><small style="opacity:.7">'+String(m).slice(0,160).replace(/</g,'&lt;')+'</small></div>';}
 var k='dq_errsent';if(localStorage.getItem(k)===String(m))return;localStorage.setItem(k,String(m));
 var x=new XMLHttpRequest();x.open('POST','https://api.web3forms.com/submit');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({access_key:'8678f483-c179-49a3-a695-7e19e5ac73a3',subject:'Dhamma site error (auto)',message:String(m)+'\n\n'+navigator.userAgent+'\n'+location.href}));}catch(e){}};
 window.onerror=function(m,s,l,c){window.__dqErr(m+' @'+l+':'+c);};
-setTimeout(function(){var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok'))window.__dqErr('blank: page did not finish loading');},8000);
+setTimeout(function(){var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok'))window.__dqErr('blank: page did not finish loading');},/FBAN|FBAV|FB_IAB|Messenger|Viber/i.test(navigator.userAgent)?3000:8000);
 </script>
 <script>
 (function(){ 'use strict';
@@ -260,13 +296,18 @@ const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:
 
 function home(){
   backBtn('', null);
+  curView = home;
   app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
   <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
+  ${askCdHTML()}${countdownHTML(DATA)}${weekHTML()}
   ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
   ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
   <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
+  <button class="btn alt" id="shapp">📤 ဒီ App ကို မိတ်ဆွေတွေထံ မျှဝေမည်</button>
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+  bindAskCd();
+  document.getElementById('shapp').onclick = shareApp;
   document.getElementById('hlp').onclick = () => { if (installPrompt) { const pr = installPrompt; installPrompt = null; try { pr.prompt(); } catch(e) { help(); } } else help(); };
   const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
@@ -277,14 +318,21 @@ function bestTag(id, n){ const b = store.get('best_'+id, null); return b==null ?
 function level(li){
   const L = DATA[li];
   backBtn('အဆင့်များသို့', home);
-  const done = L.chapters.filter(c=>store.get('best_'+c.id,null)!=null).length;
-  app.innerHTML = `<h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}<br>လေ့ကျင့်ပြီး အခန်း ${my(done)} / ${my(L.chapters.length)}</p>
+  curView = () => level(li);
+  const lr = levelReady(L), plan = dailyPlan(li);
+  const s0 = srsGet(L), dueN = plan.items.filter(it => s0[qkey(L.chapters[it.ci], it.qi)]).length;
+  app.innerHTML = `<h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}<br>အသင့်ဖြစ်ပြီး မေးခွန်း ${my(lr.r)} / ${my(lr.t)}</p>
+  ${askCdHTML()}${countdownHTML([L])}
+  ${plan.done ? `<button class="card ok" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>မနက်ဖြန် အသစ် ပြန်လာပါမယ်။ ဆက်လုပ်ချင်ရင် နှိပ်ပါ — နောက်ထပ် ၅ ပုဒ်</span></button>`
+   : `<button class="card hl" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း</b><span>မေးခွန်း ${my(plan.items.length)} ပုဒ် · ${dueN ? 'ပြန်မေး ' + my(dueN) + ' · ' : ''}အသစ် ${my(plan.items.length - dueN)} · အခန်းအားလုံးမှ</span></button>`}
   ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
   ${(L.glossary||[]).length?`<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် ${my(L.glossary.length)} ခု</span></button>`:''}
   <div class="sec">အခန်းအလိုက် လေ့ကျင့်ရန်</div>
-  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}</button>`).join('')}
+  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}<span class="rb"><i style="width:${readyOf(L,c)/c.qs.length*100}%"></i></span><span class="rbt">အသင့် ${my(readyOf(L,c))} / ${my(c.qs.length)}</span></button>`).join('')}
   ${(L.exams||[]).length?`<div class="sec">မေးခွန်းဟောင်းများ</div>`+L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span></button>`).join(''):''}
   <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>`;
+  bindAskCd();
+  document.getElementById('dly').onclick = () => startDaily(li, plan.done);
   const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
   const fc = document.getElementById('fc'); if (fc) fc.onclick = () => flash(li);
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const ci = +b.dataset.c, c = L.chapters[ci]; if (c.lessons) chapter(li, ci); else begin(li, pool(li,[ci]), c.title, c.id); });
@@ -351,10 +399,13 @@ function pick(oi, btn){
   }
   app.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; if (+b.dataset.o!==Q.a && !b.classList.contains('wrong')) b.classList.add('dim'); });
   btn.classList.add('right'); btn.querySelector('.k').textContent = '✓';
+  srsRecord(DATA[st.li], cc.C, it.qi, !it.wrong.length);
   const last = st.pos === st.items.length-1;
   fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div>
   <button class="btn" id="nx">${last?'ရလဒ် ကြည့်မည်':'နောက်မေးခွန်း ›'}</button>
+  <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>
   <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>`;
+  document.getElementById('askf').onclick = () => shareQ(DATA[st.li], cc.C, it.qi);
   document.getElementById('rp').onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
   const nx = document.getElementById('nx');
   nx.onclick = () => { if (last) result(); else { st.pos++; show(); } };
@@ -365,6 +416,7 @@ function result(){
   const L = DATA[st.li], n = st.items.length;
   const first = st.items.filter(i=>!i.wrong.length).length;
   const pct = Math.round(first/n*100);
+  if (st.daily){ const pl = store.get('today_'+L.id, null); if (pl && pl.day === today()) { pl.done = true; store.set('today_'+L.id, pl); } }
   if (st.bestId){ const b = store.get('best_'+st.bestId, -1); if (first > b) store.set('best_'+st.bestId, first); }
   const missed = st.items.filter(i=>i.wrong.length);
   const byCh = {};
@@ -615,7 +667,7 @@ function chapter(li, ci){
 function lesson(li, ci, i){
   const L = DATA[li], C = L.chapters[ci], LS = C.lessons[i];
   store.set('resume', { l: L.id, c: C.id, i });
-  const phases = ['read', ...LS.checks.map((_,k)=>'c'+k), 'game', 'done'];
+  const phases = ['read', 'reflect', ...LS.checks.map((_,k)=>'c'+k), 'game', 'done'];
   let ph = 0;
   backBtn('သင်ခန်းစာများသို့', ()=>chapter(li,ci));
   const head = () => `<div class="bar"><span>${esc(C.title)} · သင်ခန်းစာ ${my(i+1)}</span><span>${esc(LS.pages)}</span></div>
@@ -623,7 +675,13 @@ function lesson(li, ci, i){
   const next = () => { ph++; draw(); };
   const draw = () => {
     const p = phases[ph];
-    if (p === 'read') {
+    if (p === 'reflect') {
+      app.innerHTML = head() + reflectHTML();
+      bindMic();
+      document.getElementById('nx').onclick = () => { if (micStop) micStop(); next(); };
+      document.getElementById('sk').onclick = () => { if (micStop) micStop(); next(); };
+      scrollTo(0,0);
+    } else if (p === 'read') {
       app.innerHTML = head() + `<h2>${esc(LS.t)}</h2>${LS.cards.map(c=>`<div class="lcard">${esc(c[0])}<span class="pg">(${esc(c[1])})</span></div>`).join('')}<button class="btn" id="nx">နားလည်ပြီ — စစ်ကြည့်မည် ›</button>`;
       document.getElementById('nx').onclick = next;
     } else if (p[0] === 'c') {
@@ -702,19 +760,218 @@ const GAMES = {
   }
 };
 
+/* ================= STUDY FEATURES (1 Dec 2026) =================
+   Spaced daily practice tied to the exam date, ready bars, countdown,
+   week row, explain-it, own-life prompt, voice note, sharing.
+   NOTE: no destructuring here (old Safari build). */
+const DAYMS = 864e5;
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / DAYMS); };
+const dayToDate = n => { const d = new Date(n*DAYMS); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), w: d.getUTCDay() }; };
+const MONTHS = ['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
+const WDAYS = ['တနင်္ဂနွေ','တနင်္လာ','အင်္ဂါ','ဗုဒ္ဓဟူး','ကြာသပတေး','သောကြာ','စနေ'];
+const INTERVAL = [0, 1, 3, 7, 14, 30];
+const examDay = L => { if (!L.examDate) return null; const p = L.examDate.split('-'); return Math.floor(Date.UTC(+p[0], +p[1]-1, +p[2]) / DAYMS); };
+const daysLeft = L => { const e = examDay(L); return e == null ? null : e - today(); };
+const fmtDay = n => { const x = dayToDate(n); return my(x.y)+' '+MONTHS[x.m]+' '+my(x.d)+' ('+WDAYS[x.w]+')'; };
+
+// ---- spaced review record: srs_<level> = { "chapterId.qi": [box, due, lastDay] }
+const srsGet = L => store.get('srs_'+L.id, {});
+const qkey = (C, qi) => C.id + '.' + qi;
+function srsRecord(L, C, qi, firstTry){
+  const s = srsGet(L), k = qkey(C, qi), t = today();
+  const e = s[k] || [0, t, -1];
+  if (firstTry) { if (e[2] !== t) e[0] = Math.min(e[0] + 1, INTERVAL.length - 1); e[1] = t + INTERVAL[e[0]]; }
+  else { e[0] = e[0] >= 2 ? 1 : 0; e[1] = t + 1; }
+  e[2] = t; s[k] = e; store.set('srs_'+L.id, s);
+  const days = store.get('days', []); if (days.indexOf(t) < 0) { days.push(t); store.set('days', days.slice(-120)); }
+  store.set('total', store.get('total', 0) + 1);
+}
+const mastered = (s, C, qi) => { const e = s[qkey(C, qi)]; return !!e && e[0] >= 2; };
+function readyOf(L, C){ const s = srsGet(L); let n = 0; C.qs.forEach((_, qi) => { if (mastered(s, C, qi)) n++; }); return n; }
+function levelReady(L){ let r = 0, t = 0; L.chapters.forEach(C => { r += readyOf(L, C); t += C.qs.length; }); return { r: r, t: t }; }
+
+// ---- today's set, fixed for the day
+function dailyPlan(li){
+  const L = DATA[li], t = today(), saved = store.get('today_'+L.id, null);
+  if (saved && saved.day === t) return saved;
+  const s = srsGet(L), due = [], fresh = [], rest = [];
+  L.chapters.forEach((C, ci) => C.qs.forEach((_, qi) => {
+    const e = s[qkey(C, qi)], it = { ci: ci, qi: qi };
+    if (!e) fresh.push(it); else if (e[1] <= t) due.push([e[1], it]); else if (e[0] < 2) rest.push(it);
+  }));
+  due.sort((a, b) => a[0] - b[0]);
+  const lr = levelReady(L), left = daysLeft(L);
+  const need = lr.t - lr.r;
+  const per = left != null && left > 0 ? Math.max(5, Math.min(25, Math.ceil(need / left))) : 10;
+  const pick = due.map(x => x[1]).concat(shuffle(fresh), shuffle(rest)).slice(0, per);
+  const plan = { day: t, items: pick, done: false };
+  store.set('today_'+L.id, plan);
+  return plan;
+}
+function startDaily(li, extra){
+  const L = DATA[li];
+  let items;
+  if (extra) { const s = srsGet(L), pool5 = []; L.chapters.forEach((C, ci) => C.qs.forEach((_, qi) => { if (!mastered(s, C, qi)) pool5.push({ ci: ci, qi: qi }); })); items = shuffle(pool5.length ? pool5 : pool(li, L.chapters.map((_, i) => i))).slice(0, 5); }
+  else items = dailyPlan(li).items;
+  const go = () => { begin(li, items, extra ? 'နောက်ထပ် ၅ ပုဒ်' : 'ယနေ့ လေ့ကျင့်ခန်း', null); st.daily = !extra; };
+  if (!store.get('why_seen', false)) whyScreen(li, go); else go();
+}
+function whyScreen(li, go){
+  backBtn('ပြန်သွားမည်', () => level(li));
+  app.innerHTML = `<h1>ဘာကြောင့် မေးခွန်းဖြေတာ ပိုမှတ်မိသလဲ</h1>
+  <div class="lcard">စာ ပြန်ဖတ်တာ၊ တရားနာတာက ခေါင်းထဲကို <b>"ထည့်"</b> တာပါ။ မေးခွန်းဖြေတာက ခေါင်းထဲက <b>"ပြန်ထုတ်"</b> တာပါ။ ပြန်ထုတ်လေ ပိုစွဲလေ ဖြစ်ပါတယ်။</div>
+  <div class="lcard">မှားခဲ့တဲ့ မေးခွန်းတွေကို <b>၁ ရက်၊ ၃ ရက်၊ ၇ ရက်</b> ခြားပြီး ပြန်မေးပေးပါမယ်။ ရက်ခြားပြီး ပြန်ဖြေတာက တစ်နေ့တည်း အကြိမ်ကြိမ် ဖြေတာထက် ပိုကြာကြာ မှတ်မိစေပါတယ်။</div>
+  <div class="lcard">မေးခွန်း တစ်ပုဒ်ကို <b>ရက်မတူ နှစ်ကြိမ်</b> ပထမအကြိမ်မှာပဲ မှန်အောင် ဖြေနိုင်ရင် "သိပြီ" လို့ မှတ်ပါတယ်။ အခန်းတိုင်းမှာ အသင့်ဖြစ်မှု ဘားလေး တဖြည်းဖြည်း ပြည့်လာပါမယ်။</div>
+  <button class="btn" id="ok">နားလည်ပါပြီ — စမည်</button>`;
+  document.getElementById('ok').onclick = () => { store.set('why_seen', true); go(); };
+  scrollTo(0, 0);
+}
+
+// ---- countdown on/off (asked once, ⏳ switch on every page)
+const cdOn = () => store.get('cd', null) === true;
+function syncCd(){ const b = document.getElementById('cdt'); if (!b) return; const anyDate = DATA.some(L => L.examDate); b.style.display = anyDate ? '' : 'none'; b.classList.toggle('on', cdOn()); b.setAttribute('aria-pressed', cdOn()); }
+function countdownHTML(Ls){
+  if (!cdOn()) return '';
+  const groups = {};
+  Ls.forEach(L => { if (L.examDate && daysLeft(L) >= 0) (groups[L.examDate] = groups[L.examDate] || []).push(L); });
+  return Object.keys(groups).sort().map(d => { const Lg = groups[d], n = daysLeft(Lg[0]);
+    return `<div class="cdc"><div class="s">${Lg.map(L => esc(L.level)).join(' နှင့် ')} စာမေးပွဲ</div><div class="n">${n === 0 ? 'ယနေ့' : my(n) + ' ရက်'}</div><div class="s">${fmtDay(examDay(Lg[0]))}</div></div>`; }).join('');
+}
+function askCdHTML(){
+  if (store.get('cd', null) !== null || !DATA.some(L => L.examDate)) return '';
+  return `<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ဘယ်စာမျက်နှာမှာမဆို အပေါ်က ⏳ ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>`;
+}
+function bindAskCd(){ const y = document.getElementById('cdy'); if (!y) return; y.onclick = () => { store.set('cd', true); syncCd(); refresh(); }; document.getElementById('cdn').onclick = () => { store.set('cd', false); syncCd(); refresh(); }; }
+let curView = null;
+const refresh = () => { if (curView) curView(); };
+
+// ---- week row + random encouragement
+const CHEER = ['တစ်ရက် နှစ်ရက် ကျော်သွားလည်း ကိစ္စမရှိပါဘူး။ လေ့လာခဲ့သမျှ အားလုံး မှတ်ထားပြီးသားပါ။',
+               'အားတဲ့နေ့ ပြန်လာခဲ့ပါ။ အရင် လေ့လာထားတာတွေ ဒီအတိုင်း ရှိနေပါတယ်။',
+               'ရက်ကျော်သွားရင်လည်း စိတ်မပူပါနဲ့။ ပြန်လာတဲ့နေ့က ဆက်လုပ်ရုံပါပဲ။'];
+function weekHTML(){
+  const total = store.get('total', 0); if (!total) return '';
+  const t = today(), w = dayToDate(t).w, mon = t - ((w + 6) % 7), days = store.get('days', []);
+  let n = 0; const cells = [];
+  for (let i = 0; i < 7; i++) { const d = mon + i, on = days.indexOf(d) >= 0; if (on) n++; cells.push(`<span class="wd ${on ? 'on' : ''} ${d === t ? 'now' : ''}">${my(dayToDate(d).d)}</span>`); }
+  const a = dayToDate(mon), b = dayToDate(mon + 6);
+  return `<div class="wk"><b>ဒီအပတ် ${my(n)} ရက် လေ့လာခဲ့ပြီ</b><div class="wrow">${cells.join('')}</div>
+  <div class="s">${MONTHS[a.m]} ${my(a.d)} – ${a.m === b.m ? '' : MONTHS[b.m] + ' '}${my(b.d)} · စုစုပေါင်း မေးခွန်း ${my(total)} ပုဒ် ဖြေပြီးပါပြီ</div>
+  <div class="s" style="margin-top:6px">${CHEER[Math.floor(Math.random() * CHEER.length)]}</div></div>`;
+}
+
+// ---- sharing (phone's Share menu, copy as backup)
+const SITE = () => location.origin + location.pathname;
+function toast(msg){ let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.className = 'show'; clearTimeout(t._h); t._h = setTimeout(() => { t.className = ''; }, 3500); }
+function copyText(s){
+  const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, s.length); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok; } catch (e) { return false; } };
+  const done = ok => toast(ok ? 'ကူးယူပြီးပါပြီ — Messenger / Viber မှာ ကပ်ပြီး ပို့ပါ' : 'ကူးလို့ မရပါ — ဖုန်းရဲ့ Share ကို သုံးပါ');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => done(true), () => done(fallback()));
+  else done(fallback());
+}
+function shareIt(text, url){
+  if (navigator.share) { navigator.share({ text: text, url: url }).catch(e => { if (e && e.name !== 'AbortError') copyText(text + '\n' + url); }); }
+  else copyText(text + '\n' + url);
+}
+const shareApp = () => shareIt('🪷 သုတဓမ္မ စာမေးပွဲ လေ့ကျင့်ရန် — အခမဲ့ မေးခွန်းများ၊ ဝေါဟာရကတ်များ၊ မေးခွန်းဟောင်း အဖြေများ', SITE());
+function shareQ(L, C, qi){
+  const Q = C.qs[qi];
+  shareIt('🪷 ဓမ္မ မေးခွန်းလေး တစ်ခု —\n' + Q.p + '\n(' + L.level + ' · ' + C.title + ' · ' + Q.pg + ')\nဖြေကြည့်ပြီး ဒီမှာ စစ်ပါ 👉', SITE() + '#q=' + C.id + '.' + qi);
+}
+function openFromLink(){
+  const m = /^#q=([\w-]+)\.(\d+)$/.exec(location.hash || ''); if (!m) return false;
+  try { history.replaceState(null, '', SITE()); } catch (e) {}
+  for (let li = 0; li < DATA.length; li++) { const ci = DATA[li].chapters.findIndex(c => c.id === m[1]);
+    if (ci >= 0 && DATA[li].chapters[ci].qs[+m[2]]) { begin(li, [{ ci: ci, qi: +m[2] }], 'မိတ်ဆွေ ပို့ထားတဲ့ မေးခွန်း', null); return true; } }
+  return false;
+}
+
+// ---- voice note (optional). Checks the phone first.
+const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const noMicMsg = () => `ဒီဖုန်း (သို့) ဒီ browser မှာ အသံသွင်းလို့ မရပါ။<br>ကျယ်ကျယ် ပြောကြည့်ရုံပါပဲ — အကျိုးအတူတူ ရပါတယ်။${DEV.inApp ? '<br><small>အသံသွင်းချင်ရင် ⋯ → "Open in Safari / Chrome" နဲ့ ဖွင့်ပါ။</small>' : ''}`;
+function micHTML(){ return `<div class="micbox" id="micbox">${canRecord() ? `<button class="mic" id="mic" aria-label="အသံသွင်း">🎙</button><div class="s" id="mics">အသံသွင်းချင်ရင် နှိပ်ပါ (မဖြစ်မနေ မဟုတ်)</div><audio id="mica" controls hidden></audio>` : `<div class="nomic">${noMicMsg()}</div>`}</div>`; }
+let micStop = null;
+function bindMic(){
+  const b = document.getElementById('mic'); if (!b) return;
+  const s = document.getElementById('mics'), a = document.getElementById('mica');
+  let rec = null, chunks = [], timer = null, secs = 0, stream = null;
+  micStop = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
+  b.onclick = () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st2 => {
+      stream = st2; chunks = []; rec = new MediaRecorder(stream);
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { clearInterval(timer); b.classList.remove('on'); stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); a.src = URL.createObjectURL(blob); a.hidden = false;
+        s.textContent = 'ပြန်နားထောင်လို့ ရပါတယ် (ဖုန်းထဲမှာပဲ — ဘယ်ကိုမှ မပို့ပါ)'; };
+      rec.start(); secs = 0; b.classList.add('on'); s.textContent = 'အသံသွင်းနေသည် — ရပ်ရန် ထပ်နှိပ်ပါ';
+      timer = setInterval(() => { secs++; s.textContent = 'အသံသွင်းနေသည် · ' + my(secs) + ' စက္ကန့် — ရပ်ရန် ထပ်နှိပ်ပါ'; }, 1000);
+    }).catch(() => { document.getElementById('micbox').innerHTML = `<div class="nomic">မိုက်ခရိုဖုန်း သုံးခွင့် မပေးထားပါ။<br>ကျယ်ကျယ် ပြောကြည့်ရုံပါပဲ — အကျိုးအတူတူ ရပါတယ်။</div>`; });
+  };
+}
+
+// ---- explain it (old exam questions): speak from memory, then tick the key points
+function explain(li, xi, qi){
+  const L = DATA[li], X = L.exams[xi], q = X.qs[qi];
+  const pts = q.a.filter(x => x.trim());
+  backBtn('မေးခွန်းဟောင်းသို့', () => { if (micStop) micStop(); exam(li, xi); });
+  app.innerHTML = `<div class="bar"><span>${esc(X.title)}</span><span>မေးခွန်း ${my(qi+1)}</span></div>
+  <div class="why"><b>ဘာကြောင့်လဲ</b><br>စာအုပ်ပိတ်ပြီး ကိုယ့်စကားနဲ့ ပြန်ပြောကြည့်ရင် သင်ထားတာကို ပြန်စဉ်းစားရပြီး ပိုကြာကြာ မှတ်မိပါတယ်။ တကယ့်လူကို ပြောစရာ မလိုပါ — ကိုယ့်ဘာသာ ကျယ်ကျယ် ပြောရုံ (သို့) အသံသွင်းရုံပါပဲ။ စာရေးစရာ မလိုပါ။</div>
+  <div class="lcard"><b>🗣 စာအုပ် မကြည့်ဘဲ ဖြေကြည့်ပါ</b><br>${esc(q.q)}</div>
+  ${micHTML()}
+  <button class="btn" id="dn">ပြောပြီးပြီ — အဖြေနဲ့ တိုက်ကြည့်မည်</button>`;
+  bindMic();
+  document.getElementById('dn').onclick = () => {
+    if (micStop) micStop();
+    const got = {};
+    const draw = () => {
+      const n = Object.keys(got).length;
+      app.innerHTML = `<div class="bar"><span>${esc(X.title)}</span><span>မေးခွန်း ${my(qi+1)}</span></div>
+      <p class="lead" style="margin-bottom:10px">ကိုယ်ပြောခဲ့တဲ့ထဲ ပါတဲ့ အချက်တွေကို နှိပ်ပါ</p>
+      ${pts.map((p, i) => `<button class="pt ${got[i] ? 'on' : ''}" data-p="${i}"><span class="box">${got[i] ? '✓' : ''}</span><span>${esc(p.trim())}</span></button>`).join('')}
+      <p class="note" style="margin-top:6px">(${esc(q.pg)})</p>
+      <button class="btn" id="fin">စစ်ပြီးပြီ (${my(n)} / ${my(pts.length)})</button>`;
+      app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const i = +b.dataset.p; if (got[i]) delete got[i]; else got[i] = 1; draw(); });
+      document.getElementById('fin').onclick = () => {
+        store.set('exm_' + X.id + '_' + qi, { got: n, of: pts.length, day: today() });
+        const t = today(), days = store.get('days', []); if (days.indexOf(t) < 0) { days.push(t); store.set('days', days.slice(-120)); }
+        app.innerHTML = `<div class="msg ok" style="text-align:center"><strong style="font-size:1.6rem">${my(n)} / ${my(pts.length)} ချက်</strong>${n === pts.length ? 'အပြည့်ပါပဲ — တကယ် နားလည်ပါပြီ 🙂' : n * 2 >= pts.length ? 'ကောင်းပါတယ်။ မပါခဲ့တဲ့ အချက်တွေကို ' + esc(q.pg) + ' မှာ ပြန်ဖတ်ပြီး မနက်ဖြန် ထပ်ပြောကြည့်ပါ။' : 'မပါခဲ့တဲ့ အချက်တွေကို ' + esc(q.pg) + ' မှာ ပြန်ဖတ်ပြီး နောက်တစ်ခါ ထပ်ပြောကြည့်ပါ။'}</div>
+        <button class="btn" id="bk2">မေးခွန်းဟောင်းသို့</button><button class="btn alt" id="ag">ထပ်ပြောကြည့်မည်</button>`;
+        document.getElementById('bk2').onclick = () => exam(li, xi);
+        document.getElementById('ag').onclick = () => explain(li, xi, qi);
+        scrollTo(0, 0);
+      };
+    };
+    draw(); scrollTo(0, 0);
+  };
+  scrollTo(0, 0);
+}
+
+// ---- own-life prompt (in lessons, after reading). No typing.
+function reflectHTML(){
+  return `<div class="why"><b>ဘာကြောင့်လဲ</b><br>ကိုယ့်ဘဝနဲ့ ဆက်စပ်ထားတဲ့ အချက်ကို ပိုကြာကြာ မှတ်မိပါတယ်။ စိတ်ထဲမှာ တွေးရုံပါပဲ — စာရေးစရာ မလိုပါ။</div>
+  <div class="lcard hl"><b>💭 ကိုယ့်ဘဝနဲ့ ယှဉ်ကြည့်ပါ</b><br>ခုနက ဖတ်ခဲ့တဲ့ အချက်တွေထဲက တစ်ခုခုကို ကိုယ့်ဘဝမှာ (သို့) ကိုယ်သိတဲ့ လူတွေမှာ တွေ့ဖူးသလား — ခဏလောက် စဉ်းစားကြည့်ပါ။</div>
+  ${micHTML()}
+  <button class="btn" id="nx">စိတ်ထဲ တွေးပြီးပြီ — ရှေ့ဆက်မည်</button><button class="btn alt" id="sk">ကျော်မည်</button>`;
+}
+
 function exam(li,xi){
   const L = DATA[li], X = L.exams[xi];
   backBtn('အခန်းများသို့', ()=>level(li));
   app.innerHTML = `<h1>${esc(X.title)}</h1><p class="lead">${esc(L.level)} · ${esc(X.sub)}<br>${esc(X.note)}</p>
   ${X.qs.map((q,i)=>`<div class="xq"><span class="n">${my(i+1)}</span><span class="c">${esc(q.ch)}</span><p>${esc(q.q)}</p>
    ${q.pending?`<div class="pend">အဖြေကို ဤအခန်း ဖတ်ပြီး စစ်ဆေးပြီးမှ ထည့်ပေးပါမည်။</div>`:
-   `<button class="show" data-s="${i}">အဖြေ ကြည့်မည်</button><div class="ans" id="a${i}" hidden>${esc(q.a.join('\n'))}\n<span class="pg">(${esc(q.pg)})</span>${q.warn?`<div class="warn">သတိပြုရန် — ${esc(q.warn)}</div>`:''}${q.tip?`<div class="tip"><b>ဖြေဆိုရန် အကြံပြုချက် —</b> ${esc(q.tip)}</div>`:''}<button class="rep" data-r="${i}" style="margin-top:12px">⚑ ဤအဖြေမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button></div>`}</div>`).join('')}`;
+   `${(()=>{ const r = store.get('exm_'+X.id+'_'+i, null); return `<button class="show ex" data-e="${i}">🗣 အဖြေ မကြည့်ခင် ပြောကြည့်မည်</button>${r?`<span class="tag ${r.got===r.of?'best':''}">ပြီးခဲ့တဲ့အကြိမ် ${my(r.got)} / ${my(r.of)} ချက်</span>`:''}`; })()}
+   <button class="show" data-s="${i}">အဖြေ ကြည့်မည်</button><div class="ans" id="a${i}" hidden>${esc(q.a.join('\n'))}\n<span class="pg">(${esc(q.pg)})</span>${q.warn?`<div class="warn">သတိပြုရန် — ${esc(q.warn)}</div>`:''}${q.tip?`<div class="tip"><b>ဖြေဆိုရန် အကြံပြုချက် —</b> ${esc(q.tip)}</div>`:''}<button class="rep" data-r="${i}" style="margin-top:12px">⚑ ဤအဖြေမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button></div>`}</div>`).join('')}`;
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ const q = X.qs[+b.dataset.r]; report({ level: L.level, where: X.title + ' · မေးခွန်း ' + my(+b.dataset.r+1), q: q.q, pg: q.pg }); });
+  app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>explain(li, xi, +b.dataset.e));
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const a=document.getElementById('a'+b.dataset.s); a.hidden=!a.hidden; b.textContent=a.hidden?'အဖြေ ကြည့်မည်':'အဖြေ ဖုံးမည်'; });
   scrollTo(0,0);
 }
 
-home();
+document.getElementById('cdt').onclick = () => { store.set('cd', !cdOn()); syncCd(); toast(cdOn() ? 'စာမေးပွဲ ကျန်ရက် ပြပါမည်' : 'စာမေးပွဲ ကျန်ရက် ဖျောက်ထားပါမည်'); refresh(); };
+syncCd();
+if (!openFromLink()) home();
 app.setAttribute('data-ok','1');
 flushReports();
 // No install pop-up on opening (people should see the lessons first).
