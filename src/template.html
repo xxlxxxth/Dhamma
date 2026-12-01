@@ -26,7 +26,7 @@
 --ok:#1d6b3a;--okbg:#e2efe2;--onok:#ffffff;--no:#a3271c;--nobg:#f8e4df;--onno:#ffffff}
 html{font-size:21px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/2 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text","Padauk",sans-serif;overflow-x:hidden;overflow-x:clip}
 main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem}
 .logo svg{width:44px;height:44px;flex:none}
@@ -111,7 +111,7 @@ button:disabled{cursor:default}
 .fwrap{perspective:1100px;margin:0 0 16px}
 .flash{position:relative;display:block;width:100%;min-height:280px;background:none;border:0;padding:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.35,.6,.25,1)}
 .flash.flip{transform:rotateY(180deg)}
-.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flash .face{position:absolute;top:0;right:0;bottom:0;left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .flash .front{background:var(--card);border:2px solid var(--acc)}
 .flash .back{background:var(--okbg);border:2px solid var(--ok);transform:rotateY(180deg)}
 .flash.nudge{animation:nudge 6s ease-in-out infinite}
@@ -126,7 +126,7 @@ button:disabled{cursor:default}
 .tip b{color:var(--acc)}
 .rep{display:block;width:100%;background:var(--card);border:2px dashed var(--line);border-radius:14px;color:var(--soft);font-size:.86rem;padding:8px 14px;min-height:56px;margin:4px 0 12px}
 .rep:hover{border-color:var(--no);color:var(--no)}
-.ov{position:fixed;inset:0;background:rgba(20,14,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,14,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
 @media(min-width:620px){.ov{align-items:center}}
 .dlg{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px 18px;border:2px solid var(--line)}
 .dlg h2{margin:0 0 6px}
@@ -213,8 +213,16 @@ body.hasinst main{padding-bottom:260px}
 <div class="top"><span id="topl"></span>
 <div class="tools"><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true">☾ အမှောင်</button><button id="mlight" aria-pressed="false">☀ အလင်း</button></div>
 <div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး">A−</button><button id="zp" aria-label="စာလုံးကြီး">A+</button></div></div></div>
-<div id="app"></div>
+<div id="app"><p class="note" style="text-align:center;padding:40px 0">ဖွင့်နေပါသည်…</p></div>
 </main>
+<script>
+if(!Array.prototype.flatMap){Array.prototype.flatMap=function(f,t){var r=[];for(var i=0;i<this.length;i++){var v=f.call(t,this[i],i,this);if(Array.isArray(v))r.push.apply(r,v);else r.push(v);}return r;};}
+window.__dqErr=function(m){try{var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok')){a.innerHTML='<div style="padding:24px 8px;line-height:2"><b>ဤဖုန်းတွင် ဖွင့်ရာ၌ ပြဿနာ ရှိနေပါသည်။</b><br>အမှားကို အလိုအလျောက် သတင်းပို့ပြီးပါပြီ။ မကြာမီ ပြင်ပေးပါမည်။<br><small style="opacity:.7">'+String(m).slice(0,160).replace(/</g,'&lt;')+'</small></div>';}
+var k='dq_errsent';if(localStorage.getItem(k)===String(m))return;localStorage.setItem(k,String(m));
+var x=new XMLHttpRequest();x.open('POST','https://api.web3forms.com/submit');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({access_key:'8678f483-c179-49a3-a695-7e19e5ac73a3',subject:'Dhamma site error (auto)',message:String(m)+'\n\n'+navigator.userAgent+'\n'+location.href}));}catch(e){}};
+window.onerror=function(m,s,l,c){window.__dqErr(m+' @'+l+':'+c);};
+setTimeout(function(){var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok'))window.__dqErr('blank: page did not finish loading');},8000);
+</script>
 <script>
 {
 const DATA = /*DATA*/;
@@ -225,7 +233,7 @@ const MY = '၀၁၂၃၄၅၆၇၈၉';
 const my = n => String(n).replace(/\d/g, d => MY[d]);
 const KEYS = ['က','ခ','ဂ','ဃ'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 const store = {
   get(k,d){ try{ const v = localStorage.getItem('dq_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('dq_'+k, JSON.stringify(v)); }catch(e){} }
@@ -248,11 +256,11 @@ document.getElementById('mlight').onclick = () => applyTheme('light');
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus"/></svg><button class="back" id="bk">‹ ${label}</button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk">‹ ${label}</button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
 function home(){
   backBtn('', null);
-  app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
+  app.innerHTML = `<div class="hero"><svg aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div></div>
   <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
   ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
@@ -321,7 +329,7 @@ function begin(li, items, title, bestId){
 function cur(){ const it = st.items[st.pos]; return { it, C: DATA[st.li].chapters[it.ci], Q: DATA[st.li].chapters[it.ci].qs[it.qi] }; }
 
 function show(){
-  const { it, C, Q } = cur(), n = st.items.length;
+  const cc = cur(), it = cc.it, C = cc.C, Q = cc.Q, n = st.items.length;
   backBtn('ထွက်မည်', ()=>level(st.li));
   app.innerHTML = `<div class="bar"><span>${esc(st.title)}${st.bestId?'':' · '+esc(C.title)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
   <div class="track"><i style="width:${st.pos/n*100}%"></i></div>
@@ -333,7 +341,7 @@ function show(){
 }
 
 function pick(oi, btn){
-  const { it, Q } = cur();
+  const cc = cur(), it = cc.it, Q = cc.Q;
   const fb = document.getElementById('fb');
   if (oi !== Q.a){
     if (!it.wrong.includes(oi)) it.wrong.push(oi);
@@ -502,7 +510,7 @@ function setupInstall(){
     return;
   }
   if (isIOS) {
-    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်ရန်</b><p>(၁) ${DEV.iPad?'ညာဘက်အပေါ်':'အောက်ခြေ'}ရှိ ${shareIcon} ကို နှိပ်ပါ။<br>(၂) စာရင်းကို အောက်ကိုဆွဲချပြီး "Add to Home Screen" ကို နှိပ်ပါ။ (၃) "Add" ကို နှိပ်ပါ။</p>
+    show(`<b>ဖုန်းမှာ App အဖြစ် ထည့်ရန်</b><p>(၁) ${DEV.iPad?'ညာဘက်အပေါ်':'အောက်ခြေ'}ရှိ ${shareIcon} ကို နှိပ်ပါ။<br>(၂) "View More" ⌄ ပေါ်ရင် နှိပ်ပါ (iPhone အသစ်)။<br>(၃) စာရင်းကို အောက်ကိုဆွဲချပြီး "Add to Home Screen" ကို နှိပ်ပါ။<br>(၄) "Add" ကို နှိပ်ပါ။</p>
       <div class="row"><button class="btn" id="ipics">ပုံနဲ့ ကြည့်မည်</button><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>`);
     return;
   }
@@ -537,8 +545,9 @@ const PICS = {
   chromeMenu: () => `<div class="ph"><div class="tb"><span>⌂</span><span></span><span style="font-size:17px">⋮</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:126px"><div>New tab</div><div>Bookmarks</div><div>Share…</div><div class="hi">Add to Home screen</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:117px;right:4px;width:130px;height:34px',2,'top:154px;right:52px')}</div>`,
   iosInApp: () => `<div class="ph"><div class="tb"><span>Done</span><span></span><span></span></div>${lines(5)}<div class="bb"><span>‹</span><span>›</span><span style="font-size:18px">⋯</span></div><div class="menu" style="bottom:42px;right:6px;width:126px"><div>Copy link</div><div class="hi">Open in Safari</div></div>${ring('bottom:3px;right:16px;width:34px;height:30px',1,'bottom:4px;right:56px')}${ring('bottom:41px;right:4px;width:130px;height:34px',2,'bottom:108px;right:8px')}</div>`,
   iosShare: () => `<div class="ph">${lines(5,16)}<div class="bb"><span>‹</span><span>${SHARE}</span><span>⧉</span></div>${ring('bottom:3px;left:56px;width:36px;height:30px',1,'bottom:40px;left:62px')}</div>`,
-  iosSheet: () => `<div class="ph"><div class="sheet"><div style="display:flex;gap:6px;height:32px"><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span></div><div class="r">Copy</div><div class="r">Add Bookmark</div><div class="r">Add to Favourites</div><div class="r hi">Add to Home Screen ⊞</div><div style="text-align:center;color:#d85a30;font-size:15px">⇣ ⇣</div></div>${ring('top:184px;left:4px;right:4px;height:30px',2,'top:218px;right:8px')}</div>`,
-  iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',3,'top:36px;right:10px')}</div>`,
+  iosSheet: () => `<div class="ph"><div class="sheet"><div style="display:flex;gap:6px;height:32px"><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span></div><div class="r">Copy</div><div class="r">Add Bookmark</div><div class="r">Add to Favourites</div><div class="r hi">Add to Home Screen ⊞</div><div style="text-align:center;color:#d85a30;font-size:15px">⇣ ⇣</div></div>${ring('top:184px;left:4px;right:4px;height:30px',3,'top:218px;right:8px')}</div>`,
+  iosMore: () => `<div class="ph"><div class="sheet"><div style="display:flex;justify-content:space-between;text-align:center;font-size:7.5px;line-height:1.3;color:#6b6a65">${['Copy','Add to<br>Bookmarks','Add to<br>Reading List','View<br>More'].map((l,i)=>`<div style="width:32px"><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 3px;background:#dcdad3;display:flex;align-items:center;justify-content:center;font-size:13px;color:#2c2c2a">${['⧉','⌑','◎','⌄'][i]}</div>${l}</div>`).join('')}</div><div class="r" style="margin-top:10px">Share…</div><div class="r">Find on Page</div></div>${ring('top:76px;right:2px;width:38px;height:54px',2,'top:134px;right:8px')}</div>`,
+  iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',4,'top:36px;right:10px')}</div>`,
   ipadShare: () => `<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>${SHARE}</span></div>${lines(4)}${ring('top:2px;right:2px;width:32px;height:28px',1,'top:36px;right:6px')}</div>`
 };
 const step = (pic, title, text) => `<div class="st">${PICS[pic]()}<div class="tx"><b>${title}</b>${text}</div></div>`;
@@ -560,15 +569,18 @@ const GUIDES = {
     ${step('iosInApp','အဆင့် (၁)','⋯ (သို့) ⋮ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။ ⋯ က အပေါ် (သို့) အောက်မှာ ရှိနိုင်ပါတယ်။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('iosShare','အဆင့် (၁)','အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။ မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို ရှာပါ။')}
-    ${step('iosSheet','အဆင့် (၂)','စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
-    ${step('iosAdd','အဆင့် (၃)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
+    ${step('iosMore','အဆင့် (၂)','iPhone အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။')}
+    <p class="or">"View More" မမြင်ရရင် (iPhone အဟောင်း) ဒီအဆင့်ကို ကျော်ပါ —</p>
+    ${step('iosSheet','အဆင့် (၃)','စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
+    ${step('iosAdd','အဆင့် (၄)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
   ipad: () => `
     <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
     ${step('iosInApp','အဆင့် (၁)','⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('ipadShare','အဆင့် (၁)','iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။')}
-    ${step('iosSheet','အဆင့် (၂)','စာရင်းကို အောက်ကို ဆွဲချပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
-    ${step('iosAdd','အဆင့် (၃)','"Add" ကို နှိပ်ပါ။')}`
+    ${step('iosMore','အဆင့် (၂)','iPad အသစ်တွေမှာ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။ မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ။')}
+    ${step('iosSheet','အဆင့် (၃)','စာရင်းကို အောက်ကို ဆွဲချပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
+    ${step('iosAdd','အဆင့် (၄)','"Add" ကို နှိပ်ပါ။')}`
 };
 
 function help(kind){
@@ -678,8 +690,8 @@ const GAMES = {
     let cur = shuffle(g.items.map((_,k)=>k)); if (cur.every((v,k)=>v===k) && cur.length>1) cur.reverse();
     const draw = () => {
       el.innerHTML = `<p class="note" style="text-align:start;margin:0 0 10px">▲ ▼ ခလုတ်နဲ့ အပေါ်/အောက် ရွှေ့ပြီး အစဉ်လိုက် စီပါ။</p>${cur.map((v,k)=>`<div class="ord" id="o${k}"><span>${my(k+1)}။ ${esc(g.items[v])}</span><button data-u="${k}" aria-label="အပေါ်ရွှေ့" ${k?'':'disabled'}>▲</button><button data-d="${k}" aria-label="အောက်ရွှေ့" ${k<cur.length-1?'':'disabled'}>▼</button></div>`).join('')}<button class="btn" id="ck">စစ်ကြည့်မည်</button><div id="om"></div>`;
-      el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.u; [cur[k-1],cur[k]]=[cur[k],cur[k-1]]; draw(); });
-      el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.d; [cur[k+1],cur[k]]=[cur[k],cur[k+1]]; draw(); });
+      el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.u; const t=cur[k-1]; cur[k-1]=cur[k]; cur[k]=t; draw(); });
+      el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.d; const t=cur[k+1]; cur[k+1]=cur[k]; cur[k]=t; draw(); });
       document.getElementById('ck').onclick = () => {
         let right = 0; cur.forEach((v,k)=>{ if (v===k) { right++; document.getElementById('o'+k).classList.add('ok'); } });
         if (right === cur.length) { el.querySelectorAll('button').forEach(b=>b.disabled=true); done(); }
@@ -703,6 +715,7 @@ function exam(li,xi){
 }
 
 home();
+app.setAttribute('data-ok','1');
 flushReports();
 setupInstall();
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}

@@ -44,3 +44,12 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 ## Services
 - Mistake reports: Web3Forms (key in template.html, `REPORT_KEY`), arrive by email.
 - Theme: dark by default, light/dark switch; maroon and gold; lotus icon (gold on maroon).
+
+## Old phones (iPhone 8 / X, Messenger in-app browser)
+- build.py converts the main script with esbuild to Safari 11 (iOS 11). Don't add destructuring
+  (`const {a} = x`, `[a,b] = [b,a]`) — esbuild can't convert it for old Safari; use plain variables.
+- A tiny first script catches any error, shows a Burmese message instead of a blank page,
+  and emails the error + phone model through Web3Forms (subject "Dhamma site error (auto)").
+  It also reports if the page is still blank after 8 seconds.
+- iOS 26 share sheet shows Copy / Bookmarks / Reading List / "View More" — "Add to Home Screen"
+  is inside View More. The guide (step 2) and the install banner explain this.
