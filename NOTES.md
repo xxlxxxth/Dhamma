@@ -96,3 +96,8 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   Guide step 2 shows that box instead of the phone's Share list. NOT yet tested on a real phone.
 - Removed the 'connect to your life' (reflect) lesson step: didn't fit fact/history lessons. Lesson = read → checks → game.
 - Encouragement wording updated (user + Gemini review). Line 7 now uses p.113 words; line 9 uses p.200 'အမှတ်တမဲ့ မနေရဘူး' (မမေ့မလျော့ခြင်း is NOT on the page). Rule: words in quote marks = book's exact words.
+- WRONG-ANSWER REWORK (user request): B.A Parts 1–15 wrong options rewritten — same length/shape, drawn from the book
+  (other views/similes/swapped pairs), no silly options. Optional q.w = {optionIndex: reason} shown as
+  "✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ" when picked. Reasons must never say "previous/next question" (order is shuffled).
+  Done with reasons: B.A Parts 7–15. TODO: reasons for B.A Parts 1–6; rewrite L3 c1–c5 (48 flagged) with reasons.
+  Tool: /home/claude/fix/dump.py <chapterId> | count ; apply.py patch.json ([text, why] pairs).

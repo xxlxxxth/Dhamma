@@ -396,13 +396,15 @@ function show(){
   scrollTo(0,0);
 }
 
+// why a wrong choice is wrong (from the book), shown when it is picked
+const wrongWhy = (Q, oi) => (Q.w && Q.w[oi]) ? `<strong>✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ</strong>${esc(Q.w[oi])}<br><br>` : '';
 function pick(oi, btn){
   const cc = cur(), it = cc.it, Q = cc.Q;
   const fb = document.getElementById('fb');
   if (oi !== Q.a){
     if (!it.wrong.includes(oi)) it.wrong.push(oi);
     btn.classList.add('wrong'); btn.disabled = true; btn.querySelector('.k').textContent = '✗';
-    fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
+    fb.innerHTML = `<div class="msg no">${wrongWhy(Q,oi)}မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
     return;
   }
   app.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; if (+b.dataset.o!==Q.a && !b.classList.contains('wrong')) b.classList.add('dim'); });
@@ -705,7 +707,7 @@ function lesson(li, ci, i){
         ${ord.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${KEYS[k]}</span><span>${esc(Q.o[oi])}</span></button>`).join('')}<div id="fb"></div>`;
       app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         const oi = +b.dataset.o, fb = document.getElementById('fb');
-        if (oi !== Q.a) { b.classList.add('wrong'); b.disabled = true; b.querySelector('.k').textContent='✗'; fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>`; return; }
+        if (oi !== Q.a) { b.classList.add('wrong'); b.disabled = true; b.querySelector('.k').textContent='✗'; fb.innerHTML = `<div class="msg no">${wrongWhy(Q,oi)}မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>`; return; }
         app.querySelectorAll('.opt').forEach(x=>{ x.disabled = true; if (+x.dataset.o!==Q.a && !x.classList.contains('wrong')) x.classList.add('dim'); });
         b.classList.add('right'); b.querySelector('.k').textContent='✓';
         fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div><button class="btn" id="nx">ဆက်သွားမည် ›</button>`;
