@@ -242,6 +242,18 @@ body.hasinst main{padding-bottom:260px}
 .pt.on{border-color:var(--ok);background:var(--okbg)}
 .pt.on .box{background:var(--ok);border-color:var(--ok);color:var(--onok)}
 .show.ex{border-color:var(--acc);color:var(--acc)}
+#spl{display:none;position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:50;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:splOut .35s ease 1s forwards}
+#spl b{color:var(--acc);font-size:1.2rem;animation:splIn .3s ease .45s both}
+@keyframes splOut{to{opacity:0;visibility:hidden}}@keyframes splIn{from{opacity:0}to{opacity:1}}
+#tip{position:fixed;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:10px 16px;color:var(--acc);pointer-events:none;opacity:0;white-space:nowrap;font-size:.85rem}
+#tip span{color:var(--ink)}#tip.show{animation:tipF 1.8s ease forwards}
+@keyframes tipF{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.a-drop{animation:aDrop .5s ease}@keyframes aDrop{0%{transform:translateY(-14px) rotate(-8deg)}60%{transform:translateY(2px) rotate(3deg)}100%{transform:none}}
+.a-turn{animation:aTurn .6s ease}@keyframes aTurn{0%{transform:rotate(-80deg) scale(.5)}100%{transform:none}}
+.a-in{animation:aIn .5s ease}@keyframes aIn{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:none}}
+.a-out{animation:aOut .5s ease}@keyframes aOut{0%{transform:scale(1.3)}60%{transform:scale(.8)}100%{transform:none}}
+.a-no{animation:aNo .4s ease}@keyframes aNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){#spl,#spl b,#tip.show,.a-drop,.a-turn,.a-in,.a-out,.a-no{animation-duration:.01s}#spl{animation-delay:.6s}}
 #toast{position:fixed;left:16px;right:16px;bottom:18px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:12px 16px;font-size:.9rem;text-align:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:1}
 #updbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:.92rem;font-weight:700;min-height:56px}
@@ -253,6 +265,8 @@ body.hasinst main{padding-bottom:260px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lotus" viewBox="0 0 110 110"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E"><path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><path d="M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z" opacity=".85"/><path d="M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z" opacity=".85"/><path d="M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z" opacity=".65"/><path d="M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z" opacity=".65"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></symbol></defs></svg>
+<div id="spl" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E"><g transform="rotate(58 55 79)"><path d="M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z" opacity=".65"/><animateTransform attributeName="transform" type="rotate" from="58 55 79" to="0 55 79" dur=".6s" begin="0.16s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .3 1"/></g><g transform="rotate(-58 55 79)"><path d="M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z" opacity=".65"/><animateTransform attributeName="transform" type="rotate" from="-58 55 79" to="0 55 79" dur=".6s" begin="0.16s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .3 1"/></g><g transform="rotate(34 55 79)"><path d="M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z" opacity=".85"/><animateTransform attributeName="transform" type="rotate" from="34 55 79" to="0 55 79" dur=".6s" begin="0.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .3 1"/></g><g transform="rotate(-34 55 79)"><path d="M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z" opacity=".85"/><animateTransform attributeName="transform" type="rotate" from="-34 55 79" to="0 55 79" dur=".6s" begin="0.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .3 1"/></g><path d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"><animateTransform attributeName="transform" type="scale" values="1 .7;1 1" dur=".5s" begin=".1s" fill="freeze"/></path><rect x="30" y="84" width="50" height="4" rx="2"/></g></svg><b>ဓမ္မ လေ့ကျင့်ခန်း</b></div>
+<script>(function(){try{var t=localStorage.getItem('dq_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(sa&&!sessionStorage.getItem('dq_spl')){sessionStorage.setItem('dq_spl','1');document.getElementById('spl').style.display='flex';}}catch(e){}})();</script>
 <main>
 <div class="top"><span id="topl"></span>
 <div class="tools"><button id="cdt" class="cdt" aria-label="စာမေးပွဲ ကျန်ရက် ပြ/ဖျောက်" aria-pressed="false"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></button><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true" aria-label="အမှောင်"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"/></svg></button><button id="mlight" aria-pressed="false" aria-label="အလင်း"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button></div>
@@ -283,11 +297,23 @@ const store = {
   get(k,d){ try{ const v = localStorage.getItem('dq_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem('dq_'+k, JSON.stringify(v)); }catch(e){} }
 };
+const tip = (btn, label, anim) => {
+  let t = document.getElementById('tip'); if (!t) { t = document.createElement('div'); t.id = 'tip'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  const sv = btn.querySelector('svg'); t.innerHTML = (sv ? sv.outerHTML.replace('width="26" height="26"','width="34" height="34"') : '') + '<span></span>';
+  t.querySelector('span').textContent = label; const ic = t.querySelector('svg'); if (ic) ic.setAttribute('class', 'ic ' + anim);
+  t.className = ''; void t.offsetWidth;
+  const r = btn.getBoundingClientRect(), w = t.offsetWidth, W = document.documentElement.clientWidth;
+  t.style.top = (r.bottom + 10) + 'px'; t.style.left = Math.max(8, Math.min(W - w - 8, r.left + r.width/2 - w/2)) + 'px';
+  t.className = 'show';
+};
 const SIZES = [18,21,24,27,30];
 let zi = store.get('zoom', 1);
 const applyZoom = () => { zi = Math.max(0, Math.min(SIZES.length-1, zi)); document.documentElement.style.fontSize = SIZES[zi]+'px'; store.set('zoom', zi); };
-document.getElementById('zm').onclick = () => { zi--; applyZoom(); };
-document.getElementById('zp').onclick = () => { zi++; applyZoom(); };
+const zoomBy = d => { const b = document.getElementById(d < 0 ? 'zm' : 'zp'), n = zi + d;
+  if (n < 0 || n > SIZES.length-1) { tip(b, d < 0 ? 'အသေးဆုံး ဖြစ်နေပါပြီ' : 'အကြီးဆုံး ဖြစ်နေပါပြီ', 'a-no'); return; }
+  zi = n; applyZoom(); tip(b, d < 0 ? 'စာလုံး သေးလိုက်ပါပြီ' : 'စာလုံး ကြီးလိုက်ပါပြီ', d < 0 ? 'a-out' : 'a-in'); };
+document.getElementById('zm').onclick = () => zoomBy(-1);
+document.getElementById('zp').onclick = () => zoomBy(1);
 applyZoom();
 const applyTheme = th => {
   document.documentElement.dataset.theme = th; store.set('theme', th);
@@ -296,8 +322,8 @@ const applyTheme = th => {
   d.classList.toggle('on', th === 'dark'); l.classList.toggle('on', th === 'light');
   d.setAttribute('aria-pressed', th === 'dark'); l.setAttribute('aria-pressed', th === 'light');
 };
-document.getElementById('mdark').onclick = () => applyTheme('dark');
-document.getElementById('mlight').onclick = () => applyTheme('light');
+document.getElementById('mdark').onclick = () => { applyTheme('dark'); tip(document.getElementById('mdark'), 'အမှောင်', 'a-turn'); };
+document.getElementById('mlight').onclick = () => { applyTheme('light'); tip(document.getElementById('mlight'), 'အလင်း', 'a-turn'); };
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
@@ -1046,7 +1072,7 @@ function exam(li,xi){
   scrollTo(0,0);
 }
 
-document.getElementById('cdt').onclick = () => { store.set('cd', !cdOn()); syncCd(); toast(cdOn() ? 'စာမေးပွဲ ကျန်ရက် ပြပါမည်' : 'စာမေးပွဲ ကျန်ရက် ဖျောက်ထားပါမည်'); refresh(); };
+document.getElementById('cdt').onclick = () => { store.set('cd', !cdOn()); syncCd(); tip(document.getElementById('cdt'), cdOn() ? 'စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ' : 'စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ', 'a-drop'); refresh(); };
 // ---- updates for home-screen users: check whenever the app comes back to the screen
 const BUILD = '/*BUILD*/';
 let updChecked = 0;
