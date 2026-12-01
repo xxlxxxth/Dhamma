@@ -148,3 +148,11 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   (/home/claude/exq), compared by code with my copy; blind reader was right on every real difference (I dropped ၊ after ၍,
   missed ှ in လျှော့, and "normalised" the paper's Pali "ကောဋ္ဋိ နု" — the paper prints it so; copied as printed).
 - ch set only where certain; fill ch/pg/answers FROM FRIEND'S TRANSCRIPTS (text search), not from memory.
+
+## L3 practice paper (6) added 2 Dec 2026 (l3-p6)
+- Source: a user's public post (#drphyokyawaung), questions verbatim. Answers only where page-checked:
+  Q1 (pp.3–11) and Q3 (pp.35–36, 52–54). Q2,4–10 pending (fill from friend's transcripts).
+- Post checked vs book: Q1,Q3,Q4,Q5,Q6(first half),Q8 core correct; outside additions found:
+  "အဟောသိကံ" (Q3), "ဈာန်မဖြစ်နိုင်" for dead person (Q6), Q1 commentary. Pali: book "မဂ္ဂီယတီတိ" (post "မဂ္ဂီယတေတိ"),
+  book "နိက္ခမ္မေ" (post "နိက္ခမေ"). Unverified: app glossary "ခီဏံ ပုရာဏံ နဝ" vs post "နဝံ" — check p.161–168.
+- Post reuses our glossary wording in places → our errors can spread; blind check matters.
