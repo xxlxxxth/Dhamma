@@ -259,7 +259,7 @@ body.hasinst main{padding-bottom:260px}
 <script>
 if(!Array.prototype.flatMap){Array.prototype.flatMap=function(f,t){var r=[];for(var i=0;i<this.length;i++){var v=f.call(t,this[i],i,this);if(Array.isArray(v))r.push.apply(r,v);else r.push(v);}return r;};}
 window.__dqErr=function(m){try{var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok')){var ia=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\/|Telegram/i.test(navigator.userAgent),io=/iPhone|iPad|iPod/.test(navigator.userAgent);
-a.innerHTML='<div style="padding:24px 8px;line-height:2">'+(ia?'<div style="border:2px solid #e6b65a;border-radius:14px;padding:12px 14px;margin-bottom:14px"><b>'+(io?'Messenger / Viber ထဲမှာ မပွင့်ရင် ⋯ ကိုနှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။':'Messenger / Viber ထဲမှာ မပွင့်ရင် ⋮ ကိုနှိပ်ပြီး "Open in Chrome" (သို့) "Open in browser" ကို နှိပ်ပါ။')+'</b></div>':'')+'<b>ဤဖုန်းတွင် ဖွင့်ရာ၌ ပြဿနာ ရှိနေပါသည်။</b><br>အမှားကို အလိုအလျောက် သတင်းပို့ပြီးပါပြီ။ မကြာမီ ပြင်ပေးပါမည်။<br><small style="opacity:.7">'+String(m).slice(0,160).replace(/</g,'&lt;')+'</small></div>';}
+a.innerHTML='<div style="padding:24px 8px;line-height:2">'+(ia?'<div style="border:2px solid #e6b65a;border-radius:14px;padding:12px 14px;margin-bottom:14px"><b>'+(io?'Messenger / Viber ထဲမှာ မပွင့်ရင် ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။':'Messenger / Viber ထဲမှာ မပွင့်ရင် ⋮ ကိုနှိပ်ပြီး "Open in Chrome" (သို့) "Open in browser" ကို နှိပ်ပါ။')+'</b></div>':'')+'<b>ဤဖုန်းတွင် ဖွင့်ရာ၌ ပြဿနာ ရှိနေပါသည်။</b><br>အမှားကို အလိုအလျောက် သတင်းပို့ပြီးပါပြီ။ မကြာမီ ပြင်ပေးပါမည်။<br><small style="opacity:.7">'+String(m).slice(0,160).replace(/</g,'&lt;')+'</small></div>';}
 var k='dq_errsent';if(localStorage.getItem(k)===String(m))return;localStorage.setItem(k,String(m));
 var x=new XMLHttpRequest();x.open('POST','https://api.web3forms.com/submit');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({access_key:'8678f483-c179-49a3-a695-7e19e5ac73a3',subject:'Dhamma site error (auto)',message:String(m)+'\n\n'+navigator.userAgent+'\n'+location.href}));}catch(e){}};
 window.onerror=function(m,s,l,c){window.__dqErr(m+' @'+l+':'+c);};
@@ -313,7 +313,7 @@ function home(){
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
   bindAskCd();
-  document.getElementById('shapp').onclick = shareApp;
+  document.getElementById('shapp').onclick = () => shareFlow(shareApp);
   document.getElementById('hlp').onclick = () => { if (installPrompt) { const pr = installPrompt; installPrompt = null; try { pr.prompt(); } catch(e) { help(); } } else help(); };
   const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
@@ -411,7 +411,7 @@ function pick(oi, btn){
   <button class="btn" id="nx">${last?'ရလဒ် ကြည့်မည်':'နောက်မေးခွန်း ›'}</button>
   <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>
   <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>`;
-  document.getElementById('askf').onclick = () => shareQ(DATA[st.li], cc.C, it.qi);
+  document.getElementById('askf').onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi));
   document.getElementById('rp').onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
   const nx = document.getElementById('nx');
   nx.onclick = () => { if (last) result(); else { st.pos++; show(); } };
@@ -607,10 +607,15 @@ const PICS = {
   installBanner: () => `<div class="ph">${lines(5,16)}<div class="bn">ဖုန်းမှာ App အဖြစ် ထည့်မလား<i>App အဖြစ် ထည့်မည်</i></div>${ring('bottom:10px;left:10px;right:10px;height:28px',1,'bottom:80px;right:10px')}</div>`,
   installDialog: () => `<div class="ph" style="background:#d9d8d3">${lines(3,16)}<div class="dlg2"><b>Install app?</b><div style="margin-top:6px;color:#6b6a65">ဓမ္မ လေ့ကျင့်ခန်း</div><div class="bt"><span style="color:#6b6a65">Cancel</span><span>Install</span></div></div>${ring('top:142px;right:12px;width:56px;height:28px',2,'top:176px;right:26px')}</div>`,
   chromeMenu: () => `<div class="ph"><div class="tb"><span>⌂</span><span></span><span style="font-size:17px">⋮</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:126px"><div>New tab</div><div>Bookmarks</div><div>Share…</div><div class="hi">Add to Home screen</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:117px;right:4px;width:130px;height:34px',2,'top:154px;right:52px')}</div>`,
-  iosInApp: () => `<div class="ph"><div class="tb"><span>Done</span><span></span><span></span></div>${lines(5)}<div class="bb"><span>‹</span><span>›</span><span style="font-size:18px">⋯</span></div><div class="menu" style="bottom:42px;right:6px;width:126px"><div>Copy link</div><div class="hi">Open in Safari</div></div>${ring('bottom:3px;right:16px;width:34px;height:30px',1,'bottom:4px;right:56px')}${ring('bottom:41px;right:4px;width:130px;height:34px',2,'bottom:108px;right:8px')}</div>`,
+  iosInApp: () => `<div class="ph"><div class="tb"><span>✕</span><span></span><span style="font-size:17px">⋯</span></div>${lines(4)}<div class="menu" style="top:28px;right:6px;width:122px"><div>Refresh</div><div>Copy link</div><div class="hi">Open in Safari</div></div>${ring('top:2px;right:2px;width:30px;height:28px',1,'top:4px;right:36px')}${ring('top:87px;right:4px;width:126px;height:34px',2,'top:124px;right:52px')}</div>`,
   iosShare: () => `<div class="ph">${lines(5,16)}<div class="bb"><span>‹</span><span>${SHARE}</span><span>⧉</span></div>${ring('bottom:3px;left:56px;width:36px;height:30px',1,'bottom:40px;left:62px')}</div>`,
   iosSheet: () => `<div class="ph"><div class="sheet"><div style="display:flex;gap:6px;height:32px"><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span><span style="width:24px;height:24px;border-radius:7px;background:#dcdad3"></span></div><div class="r">Copy</div><div class="r">Add Bookmark</div><div class="r">Add to Favourites</div><div class="r hi">Add to Home Screen ⊞</div><div style="text-align:center;color:#d85a30;font-size:15px">⇣ ⇣</div></div>${ring('top:184px;left:4px;right:4px;height:30px',3,'top:218px;right:8px')}</div>`,
   iosMore: () => `<div class="ph"><div class="sheet"><div style="display:flex;justify-content:space-between;text-align:center;font-size:7.5px;line-height:1.3;color:#6b6a65">${['Copy','Add to<br>Bookmarks','Add to<br>Reading List','View<br>More'].map((l,i)=>`<div style="width:32px"><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 3px;background:#dcdad3;display:flex;align-items:center;justify-content:center;font-size:13px;color:#2c2c2a">${['⧉','⌑','◎','⌄'][i]}</div>${l}</div>`).join('')}</div><div class="r" style="margin-top:10px">Share…</div><div class="r">Find on Page</div></div>${ring('top:76px;right:2px;width:38px;height:54px',2,'top:134px;right:8px')}</div>`,
+  shBtn: () => `<div class="ph">${lines(3)}<div style="position:absolute;left:10px;right:10px;top:96px;height:34px;border-radius:9px;background:#f4f3ef;border:1px solid #dcdad3;font-size:11px;display:flex;align-items:center;justify-content:center">📤 မျှဝေမည်</div>${lines(2,92)}${ring('top:92px;left:6px;right:6px;height:42px',1,'top:138px;right:10px')}</div>`,
+  shAndroid: () => `<div class="ph">${lines(3)}<div class="sheet" style="top:96px"><div style="font-size:10px;color:#6b6a65;margin-bottom:6px">Share</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65">${[['#0a7cff','Messenger'],['#7360f2','Viber'],['#2aa3d9','Telegram'],['#8a8a85','Copy']].map(a=>`<div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 2px;background:${a[0]}"></div>${a[1]}</div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65;margin-top:8px">${['Gmail','SMS','Drive','More'].map(a=>`<div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 2px;background:#dcdad3"></div>${a}</div>`).join('')}</div></div>${ring('top:118px;left:6px;width:72px;height:46px',2,'top:168px;left:30px')}</div>`,
+  shIos: () => `<div class="ph">${lines(2)}<div class="sheet" style="top:70px"><div style="display:flex;gap:6px;margin-bottom:8px">${['A','B','C'].map(()=>`<div style="width:26px;height:26px;border-radius:50%;background:#dcdad3"></div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65">${[['#34c759','Messages'],['#0a7cff','Messenger'],['#7360f2','Viber'],['#dcdad3','More']].map(a=>`<div><div style="width:28px;height:28px;border-radius:8px;margin:0 auto 2px;background:${a[0]}"></div>${a[1]}</div>`).join('')}</div><div class="r" style="margin-top:10px">Copy</div></div>${ring('top:110px;left:38px;width:72px;height:48px',2,'top:162px;left:62px')}<div style="position:absolute;left:8px;right:8px;bottom:6px;font-size:8px;color:#6b6a65;text-align:center">⟵ ဘေးတိုက် ဆွဲကြည့်ပါ ⟶</div></div>`,
+  shSend: () => `<div class="ph"><div class="tb"><span>Cancel</span><b>Send to</b><span></span></div>${['Daw Khin','U Myint','Ko Aung','Ma Hla'].map((n,i)=>`<div style="display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:10px;border-bottom:1px solid #ecebe6"><span style="width:20px;height:20px;border-radius:50%;background:#dcdad3"></span><span style="flex:1">${n}</span><span style="background:${i===1?'#0a7cff':'#ecebe6'};color:${i===1?'#fff':'#5f5e5a'};border-radius:10px;padding:1px 8px;font-size:9px">Send</span></div>`).join('')}${ring('top:62px;right:2px;width:48px;height:28px',3,'top:94px;right:10px')}</div>`,
+  shPaste: () => `<div class="ph" style="background:#f4f3ef">${lines(4)}<div style="position:absolute;left:8px;right:8px;bottom:8px;height:30px;border-radius:15px;background:#fff;border:1px solid #dcdad3"></div><div style="position:absolute;left:24px;bottom:44px;background:#2c2c2a;color:#fff;border-radius:8px;padding:3px 10px;font-size:10px">Paste</div>${ring('bottom:40px;left:18px;width:58px;height:28px',2,'bottom:72px;left:30px')}</div>`,
   iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',4,'top:36px;right:10px')}</div>`,
   ipadShare: () => `<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>${SHARE}</span></div>${lines(4)}${ring('top:2px;right:2px;width:32px;height:28px',1,'top:36px;right:6px')}</div>`
 };
@@ -630,7 +635,7 @@ const GUIDES = {
     <p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>`,
   iphone: () => `
     <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
-    ${step('iosInApp','အဆင့် (၁)','⋯ (သို့) ⋮ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။ ⋯ က အပေါ် (သို့) အောက်မှာ ရှိနိုင်ပါတယ်။')}
+    ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('iosShare','အဆင့် (၁)','အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။ မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို ရှာပါ။')}
     ${step('iosMore','အဆင့် (၂)','iPhone အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။')}
@@ -639,7 +644,7 @@ const GUIDES = {
     ${step('iosAdd','အဆင့် (၄)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
   ipad: () => `
     <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
-    ${step('iosInApp','အဆင့် (၁)','⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
+    ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('ipadShare','အဆင့် (၁)','iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။')}
     ${step('iosMore','အဆင့် (၂)','iPad အသစ်တွေမှာ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။ မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ။')}
@@ -904,6 +909,40 @@ function shareIt(text, url){
   if (navigator.share) { navigator.share({ text: text, url: url }).catch(e => { if (e && e.name !== 'AbortError') copyText(text + '\n' + url); }); }
   else copyText(text + '\n' + url);
 }
+// ---- share: first time, offer a picture guide or "I already know"
+function shareGuideHTML(){
+  const ios = DEV.ios;
+  return `<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>
+  ${step('shBtn','အဆင့် (၁)','"မျှဝေမည်" ခလုတ်ကို နှိပ်ပါ။ ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။')}
+  ${step(ios ? 'shIos' : 'shAndroid','အဆင့် (၂)', ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။')}
+  ${step('shSend','အဆင့် (၃)','ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။')}
+  <div class="sec">"ကူးယူပြီးပါပြီ" လို့ ပေါ်လာရင်</div>
+  ${step('shPaste','အဆင့် (၁)–(၂)','Messenger (သို့) Viber ကို ဖွင့်ပြီး မိတ်ဆွေရဲ့ စာပို့ရာ အကွက်ကို <b style="display:inline">ဖိထားပါ</b>။ "Paste" ပေါ်လာရင် နှိပ်ပြီး ပို့ပါ။')}`;
+}
+function shareFlow(doShare){
+  if ((!DEV.android && !DEV.ios) || store.get('share_known', false)) { doShare(); return; }
+  const ov = document.createElement('div'); ov.className = 'ov';
+  const close = () => ov.remove();
+  const choose = () => {
+    ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📤 မျှဝေမည်</h2>
+    <button class="btn" id="sgk">မျှဝေနည်း သိပြီးသား — မျှဝေမည်</button>
+    <button class="btn alt" id="sgg">📖 မျှဝေနည်း ပုံနဲ့ ကြည့်မည်</button>
+    <button class="btn alt" id="sgx">မလုပ်တော့ပါ</button></div>`;
+    ov.querySelector('#sgk').onclick = () => { store.set('share_known', true); close(); doShare(); };
+    ov.querySelector('#sgg').onclick = guide;
+    ov.querySelector('#sgx').onclick = close;
+  };
+  const guide = () => {
+    ov.innerHTML = `<div class="dlg guide" role="dialog" aria-modal="true">${shareGuideHTML()}
+    <button class="btn" id="sgn">နားလည်ပြီ — ယခု မျှဝေမည်</button><button class="btn alt" id="sgx">ပိတ်မည်</button></div>`;
+    ov.querySelector('.dlg').scrollTop = 0;
+    ov.querySelector('#sgn').onclick = () => { close(); doShare(); };
+    ov.querySelector('#sgx').onclick = close;
+  };
+  ov.onclick = e => { if (e.target === ov) close(); };
+  document.body.appendChild(ov); choose();
+}
+
 const shareApp = () => shareIt('🪷 သုတဓမ္မ စာမေးပွဲ လေ့ကျင့်ရန် — အခမဲ့ မေးခွန်းများ၊ ဝေါဟာရကတ်များ၊ မေးခွန်းဟောင်း အဖြေများ', SITE());
 function shareQ(L, C, qi){
   const Q = C.qs[qi];

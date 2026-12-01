@@ -86,3 +86,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   everyday lines + verified book lines with page). Day before / exam day have fixed lines.
 - Recap (end of any quiz) shows an encouraging line matched to the result (all right / ≥50% / <50%).
 - Week card's missed-day message shows only if yesterday was skipped.
+- Sharing (phones/tablets): first tap shows a chooser — "I know how — share" / "show me with pictures" / cancel.
+  The guide (overlay, so a quiz isn't lost) has iPhone or Android pictures + the paste fallback.
+  After "I know how" once (share_known), shares go straight to the phone's Share menu. Computers skip it.
+- iPhone in-app step now reads like Android: "ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ..." with a top-right picture.
