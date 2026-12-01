@@ -46,7 +46,23 @@ main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
 @media (prefers-reduced-motion:reduce){.lotusb.lh .ring{animation:none;opacity:.8}}
 .hero h1{margin:8px 0 0}
 .hero .sub{color:var(--acc);font-size:.9rem;font-weight:600}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:-webkit-sticky;position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;border-bottom:1px solid transparent;transition:border-color .35s}
+.top.tsh{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
+.brand.on{opacity:1;transform:none;pointer-events:auto}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.brand span{display:none}}
+#topl{min-width:0}
+.top .tools{flex:none;gap:6px}
+.brand svg{flex:none}
+#scue{position:fixed;left:0;right:0;bottom:0;z-index:12;text-align:center;color:var(--acc);font-size:.85rem;padding:30px 0 12px;background:linear-gradient(rgba(0,0,0,0),var(--bg) 60%);pointer-events:none;opacity:0;transition:opacity .4s}
+#scue.on{opacity:1}
+#scue svg{display:block;margin:0 auto;animation:bob 1.6s ease-in-out infinite}
+#scue span{transition:opacity .3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#stop{position:fixed;right:14px;bottom:16px;z-index:13;display:flex;align-items:center;gap:6px;background:var(--acc);color:var(--onacc);border:0;border-radius:26px;padding:10px 18px;font-weight:700;font-size:.9rem;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;pointer-events:none}
+#stop.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#scue svg{animation:none}}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .zoom{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:.8rem}
 .mode{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
@@ -72,7 +88,9 @@ button:disabled{cursor:default}
 .cdrow>span{flex:1;min-width:0}
 .cdrow small{display:block;color:var(--soft);font-size:.78rem}
 .cdrow b{color:var(--acc);font-size:1.15rem;white-space:nowrap;flex:none}
-.hsec{color:var(--soft);font-size:.85rem;margin:6px 0 8px}
+.lvpanel{border:2px solid var(--acc);border-radius:18px;padding:12px;background:var(--accbg);margin:4px 0 10px}
+.lvpanel .hsec{color:var(--acc);text-align:center;font-weight:700;font-size:1rem;margin:0 0 10px}
+.lvpanel .tiles{margin:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -361,7 +379,7 @@ applyTheme(store.get('theme', 'dark'));
 let st = {};
 const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk">‹ ${label}</button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
-const WIS = [["\"န ဟိ သတိ ဝိရဟိတာ ပညာ နာမ အတ္ထိ\" သတိမပါတဲ့ ပညာဆိုတာ မရှိဘူးတဲ့။ သတိရှိမှ ပညာဆိုတာဖြစ်တယ်။", "", "ba", 126], ["လူတွေရဲ့သန္တာန်မှာ ကုသိုလ်တရားတွေကို ဝီရိယနဲ့ ထောက်ပံ့ပေးထားမယ်ဆိုရင် ကုသိုလ်တရားတွေဟာ လျော့မသွားနိုင်ပါဘူး။", "အရှင်နာဂသေန", "ba", 115], ["သမာဟိတော ယထာဘူတံ ဇာနာတိ ပဿတိ- သမာဓိရှိတဲ့ပုဂ္ဂိုလ်ဟာ အမှန်အကန်ကို နားလည်၏။", "မြတ်စွာဘုရား", "ba", 134], ["စိတ်ကိုစုစည်းလို့မရရင် စိတ်ရဲ့စွမ်းအားတွေဟာလည်း လျော့ကျသွားတယ်။", "", "ba", 135], ["ပညာ မဟာရာဇ ဥပ္ပဇ္ဇမာနာ အဝိဇ္ဇန္ဓကာရံ ဝိဓမေတိ- လူတွေရဲ့အသိစိတ်ထဲမှာ အသိပညာဆိုတာ ဖြစ်လာပြီဆိုရင် မသိဘူးဆိုတဲ့ အမှောင်ဟာ ပျောက်သွားတယ်။", "အရှင်နာဂသေန", "ba", 137], ["ရုပ်ခန္ဓာကိုယ် နာချင်နာပါစေ၊ စိတ်မနာပါစေနဲ့။", "မြတ်စွာဘုရား", "ba", 183], ["မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့အတွက် ဖြစ်တယ်။", "", "ba", 293], ["အဲဒီတော့ လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့သက်ဆိုင်တယ်။", "", "ba", 304], ["သီလပရိဓောတာ ပညာ– ပညာကို သီလနဲ့ ဆေးကြောရတယ်၊ ပညာပရိဓောတံ သီလံ– သီလကို ပညာနဲ့ဆေးကြောရတယ်။", "", "l3", 3], ["ဘယ်လိုစကားမျိုး ပြောရတုန်းဆိုလို့ရှိရင် ယာ သာ ဝါစာ နေလာ– ကိုယ်ပြောလိုက်တဲ့ စကားတစ်ခုဟာ အပြစ်ကင်းရမယ်။", "", "l3", 5], ["အတ္တာ ဟိ အတ္တနော နာထော–မိမိသည်သာလျှင် မိမိရဲ့ကိုးကွယ်ရာဖြစ်သည်", "ဗုဒ္ဓမြတ်စွာ", "l3", 36], ["အကာလိကော– ဆိုင်းစရာ မလိုဘူး၊ အခုကျင့် အခုသိတယ်", "", "l3", 40], ["ဗြာဟ္မဏပဲဖြစ်ဖြစ်၊ ခတ္တိယပဲဖြစ်ဖြစ်၊ ဝေဿပဲဖြစ်ဖြစ်၊ သုဒ္ဒပဲဖြစ်ဖြစ် ကောင်းတာလုပ်ရင် ကောင်းတယ်။ မကောင်းတာလုပ်ရင် မကောင်းဘူး။ ကုသိုလ်လုပ်ရင် လူတော်လူကောင်း၊ အကုသိုလ်လုပ်ရင် လူဆိုးလူမိုက်", "", "l3", 46], ["အတိတ္တော လောကော– လောကသားတွေဟာ ဘယ်တော့မှ တင်းတိမ်သွားတာမရှိဘူး", "ဗုဒ္ဓမြတ်စွာ", "l3", 68], ["အမှတ်တမဲ့ မနေရဘူးတဲ့။ အပ္ပမာဒ ဆိုတဲ့ သတိတရားနဲ့ ထာဝရသတိ ရှိနေမယ်၊ သတိကပ်နေမယ်ဆိုလို့ရှိရင် ဘယ်နေရာမှာပဲဖြစ်ဖြစ် ဝိပဿနာအာရုံတွေက ပေါ်နေတာတဲ့။", "", "l3", 200]];
+const WIS = [["\"န ဟိ သတိ ဝိရဟိတာ ပညာ နာမ အတ္ထိ\" သတိမပါတဲ့ ပညာဆိုတာ မရှိဘူးတဲ့။ သတိရှိမှ ပညာဆိုတာဖြစ်တယ်။", "", "ba", 126], ["လူတွေရဲ့သန္တာန်မှာ ကုသိုလ်တရားတွေကို ဝီရိယနဲ့ ထောက်ပံ့ပေးထားမယ်ဆိုရင် ကုသိုလ်တရားတွေဟာ လျော့မသွားနိုင်ပါဘူး။", "အရှင်နာဂသေန", "ba", 115], ["သမာဟိတော ယထာဘူတံ ဇာနာတိ ပဿတိ - သမာဓိရှိတဲ့ပုဂ္ဂိုလ်ဟာ အမှန်အကန်ကို နားလည်၏။", "မြတ်စွာဘုရား", "ba", 134], ["စိတ်ကိုစုစည်းလို့မရရင် စိတ်ရဲ့စွမ်းအားတွေဟာလည်း လျော့ကျသွားတယ်။", "", "ba", 135], ["ပညာ မဟာရာဇ ဥပ္ပဇ္ဇမာနာ အဝိဇ္ဇန္ဓကာရံ ဝိဓမေတိ - လူတွေရဲ့အသိစိတ်ထဲမှာ အသိပညာဆိုတာ ဖြစ်လာပြီဆိုရင် မသိဘူးဆိုတဲ့ အမှောင်ဟာ ပျောက်သွားတယ်။", "အရှင်နာဂသေန", "ba", 137], ["ရုပ်ခန္ဓာကိုယ် နာချင်နာပါစေ၊ စိတ်မနာပါစေနဲ့။", "မြတ်စွာဘုရား", "ba", 183], ["မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့အတွက် ဖြစ်တယ်။", "", "ba", 293], ["အဲဒီတော့ လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့သက်ဆိုင်တယ်။", "", "ba", 304], ["သီလပရိဓောတာ ပညာ – ပညာကို သီလနဲ့ ဆေးကြောရတယ်၊ ပညာပရိဓောတံ သီလံ – သီလကို ပညာနဲ့ဆေးကြောရတယ်။", "", "l3", 3], ["ဘယ်လိုစကားမျိုး ပြောရတုန်းဆိုလို့ရှိရင် ယာ သာ ဝါစာ နေလာ – ကိုယ်ပြောလိုက်တဲ့ စကားတစ်ခုဟာ အပြစ်ကင်းရမယ်။", "", "l3", 5], ["အတ္တာ ဟိ အတ္တနော နာထော – မိမိသည်သာလျှင် မိမိရဲ့ကိုးကွယ်ရာဖြစ်သည်", "ဗုဒ္ဓမြတ်စွာ", "l3", 36], ["အကာလိကော – ဆိုင်းစရာ မလိုဘူး၊ အခုကျင့် အခုသိတယ်", "", "l3", 40], ["ဗြာဟ္မဏပဲဖြစ်ဖြစ်၊ ခတ္တိယပဲဖြစ်ဖြစ်၊ ဝေဿပဲဖြစ်ဖြစ်၊ သုဒ္ဒပဲဖြစ်ဖြစ် ကောင်းတာလုပ်ရင် ကောင်းတယ်။ မကောင်းတာလုပ်ရင် မကောင်းဘူး။ ကုသိုလ်လုပ်ရင် လူတော်လူကောင်း၊ အကုသိုလ်လုပ်ရင် လူဆိုးလူမိုက်", "", "l3", 46], ["အတိတ္တော လောကော – လောကသားတွေဟာ ဘယ်တော့မှ တင်းတိမ်သွားတာမရှိဘူး", "ဗုဒ္ဓမြတ်စွာ", "l3", 68], ["အမှတ်တမဲ့ မနေရဘူးတဲ့။ အပ္ပမာဒ ဆိုတဲ့ သတိတရားနဲ့ ထာဝရသတိ ရှိနေမယ်၊ သတိကပ်နေမယ်ဆိုလို့ရှိရင် ဘယ်နေရာမှာပဲဖြစ်ဖြစ် ဝိပဿနာအာရုံတွေက ပေါ်နေတာတဲ့။", "", "l3", 200]];
 const WISSRC = { ba: 'B.A Part (1) · မိလိန္ဒပဉှာ', l3: 'Diploma Level (3)' };
 const PETALS = [['M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z','.65',58],['M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z','.65',-58],['M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z','.85',34],['M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z','.85',-34]];
 const lotusHint = () => !store.get('lotus_tap', false) && store.get('lotus_vis', 0) < 6;
@@ -416,8 +434,35 @@ function cdRowHTML(){
     return `<div class="cdrow"><span>စာမေးပွဲ (${my(x.d)} ${MONTHS[x.m]})<small>${Lg.map(L => esc(L.level)).join(' · ')}</small></span><b>${my(n)} ရက်လို</b></div>`; }).join('');
 }
 const doneCh = L => L.chapters.filter(c => store.get('best_' + c.id, null) != null).length;
+const SCV = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l5 5l5-5M7 13l5 5l5-5"/></svg>';
+function glideTop(){
+  const y0 = window.pageYOffset || document.documentElement.scrollTop || 0; if (!y0) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, 0); return; }
+  const t0 = Date.now(), ms = Math.min(900, 300 + y0 / 3);
+  const st = () => { let k = Math.min(1, (Date.now() - t0) / ms); k = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2; window.scrollTo(0, Math.round(y0 * (1 - k))); if (k < 1) requestAnimationFrame(st); };
+  requestAnimationFrame(st);
+}
+function scrollCues(){
+  let cue = document.getElementById('scue'), up = document.getElementById('stop');
+  if (!cue) { cue = document.createElement('div'); cue.id = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = SCV + '<span>အောက်မှာ ဆက်ရှိပါသေးတယ်</span>'; document.body.appendChild(cue);
+    up = document.createElement('button'); up.id = 'stop'; up.innerHTML = '↑ အပေါ်သို့'; up.onclick = glideTop; document.body.appendChild(up); }
+  const de = document.documentElement, y = window.pageYOffset || de.scrollTop || 0, max = Math.max(0, de.scrollHeight - window.innerHeight);
+  const list = !!(app.querySelector('.hero') || document.getElementById('dly'));
+  cue.className = (list && max > 60 && y < max - 40) ? 'on' : '';
+  cue.querySelector('span').style.opacity = y < 30 ? 1 : 0;
+  up.className = (list && y > window.innerHeight * 0.6) ? 'on' : '';
+  const tp = document.querySelector('.top'); if (tp) tp.classList.toggle('tsh', y > 4);
+  const br = document.getElementById('brand'), hero = app.querySelector('.hero');
+  if (br && hero) { const tb = tp ? tp.getBoundingClientRect().bottom : 60; br.classList.toggle('on', hero.getBoundingClientRect().bottom < tb + 10); }
+}
+let scRaf = 0;
+window.addEventListener('scroll', () => { if (!scRaf) scRaf = requestAnimationFrame(() => { scRaf = 0; scrollCues(); }); }, { passive: true });
+window.addEventListener('resize', () => scrollCues());
+try { new MutationObserver(() => setTimeout(scrollCues, 50)).observe(app, { childList: true }); } catch(e) {}
 function home(){
   backBtn('', null);
+  topl.innerHTML = `<button class="brand" id="brand" aria-label="အပေါ်ဆုံးသို့"><svg width="34" height="34" aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><span>ဓမ္မ လေ့ကျင့်ခန်း</span></button>`;
+  document.getElementById('brand').onclick = () => glideTop();
   curView = home;
   const lastId = store.get('lastL', null), li0 = DATA.findIndex(x => x.id === lastId);
   const plan = li0 >= 0 ? dailyPlan(li0) : null;
@@ -430,9 +475,9 @@ function home(){
     : `<button class="btn hdly" id="hdly">${hic('sun',24)}<span>ယနေ့ လေ့ကျင့်ခန်း စမည်<small>${esc(DATA[li0].level)} · မေးခွန်း ${my(plan.items.length)} ပုဒ်</small></span></button>`) : ''}
   ${showRes ? `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(resL.level)} · ${esc(resC.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(resC.lessons[r.i].t)}</span></button>` : ''}
   ${askCdHTML()}${cdRowHTML()}
-  <div class="hsec">အဆင့်ကို ရွေးပါ</div>
+  <div class="lvpanel"><div class="hsec">လေ့လာလိုသည့် အတန်းရွေးပါ</div>
   <div class="tiles">${DATA.map((l,i)=>{ const t = l.chapters.length, d = doneCh(l), n = l.chapters.reduce((s,c)=>s+c.qs.length,0);
-    return `<button class="tile" data-l="${i}">${hic('book',30)}<b>${esc(l.level)}</b><span>မေးခွန်း ${my(n)} ခု</span><span class="bar"><i style="width:${Math.round(d*100/t)}%"></i></span><span>အခန်း ${my(d)} / ${my(t)} လေ့ကျင့်ပြီး</span></button>`; }).join('')}</div>
+    return `<button class="tile" data-l="${i}">${hic('book',30)}<b>${esc(l.level)}</b><span>မေးခွန်း ${my(n)} ခု</span><span class="bar"><i style="width:${Math.round(d*100/t)}%"></i></span><span>အခန်း ${my(d)} / ${my(t)} လေ့ကျင့်ပြီး</span></button>`; }).join('')}</div></div>
   <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${weekHTML()}
   <button class="act" id="hlp">${hic('phone')}<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>
