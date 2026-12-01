@@ -10,7 +10,7 @@ for L in data:
         for i, q in enumerate(c['qs']):
             assert len(q['o']) == 4 and 0 <= q['a'] < 4, (c['id'], i)
 html = (root / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False))
-start = html.index('<script>\n{') + len('<script>\n')
+start = html.index("<script>\n(function(){ 'use strict';") + len('<script>\n')
 end = html.index('</script>', start)
 esb = shutil.which('esbuild') or '/opt/npm-tools/node_modules/esbuild/bin/esbuild'
 if pathlib.Path(esb).exists():

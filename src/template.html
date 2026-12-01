@@ -224,7 +224,7 @@ window.onerror=function(m,s,l,c){window.__dqErr(m+' @'+l+':'+c);};
 setTimeout(function(){var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok'))window.__dqErr('blank: page did not finish loading');},8000);
 </script>
 <script>
-{
+(function(){ 'use strict';
 const DATA = /*DATA*/;
 // အမှားသတင်းပို့ချက်များကို email ဖြင့် လက်ခံရန် Web3Forms access key
 const REPORT_KEY = '8678f483-c179-49a3-a695-7e19e5ac73a3';
@@ -722,7 +722,8 @@ flushReports();
 let installPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
-}
+window.__dq = { lesson: lesson, help: help, level: level, home: home };
+})();
 </script>
 </body>
 </html>

@@ -53,3 +53,11 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   It also reports if the page is still blank after 8 seconds.
 - iOS 26 share sheet shows Copy / Bookmarks / Reading List / "View More" — "Add to Home Screen"
   is inside View More. The guide (step 2) and the install banner explain this.
+- Main script runs inside (function(){ 'use strict'; ... })() so no global names leak
+  (Messenger's in-app browser injects its own scripts). Tests use window.__dq.lesson/help/level/home.
+- Decisions (1 Dec): exam date Diploma 3 + B.A 1 = 13 Dec 2026 (other levels differ, not given yet).
+  Week display = dates row (option ခ) + text line "this week N days" and total answered (option ဂ).
+  Encouraging messages: show the three at random. No install pop-up on opening.
+  Share: "share the app" button at bottom of home; small "ask a friend" button after a correct answer.
+  Explain-it and your-own-life: short "why" box first; no typing; voice note optional, with
+  "this phone/browser can't record" message when MediaRecorder/getUserMedia is missing.
