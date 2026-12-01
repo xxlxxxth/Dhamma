@@ -90,3 +90,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   The guide (overlay, so a quiz isn't lost) has iPhone or Android pictures + the paste fallback.
   After "I know how" once (share_known), shares go straight to the phone's Share menu. Computers skip it.
 - iPhone in-app step now reads like Android: "ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ..." with a top-right picture.
+- Share v2: buttons read "📤 မျှဝေမည် (မျှဝေနည်း သိပြီးသား)" and guide's bottom "📤 မျှဝေမည်" (matches picture).
+  No paste instructions. If the phone has no Share menu (e.g. Android Messenger/Viber in-app), our own box:
+  Messenger (fb-messenger://share?link=) / Viber (viber://forward?text=) / Copy (last resort) / cancel.
+  Guide step 2 shows that box instead of the phone's Share list. NOT yet tested on a real phone.
