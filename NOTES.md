@@ -101,3 +101,15 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   "✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ" when picked. Reasons must never say "previous/next question" (order is shuffled).
   Done with reasons: B.A Parts 7–15. L3 c1–c5 flagged questions rewritten with reasons. Reasons now on all rewritten questions (B.A 1–15, L3 1–5). Non-flagged questions reviewed: 7 weak ones fixed; the rest are same-category (numbers, names, lists) and fine.
   Tool: /home/claude/fix/dump.py <chapterId> | count ; apply.py patch.json ([text, why] pairs).
+
+## Lotus wisdom (planned, approved design — not built yet)
+- Home lotus: first visits show pulsing gold ring + "ကြာပွင့်ကို နှိပ်ကြည့်ပါ"; gone after first tap (stop after a few visits if never tapped).
+- Tap: lotus closes → re-blooms → new saying card fades in; shuffle deck, no repeats until all seen.
+- Sayings from ALL levels for everyone (user: "wisdom is still wisdom"), label each:
+  "— B.A Part (1) · မိလိန္ဒပဉှာ · စာမျက်နှာ N" / "— Diploma Level (3) · စာမျက်နှာ N".
+- Rules: only textbook words, exact as printed, whole sentences only (no "…" joins/merges),
+  stands alone without story context (no king's questions, half-similes, long lists),
+  1–2 sentences max, speaker only if book states it, page checked twice (pick + later letter-by-letter),
+  unreadable = dropped, balance across levels, user approves list (file) before going live.
+- Later (when user has usage): add all levels + basic Abhidhamma books (keep those PDFs OUT of the repo; only short cited quotes in app).
+- Also: relabel existing encouragement sources "Diploma (၃)" → "Diploma Level (၃)".
