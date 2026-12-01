@@ -267,7 +267,7 @@ function home(){
   <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
-  document.getElementById('hlp').onclick = () => help();
+  document.getElementById('hlp').onclick = () => { if (installPrompt) { const pr = installPrompt; installPrompt = null; try { pr.prompt(); } catch(e) { help(); } } else help(); };
   const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
 }
@@ -717,7 +717,10 @@ function exam(li,xi){
 home();
 app.setAttribute('data-ok','1');
 flushReports();
-setupInstall();
+// No install pop-up on opening (people should see the lessons first).
+// On Android Chrome, keep the one-tap install ready for the home "add as app" card.
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
 }
 </script>

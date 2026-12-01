@@ -255,7 +255,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return '<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>'.concat(esc(L.level), " · ").concat(esc(C.title), " · သင်ခန်းစာ ").concat(my(r.i + 1), " — ").concat(esc(C.lessons[r.i].t), "</span></button>");
     })(), '\n  <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>\n  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>');
     app.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => level2(+b.dataset.l));
-    document.getElementById("hlp").onclick = () => help2();
+    document.getElementById("hlp").onclick = () => {
+      if (installPrompt) {
+        const pr = installPrompt;
+        installPrompt = null;
+        try {
+          pr.prompt();
+        } catch (e) {
+          help2();
+        }
+      } else help2();
+    };
     const rs = document.getElementById("res");
     if (rs) rs.onclick = () => {
       const r = store.get("resume");
@@ -860,7 +870,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   home2();
   app.setAttribute("data-ok", "1");
   flushReports();
-  setupInstall2();
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+  });
   try {
     if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|usercontent/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
     });
