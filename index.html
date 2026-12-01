@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261201071419-->
+<!--build:20261201072237-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2226%22%20fill%3D%22%237A1F12%22/%3E%3Cg%20fill%3D%22%23F2C14E%22%3E%3Cpath%20d%3D%22M55%2028%20C66%2042%2066%2062%2055%2078%20C44%2062%2044%2042%2055%2028%20Z%22/%3E%3Cpath%20d%3D%22M55%2078%20C40%2074%2030%2060%2030%2046%20C42%2050%2052%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2078%20C70%2074%2080%2060%2080%2046%20C68%2050%2058%2062%2055%2078%20Z%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M55%2080%20C38%2082%2024%2074%2018%2062%20C32%2060%2046%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Cpath%20d%3D%22M55%2080%20C72%2082%2086%2074%2092%2062%20C78%2060%2064%2068%2055%2080%20Z%22%20opacity%3D%22.65%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2284%22%20width%3D%2250%22%20height%3D%224%22%20rx%3D%222%22/%3E%3C/g%3E%3C/svg%3E">
@@ -799,7 +799,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function lesson(li, ci, i) {
     const L = DATA[li], C = L.chapters[ci], LS = C.lessons[i];
     store.set("resume", { l: L.id, c: C.id, i });
-    const phases = ["read", "reflect", ...LS.checks.map((_, k) => "c" + k), "game", "done"];
+    const phases = ["read", ...LS.checks.map((_, k) => "c" + k), "game", "done"];
     let ph = 0;
     backBtn("သင်ခန်းစာများသို့", () => chapter(li, ci));
     const head = () => '<div class="bar"><span>'.concat(esc(C.title), " · သင်ခန်းစာ ").concat(my(i + 1), "</span><span>").concat(esc(LS.pages), '</span></div>\n    <div class="steps">').concat(phases.slice(0, -1).map((_, k) => '<i class="'.concat(k <= ph ? "on" : "", '"></i>')).join(""), "</div>");
@@ -809,19 +809,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     const draw = () => {
       const p = phases[ph];
-      if (p === "reflect") {
-        app.innerHTML = head() + reflectHTML();
-        bindMic();
-        document.getElementById("nx").onclick = () => {
-          if (micStop) micStop();
-          next();
-        };
-        document.getElementById("sk").onclick = () => {
-          if (micStop) micStop();
-          next();
-        };
-        scrollTo(0, 0);
-      } else if (p === "read") {
+      if (p === "read") {
         app.innerHTML = head() + "<h2>".concat(esc(LS.t), "</h2>").concat(LS.cards.map((c) => '<div class="lcard">'.concat(esc(c[0]), '<span class="pg">(').concat(esc(c[1]), ")</span></div>")).join(""), '<button class="btn" id="nx">နားလည်ပြီ — စစ်ကြည့်မည် ›</button>');
         document.getElementById("nx").onclick = next;
       } else if (p[0] === "c") {
@@ -1360,9 +1348,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     scrollTo(0, 0);
   }
-  function reflectHTML() {
-    return '<div class="why"><b>ဘာကြောင့်လဲ</b><br>ကိုယ့်ဘဝနဲ့ ဆက်စပ်ထားတဲ့ အချက်ကို ပိုကြာကြာ မှတ်မိပါတယ်။ စိတ်ထဲမှာ တွေးရုံပါပဲ — စာရေးစရာ မလိုပါ။</div>\n  <div class="lcard hl"><b>💭 ကိုယ့်ဘဝနဲ့ ယှဉ်ကြည့်ပါ</b><br>ခုနက ဖတ်ခဲ့တဲ့ အချက်တွေထဲက တစ်ခုခုကို ကိုယ့်ဘဝမှာ (သို့) ကိုယ်သိတဲ့ လူတွေမှာ တွေ့ဖူးသလား — ခဏလောက် စဉ်းစားကြည့်ပါ။</div>\n  '.concat(micHTML(), '\n  <button class="btn" id="nx">စိတ်ထဲ တွေးပြီးပြီ — ရှေ့ဆက်မည်</button><button class="btn alt" id="sk">ကျော်မည်</button>');
-  }
   function exam(li, xi) {
     const L = DATA[li], X = L.exams[xi];
     backBtn("အခန်းများသို့", () => level(li));
@@ -1388,7 +1373,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     toast(cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြပါမည်" : "စာမေးပွဲ ကျန်ရက် ဖျောက်ထားပါမည်");
     refresh();
   };
-  const BUILD = "20261201071419";
+  const BUILD = "20261201072237";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;

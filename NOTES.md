@@ -94,3 +94,4 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   No paste instructions. If the phone has no Share menu (e.g. Android Messenger/Viber in-app), our own box:
   Messenger (fb-messenger://share?link=) / Viber (viber://forward?text=) / Copy (last resort) / cancel.
   Guide step 2 shows that box instead of the phone's Share list. NOT yet tested on a real phone.
+- Removed the 'connect to your life' (reflect) lesson step: didn't fit fact/history lessons. Lesson = read → checks → game.
