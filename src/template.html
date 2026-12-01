@@ -66,6 +66,25 @@ button:disabled{cursor:default}
 .card .tag,.tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.8rem;margin:6px 8px 0 0}
 .tag.best{background:var(--okbg);color:var(--ok)}
 .card.hl{border-color:var(--acc);background:var(--accbg)}
+.hdly{display:flex;align-items:center;justify-content:center;gap:10px}
+.hdly small{display:block;font-size:.8rem;font-weight:600;opacity:.85}
+.cdrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accbg);border-radius:14px;padding:10px 16px;margin:0 0 14px}
+.cdrow>span{flex:1;min-width:0}
+.cdrow small{display:block;color:var(--soft);font-size:.78rem}
+.cdrow b{color:var(--acc);font-size:1.15rem;white-space:nowrap;flex:none}
+.hsec{color:var(--soft);font-size:.85rem;margin:6px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
+.tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
+.tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
+.tile b{display:block;font-size:1rem;line-height:1.7}
+.tile span{display:block;color:var(--soft);font-size:.8rem;line-height:1.7}
+.tile .bar{height:7px;background:var(--line);border-radius:4px;margin:6px 0 2px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:var(--acc)}
+.lead.small{font-size:.8rem;margin:0 0 14px}
+.act{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 12px;min-height:64px}
+.act .hic{flex:none;color:var(--acc)}
+.act b{display:block;font-size:1rem;line-height:1.7}
+.act small{display:block;color:var(--soft);font-size:.8rem;line-height:1.7}
 .back{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--ink);font-size:.9rem;font-weight:600;padding:6px 20px;min-height:54px}
 .back:hover{border-color:var(--acc)}
 .sec{font-size:1.05rem;font-weight:700;margin:28px 0 12px;padding-top:16px;border-top:2px solid var(--line)}
@@ -385,22 +404,46 @@ function bindLotus(){
     anim(0, 1, 350, () => anim(1, 0, 600, show));
   };
 }
+const HICO = {"book": "<path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\"/><path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\"/><path d=\"M3 6v13M12 6v13M21 6v13\"/>", "phone": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"2\"/><path d=\"M11 4h2M12 17v.01\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"18\" r=\"3\"/><path d=\"M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7\"/>"};
+const hic = (k, w) => `<svg class="hic" width="${w||28}" height="${w||28}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HICO[k]}</svg>`;
+function cdRowHTML(){
+  if (!cdOn()) return '';
+  const groups = {};
+  DATA.forEach(L => { if (L.examDate && daysLeft(L) >= 0) (groups[L.examDate] = groups[L.examDate] || []).push(L); });
+  return Object.keys(groups).sort().map(d => { const Lg = groups[d], n = daysLeft(Lg[0]);
+    if (n <= 1) return countdownHTML(Lg);
+    const x = dayToDate(examDay(Lg[0]));
+    return `<div class="cdrow"><span>စာမေးပွဲ (${my(x.d)} ${MONTHS[x.m]})<small>${Lg.map(L => esc(L.level)).join(' · ')}</small></span><b>${my(n)} ရက်လို</b></div>`; }).join('');
+}
+const doneCh = L => L.chapters.filter(c => store.get('best_' + c.id, null) != null).length;
 function home(){
   backBtn('', null);
   curView = home;
+  const lastId = store.get('lastL', null), li0 = DATA.findIndex(x => x.id === lastId);
+  const plan = li0 >= 0 ? dailyPlan(li0) : null;
+  const r = store.get('resume', null);
+  const resL = r && DATA.find(x => x.id === r.l), resC = resL && resL.chapters.find(x => x.id === r.c);
+  const showRes = !!(resC && resC.lessons && resC.lessons[r.i]);
   app.innerHTML = `<div class="hero">${lotusBtnHTML()}<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div>${lotusHintHTML()}<div class="wis" id="wis" role="status"></div></div>
-  <p class="lead">အဆင့်ကို ရွေးပါ။ မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
-  ${askCdHTML()}${countdownHTML(DATA)}${weekHTML()}
-  ${DATA.map((l,i)=>`<button class="card" data-l="${i}"><b>${esc(l.level)}</b><span>${esc(l.book)}</span><span class="tag">အခန်း ${my(l.chapters.length)} ခု · မေးခွန်း ${my(l.chapters.reduce((s,c)=>s+c.qs.length,0))} ခု</span></button>`).join('')}
-  ${(()=>{ const r = store.get('resume', null); if (!r) return ''; const L = DATA.find(x=>x.id===r.l); const C = L && L.chapters.find(x=>x.id===r.c); if (!C || !C.lessons || !C.lessons[r.i]) return ''; return `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(L.level)} · ${esc(C.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(C.lessons[r.i].t)}</span></button>`; })()}
-  <button class="card" id="hlp"><b>ဖုန်းမှာ App လို ထည့်နည်း</b><span>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</span></button>
-  <button class="btn alt" id="shapp">📤 ဒီ App ကို မိတ်ဆွေတွေထံ မျှဝေမည်</button>
+  ${plan ? (plan.done
+    ? `<button class="card ok" id="hdly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>${esc(DATA[li0].level)} · ဆက်လုပ်ချင်ရင် နှိပ်ပါ</span></button>`
+    : `<button class="btn hdly" id="hdly">${hic('sun',24)}<span>ယနေ့ လေ့ကျင့်ခန်း စမည်<small>${esc(DATA[li0].level)} · မေးခွန်း ${my(plan.items.length)} ပုဒ်</small></span></button>`) : ''}
+  ${showRes ? `<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>${esc(resL.level)} · ${esc(resC.title)} · သင်ခန်းစာ ${my(r.i+1)} — ${esc(resC.lessons[r.i].t)}</span></button>` : ''}
+  ${askCdHTML()}${cdRowHTML()}
+  <div class="hsec">အဆင့်ကို ရွေးပါ</div>
+  <div class="tiles">${DATA.map((l,i)=>{ const t = l.chapters.length, d = doneCh(l), n = l.chapters.reduce((s,c)=>s+c.qs.length,0);
+    return `<button class="tile" data-l="${i}">${hic('book',30)}<b>${esc(l.level)}</b><span>မေးခွန်း ${my(n)} ခု</span><span class="bar"><i style="width:${Math.round(d*100/t)}%"></i></span><span>အခန်း ${my(d)} / ${my(t)} လေ့ကျင့်ပြီး</span></button>`; }).join('')}</div>
+  <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
+  ${weekHTML()}
+  <button class="act" id="hlp">${hic('phone')}<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>
+  <button class="act" id="shapp">${hic('share')}<span><b>မိတ်ဆွေတွေထံ မျှဝေမည်</b><small>စာမေးပွဲ ဖြေမယ့် မိတ်ဆွေတွေကိုလည်း Messenger / Viber နဲ့ ပို့ပေးပါ။</small></span></button>
   <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
   bindAskCd();
   bindLotus();
   document.getElementById('shapp').onclick = () => shareFlow(shareApp);
   document.getElementById('hlp').onclick = () => { if (installPrompt) { const pr = installPrompt; installPrompt = null; try { pr.prompt(); } catch(e) { help(); } } else help(); };
+  const hd = document.getElementById('hdly'); if (hd) hd.onclick = () => startDaily(li0, plan.done);
   const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
 }
@@ -409,6 +452,7 @@ function bestTag(id, n){ const b = store.get('best_'+id, null); return b==null ?
 
 function level(li){
   const L = DATA[li];
+  store.set('lastL', L.id);
   backBtn('အဆင့်များသို့', home);
   curView = () => level(li);
   const lr = levelReady(L), plan = dailyPlan(li);
