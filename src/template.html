@@ -464,7 +464,7 @@ function scrollCues(){
   up.className = (list && y > window.innerHeight * 0.6) ? 'on' : '';
   const tp = document.querySelector('.top'); if (tp) tp.classList.toggle('tsh', y > 4);
   const bk = document.getElementById('bk');
-  if (tp) { const cmp = !!bk && y > 40; if (tp.classList.contains('cmp') !== cmp) { tp.classList.toggle('cmp', cmp); if (bk) bk.classList.remove('ico'); }
+  if (tp) { const was = tp.classList.contains('cmp'), cmp = !!bk && (was ? y > 8 : y > 80); if (tp.classList.contains('cmp') !== cmp) { tp.classList.toggle('cmp', cmp); if (bk) bk.classList.remove('ico'); }
     if (cmp && !bk.classList.contains('ico') && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add('ico'); }
   const br = document.getElementById('brand'), hero = app.querySelector('.hero');
   if (br && hero) { const tb = tp ? tp.getBoundingClientRect().bottom : 60; br.classList.toggle('on', hero.getBoundingClientRect().bottom < tb + 10); }
