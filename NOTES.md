@@ -133,3 +133,12 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Pilot on a small sample (~10–20 items) WITH the independent check, count the errors, show the user the
   error rate, and only then scale up. A flaw found at item 20 is cheap; found at item 400 it costs everything.
 - Tell the user about uncertainty in the method up front, not after the work is done.
+
+## Blind page-copy kit (helper/friend sessions) — 1 Dec 2026
+- check-kit/ (also /home/claude/dhamma-check-kit.zip): GUIDE.md + render.py + pages.json (722 PDF pages, priority order,
+  batches of 20; first ~28 batches = every page any quote points to). Friend's claude.ai chat = naturally blind reader.
+- Output: out/<book>_<pdfNNN>.txt with "PRINTED PAGE:" first line and END last line; user forwards transcripts_upto_batchNN.zip.
+- On receipt: unzip to /home/claude/transcripts/, map by PRINTED PAGE (do not trust offset table: B.A skips a number near p.128),
+  then compare every quote in data.json with code (cmp.py approach), zoom only on differences, fix, commit.
+- Transcripts are book text: NEVER commit them to the public repo.
+- Pilot result: 25 items, 3 real wording slips + 1 dash style (≈1 in 10; 2 in 10 among question quotes).
