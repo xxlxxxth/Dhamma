@@ -99,5 +99,5 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - WRONG-ANSWER REWORK (user request): B.A Parts 1–15 wrong options rewritten — same length/shape, drawn from the book
   (other views/similes/swapped pairs), no silly options. Optional q.w = {optionIndex: reason} shown as
   "✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ" when picked. Reasons must never say "previous/next question" (order is shuffled).
-  Done with reasons: B.A Parts 7–15. L3 c1–c5 flagged questions rewritten with reasons. Reasons now on all rewritten questions (B.A 1–15, L3 1–5). TODO: review NON-flagged questions for weak options.
+  Done with reasons: B.A Parts 7–15. L3 c1–c5 flagged questions rewritten with reasons. Reasons now on all rewritten questions (B.A 1–15, L3 1–5). Non-flagged questions reviewed: 7 weak ones fixed; the rest are same-category (numbers, names, lists) and fine.
   Tool: /home/claude/fix/dump.py <chapterId> | count ; apply.py patch.json ([text, why] pairs).
