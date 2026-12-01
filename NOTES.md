@@ -95,3 +95,4 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   Messenger (fb-messenger://share?link=) / Viber (viber://forward?text=) / Copy (last resort) / cancel.
   Guide step 2 shows that box instead of the phone's Share list. NOT yet tested on a real phone.
 - Removed the 'connect to your life' (reflect) lesson step: didn't fit fact/history lessons. Lesson = read → checks → game.
+- Encouragement wording updated (user + Gemini review). Line 7 now uses p.113 words; line 9 uses p.200 'အမှတ်တမဲ့ မနေရဘူး' (မမေ့မလျော့ခြင်း is NOT on the page). Rule: words in quote marks = book's exact words.
