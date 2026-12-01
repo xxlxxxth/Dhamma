@@ -1117,8 +1117,8 @@ function exam(li,xi){
   const L = DATA[li], X = L.exams[xi];
   backBtn('အခန်းများသို့', ()=>level(li));
   app.innerHTML = `<h1>${esc(X.title)}</h1><p class="lead">${esc(L.level)} · ${esc(X.sub)}<br>${esc(X.note)}</p>
-  ${X.qs.map((q,i)=>`<div class="xq"><span class="n">${my(i+1)}</span><span class="c">${esc(q.ch)}</span><p>${esc(q.q)}</p>
-   ${q.pending?`<div class="pend">အဖြေကို ဤအခန်း ဖတ်ပြီး စစ်ဆေးပြီးမှ ထည့်ပေးပါမည်။</div>`:
+  ${X.qs.map((q,i)=>`<div class="xq"><span class="n">${my(i+1)}</span>${q.ch?`<span class="c">${esc(q.ch)}</span>`:''}<p>${esc(q.q)}</p>
+   ${q.pending?`<div class="pend">အဖြေကို ပြဋ္ဌာန်းစာအုပ်နဲ့ စာလုံးတိုက်စစ်ပြီးမှ ထည့်ပေးပါမည်။</div>`:
    `${(()=>{ const r = store.get('exm_'+X.id+'_'+i, null); return `<button class="show ex" data-e="${i}">🗣 အဖြေ မကြည့်ခင် ပြောကြည့်မည်</button>${r?`<span class="tag ${r.got===r.of?'best':''}">ပြီးခဲ့တဲ့အကြိမ် ${my(r.got)} / ${my(r.of)} ချက်</span>`:''}`; })()}
    <button class="show" data-s="${i}">အဖြေ ကြည့်မည်</button><div class="ans" id="a${i}" hidden>${esc(q.a.join('\n'))}\n<span class="pg">(${esc(q.pg)})</span>${q.warn?`<div class="warn">သတိပြုရန် — ${esc(q.warn)}</div>`:''}${q.tip?`<div class="tip"><b>ဖြေဆိုရန် အကြံပြုချက် —</b> ${esc(q.tip)}</div>`:''}<button class="rep" data-r="${i}" style="margin-top:12px">⚑ ဤအဖြေမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button></div>`}</div>`).join('')}`;
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ const q = X.qs[+b.dataset.r]; report({ level: L.level, where: X.title + ' · မေးခွန်း ' + my(+b.dataset.r+1), q: q.q, pg: q.pg }); });

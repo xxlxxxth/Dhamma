@@ -142,3 +142,9 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   then compare every quote in data.json with code (cmp.py approach), zoom only on differences, fix, commit.
 - Transcripts are book text: NEVER commit them to the public repo.
 - Pilot result: 25 items, 3 real wording slips + 1 dash style (≈1 in 10; 2 in 10 among question quotes).
+
+## Past exams added 1 Dec 2026 (questions only, answers pending)
+- ba1-x1387 (30-11-2025), ba1-x1386b (22-12-2024), ba1-x1386a (2-7-2024). Question text = blind copy of user's photos
+  (/home/claude/exq), compared by code with my copy; blind reader was right on every real difference (I dropped ၊ after ၍,
+  missed ှ in လျှော့, and "normalised" the paper's Pali "ကောဋ္ဋိ နု" — the paper prints it so; copied as printed).
+- ch set only where certain; fill ch/pg/answers FROM FRIEND'S TRANSCRIPTS (text search), not from memory.
