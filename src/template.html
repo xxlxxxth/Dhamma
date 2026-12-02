@@ -831,7 +831,8 @@ const DEV = (() => {
   const iPhone = /iPhone|iPod/.test(ua);
   const android = /Android/i.test(ua);
   const inApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\/|Telegram/i.test(ua);
-  return { kind: iPad ? 'ipad' : iPhone ? 'iphone' : 'android', android, ios: iPad || iPhone, iPad, inApp };
+  const inAppName = /MessengerForiOS|Orca-Android|Messenger/i.test(ua) ? 'Messenger' : /Instagram/i.test(ua) ? 'Instagram' : /Viber/i.test(ua) ? 'Viber' : /Line\//.test(ua) ? 'LINE' : /Telegram/i.test(ua) ? 'Telegram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook' : '';
+  return { kind: iPad ? 'ipad' : iPhone ? 'iphone' : 'android', android, ios: iPad || iPhone, iPad, inApp, inAppName };
 })();
 
 const SHARE = '<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -861,7 +862,7 @@ const PICS = {
 const step = (pic, title, text) => `<div class="st">${PICS[pic]()}<div class="tx"><b>${title}</b>${text}</div></div>`;
 const GUIDES = {
   android: () => `
-    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
     ${step('bannerChrome','အဆင့် (၁)','အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။')}
     <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>
     ${step('msgrMenu','Messenger','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။')}
@@ -873,7 +874,7 @@ const GUIDES = {
     ${step('chromeMenu','Chrome menu','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Add to Home screen" (သို့) "Install app" ကို နှိပ်ပါ။ စာရင်းထဲမှာ မမြင်ရရင် အောက်ကို ဆွဲချကြည့်ပါ။')}
     <p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>`,
   iphone: () => `
-    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
     ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('iosShare','အဆင့် (၁)','အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။ မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို ရှာပါ။')}
@@ -882,7 +883,7 @@ const GUIDES = {
     ${step('iosSheet','အဆင့် (၃)','စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
     ${step('iosAdd','အဆင့် (၄)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
   ipad: () => `
-    <div class="sec">Messenger / Viber ထဲက ဖွင့်ထားရင်</div>
+    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
     ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ် (သို့) ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Open in Safari" (သို့) "Open in browser" ကို နှိပ်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
     ${step('ipadShare','အဆင့် (၁)','iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။')}
