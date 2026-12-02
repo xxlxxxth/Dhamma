@@ -208,7 +208,7 @@ a.btn{text-align:center;text-decoration:none;line-height:36px}
 .kb svg{display:block;margin:0}
 .btn.sbf{background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
 .sbf .fb{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:#1877f2;font-weight:700;font-family:Arial,sans-serif;font-size:1rem}
-.btn.sbm{background:#0a7cff;color:#fff}.btn.sbv{background:#7360f2;color:#fff}
+.btn.sbm{background:#0a7cff;color:#fff}.btn.sbv{background:#7360f2;color:#fff}.btn.sbm,.btn.sbv{display:flex;align-items:center;justify-content:center;gap:10px}
 .tip{margin-top:10px;padding:12px 14px;background:var(--card);border:2px dashed var(--acc);border-radius:12px;font-size:.88rem;line-height:1.9;white-space:normal}
 .tip b{color:var(--acc)}
 .rep{display:block;width:100%;background:var(--card);border:2px dashed var(--line);border-radius:14px;color:var(--soft);font-size:.86rem;padding:8px 14px;min-height:56px;margin:4px 0 12px}
@@ -660,7 +660,7 @@ function pick(oi, btn){
   <button class="btn" id="nx">${last?'ရလဒ် ကြည့်မည်':'နောက်မေးခွန်း ›'}</button>
   <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>
   <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>`;
-  document.getElementById('askf').onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi), SITE() + '#q=' + cc.C.id + '.' + it.qi);
+  document.getElementById('askf').onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi), SITE() + '#q=' + cc.C.id + '.' + it.qi, qTxt(DATA[st.li], cc.C, it.qi));
   document.getElementById('rp').onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
   const nx = document.getElementById('nx');
   nx.onclick = () => { if (last) result(); else { st.pos++; show(); } };
@@ -1198,14 +1198,14 @@ function shareIt(text, url){
 function shareGuideHTML(){
   const ios = DEV.ios;
   return `<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>
-  ${step('shBtn','အဆင့် (၁)','ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? 'ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။' : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။'))}
-  ${!navigator.share ? step('shOwn','အဆင့် (၂)','"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios ? 'shIos' : 'shAndroid','အဆင့် (၂)', ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။')}
-  ${step('shSend','အဆင့် (၃)','ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။')}
+  ${MOBILE ? step('shOwn','အဆင့် (၁)','ဒီလမ်းညွှန်ရဲ့ အောက်က <b style="display:inline">"Messenger နဲ့ ပို့မည်"</b> (သို့) <b style="display:inline">"Viber နဲ့ ပို့မည်"</b> ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step('shBtn','အဆင့် (၁)','ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မိတ်ဆွေထံ ပို့မည်" ကို နှိပ်ပါ။ ' + (navigator.share ? 'မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။' : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။'))}
+  ${step('shSend', MOBILE ? 'အဆင့် (၂)' : 'အဆင့် (၂)','ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။')}
   <div class="sec">Facebook မှာ တင်နည်း</div>
   ${step('fbBtn','အဆင့် (၁)','အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။')}
   ${step('fbPost','အဆင့် (၂)','Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။')}`;
 }
 const fbInApp = () => /^(Facebook|Messenger|Instagram)$/.test(DEV.inAppName);
+const FBLOGO_W = '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877F2" d="M13.6 24v-8.5h2.8l.4-3.3h-3.2v-2.1c0-.95.27-1.6 1.64-1.6h1.75V5.6c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37v2.43H7.35v3.3h2.85V24z"/></svg>';
 const FBLOGO = '<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" style="vertical-align:-.2em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 24v-8.5h2.8l.4-3.3h-3.2v-2.1c0-.95.27-1.6 1.64-1.6h1.75V5.6c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37v2.43H7.35v3.3h2.85V24z"/></svg>';
 const FBARROW = (sz) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" style="vertical-align:-.2em" aria-hidden="true"><path d="M13.5 4.5l7 6.5-7 6.5v-3.8c-5 0-8.2 1.6-10.5 5 .9-5.2 3.9-9.7 10.5-10.4z"/></svg>`;
 const fbPicBar = () => `<div class="ph" style="background:#18191a"><div class="tb" style="background:#242526;border-color:#3a3b3c;color:#e4e6eb"><span>✕</span><span style="font-size:9px">Facebook</span><span>⋯</span></div><div style="opacity:.25">${lines(5,16)}</div><div class="bb" style="background:#242526;border-color:#3a3b3c;color:#b0b3b8"><span style="flex:1;text-align:center">‹</span><span style="flex:1;text-align:center">›</span><span style="flex:1;text-align:center;color:#e4e6eb">${FBARROW(20)}</span><span style="flex:1;text-align:center">↺</span></div>${ring('bottom:3px;left:75px;width:34px;height:32px',1,'bottom:42px;left:79px')}</div>`;
@@ -1223,16 +1223,49 @@ function fbInAppGuide(){
   document.body.appendChild(ov);
 }
 const fbShare = url => { if (fbInApp()) return fbInAppGuide(); const u = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url); const w = window.open(u, '_blank'); if (!w) location.href = u; };
-function shareFlow(doShare, url){
-  url = url || SITE();
+const MSGR_IC = '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" aria-hidden="true"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.3c0 2.8 1.3 5.3 3.4 7V22l3.2-1.8c1.1.3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2z"/><path fill="#0a7cff" d="M5.9 14.1l3.4-5.4 3 2.3 3.2-2.4c.4-.3.8.1.6.5l-3.4 5.4-3-2.3-3.2 2.4c-.4.3-.9-.1-.6-.5z"/></svg>';
+const VIBER_IC = '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" aria-hidden="true"><path fill="#fff" d="M12 2c-5.2 0-9 2.6-9 8.6 0 3.4 1.2 5.6 3.3 6.9V21c0 .5.6.8 1 .4l2.6-2.6c.7.1 1.4.1 2.1.1 5.2 0 9-2.6 9-8.4S17.2 2 12 2z"/><path fill="#7360f2" d="M8.8 6.9c.3-.3.8-.3 1.1.1l1 1.5c.2.4.2.8-.1 1.1l-.6.6c.5 1.2 1.5 2.1 2.7 2.7l.6-.6c.3-.3.7-.4 1.1-.1l1.5 1c.4.3.4.8.1 1.1l-.7.7c-.6.6-1.6.7-2.4.3-2-1-3.6-2.6-4.6-4.6-.4-.8-.3-1.8.3-2.4z"/></svg>';
+const MOBILE = DEV.android || DEV.ios;
+// open a share link in Messenger / Viber; if the app didn't open, say so and offer the phone's own share list
+function openApp(href, name, doShare){
+  let gone = false; const seen = () => { if (document.hidden) gone = true; };
+  document.addEventListener('visibilitychange', seen);
+  setTimeout(() => {
+    document.removeEventListener('visibilitychange', seen);
+    if (gone || document.hidden) return;
+    const ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><p>${name} မပွင့်လာရင် ဒီဖုန်းမှာ ${name} မရှိသေးတာ ဖြစ်နိုင်ပါတယ်။</p>
+    <button class="btn" id="oaS">📤 အခြား app နဲ့ ပို့မည်</button><button class="btn alt" id="oaX">ပိတ်မည်</button></div>`;
+    ov.querySelector('#oaS').onclick = () => { ov.remove(); doShare(); };
+    ov.querySelector('#oaX').onclick = () => ov.remove();
+    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }, 2500);
+  location.href = href;
+}
+function shareFlow(doShare, url, text){
+  url = url || SITE(); text = text || APP_TXT;
+  const mHref = 'fb-messenger://share?link=' + encodeURIComponent(url);
+  const vHref = 'viber://forward?text=' + encodeURIComponent(text + '\n' + url);
   const ov = document.createElement('div'); ov.className = 'ov';
   const close = () => ov.remove();
+  const appBtns = (sfx) => MOBILE
+    ? `<button class="btn sbm" id="sgm${sfx}">${MSGR_IC}Messenger နဲ့ ပို့မည်</button>
+       <button class="btn sbv" id="sgv${sfx}">${VIBER_IC}Viber နဲ့ ပို့မည်</button>`
+    : '';
+  const wire = (sfx) => {
+    const m = ov.querySelector('#sgm' + sfx), v = ov.querySelector('#sgv' + sfx);
+    if (m) m.onclick = () => { store.set('share_known', true); close(); openApp(mHref, 'Messenger', doShare); };
+    if (v) v.onclick = () => { store.set('share_known', true); close(); openApp(vHref, 'Viber', doShare); };
+  };
   const choose = () => {
     ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📤 မျှဝေမည်</h2>
-    <button class="btn" id="sgk">📤 မိတ်ဆွေထံ ပို့မည်<small style="display:block;font-size:.8rem;font-weight:600">Messenger / Viber</small></button>
-    <button class="btn sbf" id="sgf"><span class="fb">f</span>Facebook မှာ တင်မည်</button>
+    ${appBtns('')}
+    <button class="btn sbf" id="sgf">${FBLOGO_W}Facebook မှာ တင်မည်</button>
+    <button class="btn ${MOBILE ? 'alt' : ''}" id="sgk">📤 ${MOBILE ? 'အခြား app နဲ့ ပို့မည်' : 'မိတ်ဆွေထံ ပို့မည်'}</button>
     <button class="btn alt" id="sgg">📖 မျှဝေနည်း ပုံနဲ့ ကြည့်မည်</button>
     <button class="btn alt" id="sgx">မလုပ်တော့ပါ</button></div>`;
+    wire('');
     ov.querySelector('#sgk').onclick = () => { store.set('share_known', true); close(); doShare(); };
     ov.querySelector('#sgf').onclick = () => { close(); fbShare(url); };
     ov.querySelector('#sgg').onclick = guide;
@@ -1240,9 +1273,10 @@ function shareFlow(doShare, url){
   };
   const guide = () => {
     ov.innerHTML = `<div class="dlg guide" role="dialog" aria-modal="true">${shareGuideHTML()}
-    <button class="btn" id="sgn">📤 မိတ်ဆွေထံ ပို့မည်</button><button class="btn sbf" id="sgf2"><span class="fb">f</span>Facebook မှာ တင်မည်</button><button class="btn alt" id="sgx">ပိတ်မည်</button></div>`;
+    ${appBtns('2')}${MOBILE ? '' : '<button class="btn" id="sgn">📤 မိတ်ဆွေထံ ပို့မည်</button>'}<button class="btn sbf" id="sgf2">${FBLOGO_W}Facebook မှာ တင်မည်</button><button class="btn alt" id="sgx">ပိတ်မည်</button></div>`;
     ov.querySelector('.dlg').scrollTop = 0;
-    ov.querySelector('#sgn').onclick = () => { close(); doShare(); };
+    wire('2');
+    const n = ov.querySelector('#sgn'); if (n) n.onclick = () => { close(); doShare(); };
     ov.querySelector('#sgf2').onclick = () => { close(); fbShare(url); };
     ov.querySelector('#sgx').onclick = close;
   };
@@ -1250,10 +1284,11 @@ function shareFlow(doShare, url){
   document.body.appendChild(ov); choose();
 }
 
-const shareApp = () => shareIt('🪷 သုတဓမ္မ စာမေးပွဲ လေ့ကျင့်ရန် — အခမဲ့ မေးခွန်းများ၊ ဝေါဟာရကတ်များ၊ မေးခွန်းဟောင်း အဖြေများ', SITE());
+const APP_TXT = '🪷 သုတဓမ္မ စာမေးပွဲ လေ့ကျင့်ရန် — အခမဲ့ မေးခွန်းများ၊ ဝေါဟာရကတ်များ၊ မေးခွန်းဟောင်း အဖြေများ';
+const shareApp = () => shareIt(APP_TXT, SITE());
+const qTxt = (L, C, qi) => { const Q = C.qs[qi]; return '🪷 ဓမ္မ မေးခွန်းလေး တစ်ခု —\n' + Q.p + '\n(' + L.level + ' · ' + C.title + ' · ' + Q.pg + ')\nဖြေကြည့်ပြီး ဒီမှာ စစ်ပါ 👉'; };
 function shareQ(L, C, qi){
-  const Q = C.qs[qi];
-  shareIt('🪷 ဓမ္မ မေးခွန်းလေး တစ်ခု —\n' + Q.p + '\n(' + L.level + ' · ' + C.title + ' · ' + Q.pg + ')\nဖြေကြည့်ပြီး ဒီမှာ စစ်ပါ 👉', SITE() + '#q=' + C.id + '.' + qi);
+  shareIt(qTxt(L, C, qi), SITE() + '#q=' + C.id + '.' + qi);
 }
 function openFromLink(){
   const m = /^#q=([\w-]+)\.(\d+)$/.exec(location.hash || ''); if (!m) return false;
