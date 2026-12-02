@@ -1191,14 +1191,18 @@ function shareGuideHTML(){
   ${step('fbPost','အဆင့် (၂)','Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။')}`;
 }
 const fbInApp = () => /^(Facebook|Messenger|Instagram)$/.test(DEV.inAppName);
+const FBLOGO = '<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" style="vertical-align:-.2em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 24v-8.5h2.8l.4-3.3h-3.2v-2.1c0-.95.27-1.6 1.64-1.6h1.75V5.6c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37v2.43H7.35v3.3h2.85V24z"/></svg>';
+const FBARROW = (sz) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" style="vertical-align:-.2em" aria-hidden="true"><path d="M13.5 4.5l7 6.5-7 6.5v-3.8c-5 0-8.2 1.6-10.5 5 .9-5.2 3.9-9.7 10.5-10.4z"/></svg>`;
+const fbPicBar = () => `<div class="ph" style="background:#18191a"><div class="tb" style="background:#242526;border-color:#3a3b3c;color:#e4e6eb"><span>✕</span><span style="font-size:9px">Facebook</span><span>⋯</span></div><div style="opacity:.25">${lines(5,16)}</div><div class="bb" style="background:#242526;border-color:#3a3b3c;color:#b0b3b8"><span style="flex:1;text-align:center">‹</span><span style="flex:1;text-align:center">›</span><span style="flex:1;text-align:center;color:#e4e6eb">${FBARROW(20)}</span><span style="flex:1;text-align:center">↺</span></div>${ring('bottom:3px;left:75px;width:34px;height:32px',1,'bottom:42px;left:79px')}</div>`;
+const fbPicSheet = () => `<div class="ph" style="background:#18191a"><div style="position:absolute;left:0;right:0;bottom:0;top:120px;background:#242526;border-radius:14px 14px 0 0;color:#e4e6eb;padding:10px 8px;font-size:10px;text-align:left"><div style="color:#b0b3b8">Share from Facebook</div><div style="font-weight:700;margin:8px 0 6px">Share to</div><div style="display:flex;gap:7px;text-align:center"><div><div style="width:30px;height:30px;border-radius:50%;background:#3a3b3c;display:flex;align-items:center;justify-content:center">✎</div>Feed</div><div><div style="width:30px;height:30px;border-radius:50%;background:#3a3b3c"></div>Story</div><div><div style="width:30px;height:30px;border-radius:50%;background:#0866ff"></div>&nbsp;</div><div><div style="width:30px;height:30px;border-radius:50%;background:#25d366"></div>&nbsp;</div></div></div>${ring('top:183px;left:3px;width:40px;height:54px',2,'top:241px;left:10px')}</div>`;
 function fbInAppGuide(){
   const ov = document.createElement('div'); ov.className = 'ov';
-  const nav = DEV.ios
-    ? '(၁) အောက်ခြေက <b style="display:inline">↪</b> ကို နှိပ်ပါ။<br>(မမြင်ရရင် ညာဘက်အပေါ်က <b style="display:inline">⋯</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။)'
-    : '(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။';
-  ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0"><span class="fb">f</span> Facebook မှာ တင်ရန်</h2>
-  <p>${DEV.inAppName} ထဲမှာ ဖွင့်ထားလို့ ဒီခလုတ်ကနေ တိုက်ရိုက် တင်လို့ မရပါ။ ${DEV.inAppName} ရဲ့ ကိုယ်ပိုင် ခလုတ်နဲ့ တင်ပါ —</p>
-  <p style="line-height:2">${nav}<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>
+  const steps = DEV.ios
+    ? `<div class="st">${fbPicBar()}<div class="tx"><b>အဆင့် (၁)</b>အောက်ခြေက ${FBARROW('1.3em')} ကို နှိပ်ပါ။<br><small>(မမြင်ရရင် ညာဘက်အပေါ်က ⋯ → "Share")</small></div></div>
+       <div class="st">${fbPicSheet()}<div class="tx"><b>အဆင့် (၂)</b>"Feed" ကို နှိပ်ပြီး တင်ပါ။</div></div>`
+    : `<p style="line-height:2">(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>`;
+  ov.innerHTML = `<div class="dlg guide" role="dialog" aria-modal="true"><h2 style="margin-top:0">${FBLOGO} Facebook မှာ တင်ရန်</h2>
+  ${steps}
   <button class="btn" id="fgok">နားလည်ပါပြီ</button></div>`;
   ov.onclick = e => { if (e.target === ov || e.target.id === 'fgok') ov.remove(); };
   document.body.appendChild(ov);
