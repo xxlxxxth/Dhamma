@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202122233-->
+<!--build:20261202123025-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -803,6 +803,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     app.querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.o, b));
     scrollTo(0, 0);
   }
+  const showFb = (el) => {
+    try {
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    } catch (e) {
+      el.scrollIntoView(false);
+    }
+  };
   const hintFor = (Q, oi) => Q.wh && Q.wh[oi] ? "<strong>✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ</strong>".concat(esc(Q.wh[oi]), "<br><br>") : "";
   const wrongList = (Q, tried) => {
     const xs = (tried || []).filter((oi) => Q.w && Q.w[oi]);
@@ -817,6 +824,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       btn.disabled = true;
       btn.querySelector(".k").textContent = "✗";
       fb.innerHTML = '<div class="msg no">'.concat(hintFor(Q, oi), "မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>").concat(Q.h ? '<div class="hint">အရိပ်အမြွက် — '.concat(esc(Q.h), "</div>") : "");
+      showFb(fb);
       return;
     }
     app.querySelectorAll(".opt").forEach((b) => {
@@ -1130,12 +1138,23 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function chapter(li, ci) {
     const L = DATA[li], C = L.chapters[ci];
     backBtn("အခန်းများသို့", () => level(li));
-    app.innerHTML = "<h1>".concat(esc(C.title), '</h1><p class="lead">').concat(esc(C.sub), " · ").concat(esc(C.pages), '</p>\n  <div class="sec" style="margin-top:0;border:0;padding-top:0">(၁) သင်ခန်းစာများ — အစကနေ လေ့လာရန်</div>\n  ').concat(C.lessons.map((ls, i) => {
+    const nd = C.lessons.filter((_, i) => store.get("les_" + C.id + "_" + i, false)).length, ct = store.get("ctab_" + C.id, 0);
+    app.innerHTML = "<h1>".concat(esc(C.title), '</h1><p class="lead">').concat(esc(C.sub), " · ").concat(esc(C.pages), '</p>\n  <div class="ltabs" role="tablist"><button class="ltab').concat(ct === 0 ? " on" : "", '" data-ct="0" role="tab">သင်ခန်းစာ<small>').concat(my(nd), " / ").concat(my(C.lessons.length), '</small></button><button class="ltab').concat(ct === 1 ? " on" : "", '" data-ct="1" role="tab">စာမေးပွဲ<small>မေးခွန်း ').concat(my(C.qs.length), ' ပုဒ်</small></button></div>\n  <div data-cpane="0"').concat(ct === 0 ? "" : " hidden", '><p class="lead small">အစကနေ လေ့လာရန်</p>\n  ').concat(C.lessons.map((ls, i) => {
       const dn = store.get("les_" + C.id + "_" + i, false);
       return '<button class="lrow '.concat(dn ? "dn" : "", '" data-i="').concat(i, '"><span class="no">').concat(dn ? "✓" : my(i + 1), "</span><span><b>").concat(esc(ls.t), "</b><small>").concat(esc(ls.pages), "</small></span></button>");
-    }).join(""), '\n  <div class="sec">(၂) စာမေးပွဲ — လေ့လာပြီးသူများ စမ်းသပ်ရန်</div>\n  <button class="btn" id="qz">မေးခွန်း ').concat(my(C.qs.length), " ပုဒ် ဖြေမည်</button>").concat(bestTag(C.id, C.qs.length));
+    }).join(""), '\n  </div>\n  <div data-cpane="1"').concat(ct === 1 ? "" : " hidden", '><p class="lead small">လေ့လာပြီးသူများ စမ်းသပ်ရန်</p>\n  <button class="btn" id="qz">မေးခွန်း ').concat(my(C.qs.length), " ပုဒ် ဖြေမည်</button>").concat(bestTag(C.id, C.qs.length), "</div>");
     app.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => lesson(li, ci, +b.dataset.i));
     document.getElementById("qz").onclick = () => begin(li, pool(li, [ci]), C.title, C.id);
+    app.querySelectorAll("[data-ct]").forEach((b) => b.onclick = () => {
+      const k = +b.dataset.ct;
+      store.set("ctab_" + C.id, k);
+      app.querySelectorAll("[data-ct]").forEach((x) => x.classList.toggle("on", +x.dataset.ct === k));
+      app.querySelectorAll("[data-cpane]").forEach((pn) => {
+        if (+pn.dataset.cpane === k) pn.removeAttribute("hidden");
+        else pn.setAttribute("hidden", "");
+      });
+      setTimeout(scrollCues, 30);
+    });
     scrollTo(0, 0);
   }
   function lesson(li, ci, i) {
@@ -1166,6 +1185,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
             b.disabled = true;
             b.querySelector(".k").textContent = "✗";
             fb.innerHTML = '<div class="msg no">'.concat(hintFor(Q, oi), "မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>");
+            showFb(fb);
             return;
           }
           app.querySelectorAll(".opt").forEach((x) => {
@@ -1176,6 +1196,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           b.querySelector(".k").textContent = "✓";
           fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ")</span></div>").concat(wrongList(Q, tried), '<button class="btn" id="nx">ဆက်သွားမည် ›</button>');
           document.getElementById("nx").onclick = next;
+          showFb(document.getElementById("nx"));
         });
       } else if (p === "game") {
         app.innerHTML = head() + '<span class="tk">ကစားရင်း မှတ်မယ်</span><p class="q">'.concat(esc(LS.game.prompt), '</p><div id="gm"></div><div id="fb"></div>');
@@ -1727,7 +1748,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202122233";
+  const BUILD = "20261202123025";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
