@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202035519-->
+<!--build:20261202040652-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta name="description" content="B.A Part (1) မိလိန္ဒပဉှာ နဲ့ Diploma Level (3) — ပြဋ္ဌာန်းစာအုပ်အလိုက် မေးခွန်းများ၊ မေးခွန်းဟောင်းများ၊ ဝေါဟာရကတ်များ။ အခမဲ့ပါ။ ဖုန်းမှာ App လို ထည့်ထားနိုင်ပါတယ်။">
@@ -45,6 +45,8 @@ main{max-width:780px;margin:0 auto;padding:12px 18px 64px}
 .logo svg{width:44px;height:44px;flex:none}
 .hero{text-align:center;margin:6px 0 22px}
 .hero svg{width:96px;height:96px}
+html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulation}
+#zreset{position:fixed;left:0;top:0;z-index:60;display:none;align-items:center;gap:6px;background:var(--acc);color:var(--onacc);border:0;border-radius:24px;padding:10px 18px;font-weight:700;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.35);transform-origin:0 0;white-space:nowrap}
 .lotusb{position:relative;width:96px;height:96px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lotusb svg{width:96px;height:96px;display:block}
 .lotusb .ring{position:absolute;top:-4px;left:-4px;right:-4px;bottom:-4px;border-radius:30px;border:2px solid var(--acc);opacity:0;pointer-events:none}
@@ -556,6 +558,35 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   const doneCh = (L) => L.chapters.filter((c) => store.get("best_" + c.id, null) != null).length;
   const SCV = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l5 5l5-5M7 13l5 5l5-5"/></svg>';
+  (function() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const meta = document.querySelector("meta[name=viewport]");
+    const base = meta ? meta.getAttribute("content") : "";
+    let b = null;
+    const place = () => {
+      const z = vv.scale || 1;
+      if (z < 1.08) {
+        if (b) b.style.display = "none";
+        return;
+      }
+      if (!b) {
+        b = document.createElement("button");
+        b.id = "zreset";
+        b.innerHTML = "⤢ ပုံမှန်အရွယ်သို့";
+        document.body.appendChild(b);
+        b.onclick = () => {
+          if (!meta) return;
+          meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+          setTimeout(() => meta.setAttribute("content", base), 400);
+        };
+      }
+      b.style.display = "flex";
+      b.style.transform = "translate(" + (vv.offsetLeft + vv.width / 2) + "px," + (vv.offsetTop + 12 / z) + "px) scale(" + 1 / z + ") translateX(-50%)";
+    };
+    vv.addEventListener("resize", place);
+    vv.addEventListener("scroll", place);
+  })();
   function glideTop() {
     const y0 = window.pageYOffset || document.documentElement.scrollTop || 0;
     if (!y0) return;
@@ -1667,7 +1698,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202035519";
+  const BUILD = "20261202040652";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
