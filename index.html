@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202201128-->
+<!--build:20261202201344-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1141,7 +1141,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     let i = 0;
     const N = () => "အဆင့် " + my2(++i);
     let h = "";
-    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
+    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<a class="btn" id="tosaf" href="x-safari-'.concat(SITE(), '">🧭 Safari မှာ ဖွင့်မည်</a><p class="note" style="margin-top:-4px">"Open" လုပ်မလား မေးရင် <b style="display:inline">"Open"</b> ကို နှိပ်ပါ။ Safari မပွင့်လာရင် အောက်က အဆင့်အတိုင်း လုပ်ပါ —</p>') : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
     i = 0;
     if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။');
     else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
@@ -1664,7 +1664,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const ov = document.createElement("div");
     ov.className = "ov";
     const close = () => ov.remove();
-    const appBtns = (sfx) => MOBILE ? '<button class="btn sbm" id="sgm'.concat(sfx, '">').concat(MSGR_IC, 'Messenger နဲ့ ပို့မည်</button>\n       <button class="btn sbv" id="sgv').concat(sfx, '">').concat(VIBER_IC, "Viber နဲ့ ပို့မည်</button>") : "";
+    const appBtns = (sfx) => MOBILE ? '<button class="btn sbm" id="sgm'.concat(sfx, '">').concat(MSGR_IC, 'Messenger နဲ့ ပို့မည်</button>\n       <button class="btn sbv" id="sgv').concat(sfx, '">').concat(VIBER_IC, "Viber နဲ့ ပို့မည်</button>").concat(DEV.ios ? '<p class="note" style="margin:-4px 0 12px;text-align:center">"Open" လုပ်မလား မေးရင် <b style="display:inline">"Open"</b> ကို နှိပ်ပါ။</p>' : "") : "";
     const wire = (sfx) => {
       const m = ov.querySelector("#sgm" + sfx), v = ov.querySelector("#sgv" + sfx);
       if (m) m.onclick = () => {
@@ -1852,7 +1852,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202201128";
+  const BUILD = "20261202201344";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
