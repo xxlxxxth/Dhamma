@@ -105,7 +105,10 @@ button:disabled{cursor:default}
 .hdly{display:flex;align-items:center;justify-content:center;gap:10px}
 .hdly small{display:block;font-size:.8rem;font-weight:600;opacity:.85}
 .cdrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accbg);border-radius:14px;padding:10px 16px;margin:0 0 14px}
-.cdrow>span{flex:1;min-width:0}
+.cdrow{flex-wrap:wrap}
+.cdrow>span{flex:1 1 8.5rem;min-width:0}
+.cdrow>b{margin-left:auto}
+.cdrow .cdl{display:block;white-space:nowrap}
 .cdrow small{display:block;color:var(--soft);font-size:.78rem}
 .cdrow b{color:var(--acc);font-size:1.15rem;white-space:nowrap;flex:none}
 .ltabs{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:5px;margin:4px 0 16px}
@@ -460,7 +463,7 @@ function cdRowHTML(){
   return Object.keys(groups).sort().map(d => { const Lg = groups[d], n = daysLeft(Lg[0]);
     if (n <= 1) return countdownHTML(Lg);
     const x = dayToDate(examDay(Lg[0]));
-    return `<div class="cdrow"><span>စာမေးပွဲ (${my(x.d)} ${MONTHS[x.m]})<small>${Lg.map(L => esc(L.level)).join(' · ')}</small></span><b>${my(n)} ရက်လို</b></div>`; }).join('');
+    return `<div class="cdrow"><span>စာမေးပွဲ (${my(x.d)} ${MONTHS[x.m]})<small>${Lg.map(L => `<span class="cdl">${esc(L.level)}</span>`).join('')}</small></span><b>${my(n)} ရက်လို</b></div>`; }).join('');
 }
 const doneCh = L => L.chapters.filter(c => store.get('best_' + c.id, null) != null).length;
 const SCV = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l5 5l5-5M7 13l5 5l5-5"/></svg>';
