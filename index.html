@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202190255-->
+<!--build:20261202191646-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1572,7 +1572,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const ios = DEV.ios;
     return '<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>\n  '.concat(step("shBtn", "အဆင့် (၁)", 'ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? "ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။" : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။')), "\n  ").concat(!navigator.share ? step("shOwn", "အဆင့် (၂)", '"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios ? "shIos" : "shAndroid", "အဆင့် (၂)", ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။'), "\n  ").concat(step("shSend", "အဆင့် (၃)", 'ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။'), '\n  <div class="sec">Facebook မှာ တင်နည်း</div>\n  ').concat(step("fbBtn", "အဆင့် (၁)", 'အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။'), "\n  ").concat(step("fbPost", "အဆင့် (၂)", 'Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။'));
   }
+  const fbInApp = () => /^(Facebook|Messenger|Instagram)$/.test(DEV.inAppName);
+  function fbInAppGuide() {
+    const ov = document.createElement("div");
+    ov.className = "ov";
+    const nav = DEV.ios ? '(၁) အောက်ခြေက <b style="display:inline">↪</b> ကို နှိပ်ပါ။<br>(မမြင်ရရင် ညာဘက်အပေါ်က <b style="display:inline">⋯</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။)' : '(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။';
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0"><span class="fb">f</span> Facebook မှာ တင်ရန်</h2>\n  <p>'.concat(DEV.inAppName, " ထဲမှာ ဖွင့်ထားလို့ ဒီခလုတ်ကနေ တိုက်ရိုက် တင်လို့ မရပါ။ ").concat(DEV.inAppName, ' ရဲ့ ကိုယ်ပိုင် ခလုတ်နဲ့ တင်ပါ —</p>\n  <p style="line-height:2">').concat(nav, '<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>\n  <button class="btn" id="fgok">နားလည်ပါပြီ</button></div>');
+    ov.onclick = (e) => {
+      if (e.target === ov || e.target.id === "fgok") ov.remove();
+    };
+    document.body.appendChild(ov);
+  }
   const fbShare = (url) => {
+    if (fbInApp()) return fbInAppGuide();
     const u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
     const w = window.open(u, "_blank");
     if (!w) location.href = u;
@@ -1748,7 +1760,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202190255";
+  const BUILD = "20261202191646";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;

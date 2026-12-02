@@ -1190,7 +1190,20 @@ function shareGuideHTML(){
   ${step('fbBtn','အဆင့် (၁)','အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။')}
   ${step('fbPost','အဆင့် (၂)','Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။')}`;
 }
-const fbShare = url => { const u = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url); const w = window.open(u, '_blank'); if (!w) location.href = u; };
+const fbInApp = () => /^(Facebook|Messenger|Instagram)$/.test(DEV.inAppName);
+function fbInAppGuide(){
+  const ov = document.createElement('div'); ov.className = 'ov';
+  const nav = DEV.ios
+    ? '(၁) အောက်ခြေက <b style="display:inline">↪</b> ကို နှိပ်ပါ။<br>(မမြင်ရရင် ညာဘက်အပေါ်က <b style="display:inline">⋯</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။)'
+    : '(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။';
+  ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0"><span class="fb">f</span> Facebook မှာ တင်ရန်</h2>
+  <p>${DEV.inAppName} ထဲမှာ ဖွင့်ထားလို့ ဒီခလုတ်ကနေ တိုက်ရိုက် တင်လို့ မရပါ။ ${DEV.inAppName} ရဲ့ ကိုယ်ပိုင် ခလုတ်နဲ့ တင်ပါ —</p>
+  <p style="line-height:2">${nav}<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>
+  <button class="btn" id="fgok">နားလည်ပါပြီ</button></div>`;
+  ov.onclick = e => { if (e.target === ov || e.target.id === 'fgok') ov.remove(); };
+  document.body.appendChild(ov);
+}
+const fbShare = url => { if (fbInApp()) return fbInAppGuide(); const u = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url); const w = window.open(u, '_blank'); if (!w) location.href = u; };
 function shareFlow(doShare, url){
   url = url || SITE();
   const ov = document.createElement('div'); ov.className = 'ov';
