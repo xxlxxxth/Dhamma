@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202041142-->
+<!--build:20261202041712-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta name="description" content="B.A Part (1) မိလိန္ဒပဉှာ နဲ့ Diploma Level (3) — ပြဋ္ဌာန်းစာအုပ်အလိုက် မေးခွန်းများ၊ မေးခွန်းဟောင်းများ၊ ဝေါဟာရကတ်များ။ အခမဲ့ပါ။ ဖုန်းမှာ App လို ထည့်ထားနိုင်ပါတယ်။">
@@ -198,12 +198,16 @@ button:disabled{cursor:default}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row .btn{margin:0}
 a.btn{text-align:center;text-decoration:none;line-height:36px}
+.kb{display:inline-flex;align-items:center;justify-content:center;width:2em;height:2em;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--soft);vertical-align:middle;margin:0 4px}
+.kb svg{display:block;margin:0}
+.btn.sbf{background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.sbf .fb{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:#1877f2;font-weight:700;font-family:Arial,sans-serif;font-size:1rem}
 .btn.sbm{background:#0a7cff;color:#fff}.btn.sbv{background:#7360f2;color:#fff}
 .tip{margin-top:10px;padding:12px 14px;background:var(--card);border:2px dashed var(--acc);border-radius:12px;font-size:.88rem;line-height:1.9;white-space:normal}
 .tip b{color:var(--acc)}
 .rep{display:block;width:100%;background:var(--card);border:2px dashed var(--line);border-radius:14px;color:var(--soft);font-size:.86rem;padding:8px 14px;min-height:56px;margin:4px 0 12px}
 .rep:hover{border-color:var(--no);color:var(--no)}
-.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,14,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,14,8,.55);display:flex;align-items:flex-end;justify-content:center;z-index:70;padding:12px}
 @media(min-width:620px){.ov{align-items:center}}
 .dlg{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px 18px;border:2px solid var(--line)}
 .dlg h2{margin:0 0 6px}
@@ -814,7 +818,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     srsRecord(DATA[st.li], cc.C, it.qi, !it.wrong.length);
     const last = st.pos === st.items.length - 1;
     fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ')</span></div>\n  <button class="btn" id="nx">').concat(last ? "ရလဒ် ကြည့်မည်" : "နောက်မေးခွန်း ›", '</button>\n  <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>\n  <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>');
-    document.getElementById("askf").onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi));
+    document.getElementById("askf").onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi), SITE() + "#q=" + cc.C.id + "." + it.qi);
     document.getElementById("rp").onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
     const nx = document.getElementById("nx");
     nx.onclick = () => {
@@ -1085,6 +1089,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     shBtn: () => '<div class="ph">'.concat(lines(3), '<div style="position:absolute;left:10px;right:10px;top:96px;height:34px;border-radius:9px;background:#f4f3ef;border:1px solid #dcdad3;font-size:11px;display:flex;align-items:center;justify-content:center">📤 မျှဝေမည်</div>').concat(lines(2, 92)).concat(ring("top:92px;left:6px;right:6px;height:42px", 1, "top:138px;right:10px"), "</div>"),
     shAndroid: () => '<div class="ph">'.concat(lines(3), '<div class="sheet" style="top:96px"><div style="font-size:10px;color:#6b6a65;margin-bottom:6px">Share</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65">').concat([["#0a7cff", "Messenger"], ["#7360f2", "Viber"], ["#2aa3d9", "Telegram"], ["#8a8a85", "Copy"]].map((a) => '<div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 2px;background:'.concat(a[0], '"></div>').concat(a[1], "</div>")).join(""), '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65;margin-top:8px">').concat(["Gmail", "SMS", "Drive", "More"].map((a) => '<div><div style="width:26px;height:26px;border-radius:50%;margin:0 auto 2px;background:#dcdad3"></div>'.concat(a, "</div>")).join(""), "</div></div>").concat(ring("top:118px;left:6px;width:72px;height:46px", 2, "top:168px;left:30px"), "</div>"),
     shIos: () => '<div class="ph">'.concat(lines(2), '<div class="sheet" style="top:70px"><div style="display:flex;gap:6px;margin-bottom:8px">').concat(["A", "B", "C"].map(() => '<div style="width:26px;height:26px;border-radius:50%;background:#dcdad3"></div>').join(""), '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:7.5px;color:#6b6a65">').concat([["#34c759", "Messages"], ["#0a7cff", "Messenger"], ["#7360f2", "Viber"], ["#dcdad3", "More"]].map((a) => '<div><div style="width:28px;height:28px;border-radius:8px;margin:0 auto 2px;background:'.concat(a[0], '"></div>').concat(a[1], "</div>")).join(""), '</div><div class="r" style="margin-top:10px">Copy</div></div>').concat(ring("top:110px;left:38px;width:72px;height:48px", 2, "top:162px;left:62px"), '<div style="position:absolute;left:8px;right:8px;bottom:6px;font-size:8px;color:#6b6a65;text-align:center">⟵ ဘေးတိုက် ဆွဲကြည့်ပါ ⟶</div></div>'),
+    fbBtn: () => '<div class="ph">'.concat(lines(2), '<div style="margin:10px 8px 0;border-radius:10px;background:#1877f2;color:#fff;text-align:center;padding:7px 4px;font-size:12px;font-weight:700"><span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#fff;color:#1877f2;font:700 11px/16px Arial;margin-right:5px">f</span>Facebook မှာ တင်မည်</div>').concat(lines(2)).concat(ring("top:36px;left:4px;right:4px;height:38px", 1, "top:4px;right:6px"), "</div>"),
+    fbPost: () => '<div class="ph"><div class="tb"><span>✕</span><b>Create post</b><span style="background:#1877f2;color:#fff;border-radius:6px;padding:0 7px">Post</span></div><div style="padding:8px 10px 0;font-size:11px;color:#555">ဒီ App လေးနဲ့ လေ့ကျင့်ကြည့်ပါ…</div><div style="margin:8px;border:1px solid #ddd;border-radius:8px;overflow:hidden"><div style="background:#1b1311;height:46px;display:flex;align-items:center;gap:8px;padding:0 10px"><span style="width:28px;height:28px;border-radius:8px;background:#7A1F12;display:inline-block"></span><span style="color:#e6b65a;font:600 12px Georgia,serif">Dhamma Study</span></div><div style="padding:4px 8px;font-size:10px;color:#333;background:#f0f2f5">study-dhamma.vercel.app</div></div>'.concat(ring("top:3px;right:3px;width:44px;height:26px", 2, "top:34px;right:6px"), "</div>"),
     shSend: () => '<div class="ph"><div class="tb"><span>Cancel</span><b>Send to</b><span></span></div>'.concat(["Daw Khin", "U Myint", "Ko Aung", "Ma Hla"].map((n, i) => '<div style="display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:10px;border-bottom:1px solid #ecebe6"><span style="width:20px;height:20px;border-radius:50%;background:#dcdad3"></span><span style="flex:1">'.concat(n, '</span><span style="background:').concat(i === 1 ? "#0a7cff" : "#ecebe6", ";color:").concat(i === 1 ? "#fff" : "#5f5e5a", ';border-radius:10px;padding:1px 8px;font-size:9px">Send</span></div>')).join("")).concat(ring("top:62px;right:2px;width:48px;height:28px", 3, "top:94px;right:10px"), "</div>"),
     shOwn: () => '<div class="ph">'.concat(lines(2), '<div style="position:absolute;left:8px;right:8px;top:60px;background:#fff;border:1px solid #dcdad3;border-radius:10px;padding:8px;font-size:9px">\n<div style="margin-bottom:6px;color:#5f5e5a">📤 ဘယ်ကနေ ပို့မလဲ</div>').concat([["#0a7cff", "#fff", "Messenger"], ["#7360f2", "#fff", "Viber"], ["#f4f3ef", "#5f5e5a", "Copy"]].map((b) => '<div style="background:'.concat(b[0], ";color:").concat(b[1], ';border-radius:7px;padding:5px;margin-bottom:5px;text-align:center">').concat(b[2], "</div>")).join(""), "</div>").concat(ring("top:84px;left:12px;right:12px;height:50px", 2, "top:138px;right:14px"), "</div>"),
     shPaste: () => '<div class="ph" style="background:#f4f3ef">'.concat(lines(4), '<div style="position:absolute;left:8px;right:8px;bottom:8px;height:30px;border-radius:15px;background:#fff;border:1px solid #dcdad3"></div><div style="position:absolute;left:24px;bottom:44px;background:#2c2c2a;color:#fff;border-radius:8px;padding:3px 10px;font-size:10px">Paste</div>').concat(ring("bottom:40px;left:18px;width:58px;height:28px", 2, "bottom:72px;left:30px"), "</div>"),
@@ -1429,7 +1435,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   };
   function askCdHTML() {
     if (store.get("cd", null) !== null || !DATA.some((L) => L.examDate)) return "";
-    return '<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ဘယ်စာမျက်နှာမှာမဆို အပေါ်က <svg class="ic" style="vertical-align:-3px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg> ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>';
+    return '<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ဘယ်စာမျက်နှာမှာမဆို အပေါ်က <span class="kb" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></span> ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>';
   }
   function bindAskCd() {
     const y = document.getElementById("cdy");
@@ -1531,32 +1537,42 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   function shareGuideHTML() {
     const ios = DEV.ios;
-    return '<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>\n  '.concat(step("shBtn", "အဆင့် (၁)", 'ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? "ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။" : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။')), "\n  ").concat(!navigator.share ? step("shOwn", "အဆင့် (၂)", '"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios ? "shIos" : "shAndroid", "အဆင့် (၂)", ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။'), "\n  ").concat(step("shSend", "အဆင့် (၃)", 'ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။'));
+    return '<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>\n  '.concat(step("shBtn", "အဆင့် (၁)", 'ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? "ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။" : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။')), "\n  ").concat(!navigator.share ? step("shOwn", "အဆင့် (၂)", '"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios ? "shIos" : "shAndroid", "အဆင့် (၂)", ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။'), "\n  ").concat(step("shSend", "အဆင့် (၃)", 'ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။'), '\n  <div class="sec">Facebook မှာ တင်နည်း</div>\n  ').concat(step("fbBtn", "အဆင့် (၁)", 'အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။'), "\n  ").concat(step("fbPost", "အဆင့် (၂)", 'Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။'));
   }
-  function shareFlow(doShare) {
-    if (!DEV.android && !DEV.ios || store.get("share_known", false)) {
-      doShare();
-      return;
-    }
+  const fbShare = (url) => {
+    const u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    const w = window.open(u, "_blank");
+    if (!w) location.href = u;
+  };
+  function shareFlow(doShare, url) {
+    url = url || SITE();
     const ov = document.createElement("div");
     ov.className = "ov";
     const close = () => ov.remove();
     const choose = () => {
-      ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📤 မျှဝေမည်</h2>\n    <button class="btn" id="sgk">📤 မျှဝေမည် (မျှဝေနည်း သိပြီးသား)</button>\n    <button class="btn alt" id="sgg">📖 မျှဝေနည်း ပုံနဲ့ ကြည့်မည်</button>\n    <button class="btn alt" id="sgx">မလုပ်တော့ပါ</button></div>';
+      ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📤 မျှဝေမည်</h2>\n    <button class="btn" id="sgk">📤 မိတ်ဆွေထံ ပို့မည်<small style="display:block;font-size:.8rem;font-weight:600">Messenger / Viber</small></button>\n    <button class="btn sbf" id="sgf"><span class="fb">f</span>Facebook မှာ တင်မည်</button>\n    <button class="btn alt" id="sgg">📖 မျှဝေနည်း ပုံနဲ့ ကြည့်မည်</button>\n    <button class="btn alt" id="sgx">မလုပ်တော့ပါ</button></div>';
       ov.querySelector("#sgk").onclick = () => {
         store.set("share_known", true);
         close();
         doShare();
       };
+      ov.querySelector("#sgf").onclick = () => {
+        close();
+        fbShare(url);
+      };
       ov.querySelector("#sgg").onclick = guide;
       ov.querySelector("#sgx").onclick = close;
     };
     const guide = () => {
-      ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true">'.concat(shareGuideHTML(), '\n    <button class="btn" id="sgn">📤 မျှဝေမည်</button><button class="btn alt" id="sgx">ပိတ်မည်</button></div>');
+      ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true">'.concat(shareGuideHTML(), '\n    <button class="btn" id="sgn">📤 မိတ်ဆွေထံ ပို့မည်</button><button class="btn sbf" id="sgf2"><span class="fb">f</span>Facebook မှာ တင်မည်</button><button class="btn alt" id="sgx">ပိတ်မည်</button></div>');
       ov.querySelector(".dlg").scrollTop = 0;
       ov.querySelector("#sgn").onclick = () => {
         close();
         doShare();
+      };
+      ov.querySelector("#sgf2").onclick = () => {
+        close();
+        fbShare(url);
       };
       ov.querySelector("#sgx").onclick = close;
     };
@@ -1699,7 +1715,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202041142";
+  const BUILD = "20261202041712";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
