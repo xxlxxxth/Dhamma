@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202045829-->
+<!--build:20261202094608-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -81,6 +81,7 @@ html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulatio
 #scue span{transition:opacity .3s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 #stop{position:fixed;right:14px;bottom:16px;z-index:13;display:flex;align-items:center;gap:6px;background:var(--acc);color:var(--onacc);border:0;border-radius:26px;padding:10px 18px;font-weight:700;font-size:.9rem;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;pointer-events:none}
+#app{padding-bottom:96px}
 #stop.on{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){#scue svg{animation:none}}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -149,6 +150,8 @@ button:disabled{cursor:default}
 .msg{border-radius:14px;padding:14px 18px;margin:6px 0 16px;font-size:.95rem}
 .msg.no{background:var(--nobg);color:var(--no);border:2px solid var(--no)}
 .msg.ok{background:var(--okbg);border:2px solid var(--ok)}
+.wl .wli{margin-top:10px}
+.wl .wli b{display:block;font-weight:700}
 .msg strong{display:block;font-size:1.05rem;margin-bottom:4px}
 .msg.ok strong{color:var(--ok)}
 .pg{display:inline-block;margin-top:6px;color:var(--soft);font-size:.8rem}
@@ -625,7 +628,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       document.body.appendChild(up);
     }
     const de = document.documentElement, y = window.pageYOffset || de.scrollTop || 0, max = Math.max(0, de.scrollHeight - window.innerHeight);
-    const list = !!(app.querySelector(".hero") || document.getElementById("dly"));
+    const list = true;
     cue.className = list && max > 60 && y < max - 40 ? "on" : "";
     cue.querySelector("span").style.opacity = y < 30 ? 1 : 0;
     up.className = list && y > window.innerHeight * 0.6 ? "on" : "";
@@ -800,7 +803,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     app.querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.o, b));
     scrollTo(0, 0);
   }
-  const wrongWhy = (Q, oi) => Q.w && Q.w[oi] ? "<strong>✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ</strong>".concat(esc(Q.w[oi]), "<br><br>") : "";
+  const wrongList = (Q, tried) => {
+    const xs = (tried || []).filter((oi) => Q.w && Q.w[oi]);
+    return xs.length ? '<div class="msg no wl"><strong>✗ ရွေးခဲ့တဲ့ အဖြေမှား'.concat(xs.length > 1 ? "တွေ" : "", " ဘာကြောင့် မှားလဲ</strong>").concat(xs.map((oi) => '<div class="wli"><b>'.concat(esc(Q.o[oi]), "</b>").concat(esc(Q.w[oi]), "</div>")).join(""), "</div>") : "";
+  };
   function pick(oi, btn) {
     const cc = cur(), it = cc.it, Q = cc.Q;
     const fb = document.getElementById("fb");
@@ -809,7 +815,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       btn.classList.add("wrong");
       btn.disabled = true;
       btn.querySelector(".k").textContent = "✗";
-      fb.innerHTML = '<div class="msg no">'.concat(wrongWhy(Q, oi), "မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>").concat(Q.h ? '<div class="hint">အရိပ်အမြွက် — '.concat(esc(Q.h), "</div>") : "");
+      fb.innerHTML = '<div class="msg no">မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>'.concat(Q.h ? '<div class="hint">အရိပ်အမြွက် — '.concat(esc(Q.h), "</div>") : "");
       return;
     }
     app.querySelectorAll(".opt").forEach((b) => {
@@ -820,7 +826,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     btn.querySelector(".k").textContent = "✓";
     srsRecord(DATA[st.li], cc.C, it.qi, !it.wrong.length);
     const last = st.pos === st.items.length - 1;
-    fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ')</span></div>\n  <button class="btn" id="nx">').concat(last ? "ရလဒ် ကြည့်မည်" : "နောက်မေးခွန်း ›", '</button>\n  <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>\n  <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>');
+    fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ")</span></div>").concat(wrongList(Q, it.wrong), '\n  <button class="btn" id="nx">').concat(last ? "ရလဒ် ကြည့်မည်" : "နောက်မေးခွန်း ›", '</button>\n  <button class="sm" id="askf">👥 ဒီမေးခွန်း မိတ်ဆွေကို မေးမည်</button>\n  <button class="rep" id="rp">⚑ ဤမေးခွန်းမှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>');
     document.getElementById("askf").onclick = () => shareFlow(() => shareQ(DATA[st.li], cc.C, it.qi), SITE() + "#q=" + cc.C.id + "." + it.qi);
     document.getElementById("rp").onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
     const nx = document.getElementById("nx");
@@ -1150,13 +1156,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       } else if (p[0] === "c") {
         const Q = LS.checks[+p.slice(1)], ord = shuffle(Q.o.map((_, k) => k));
         app.innerHTML = head() + "".concat(Q.k === "think" ? '<span class="tk">ဆက်စပ်စဉ်းစား</span>' : '<span class="tk">ချက်ချင်း စစ်ကြည့်ရအောင်</span>', '<p class="q">').concat(esc(Q.p), "</p>\n        ").concat(ord.map((oi, k) => '<button class="opt" data-o="'.concat(oi, '"><span class="k">').concat(KEYS[k], "</span><span>").concat(esc(Q.o[oi]), "</span></button>")).join(""), '<div id="fb"></div>');
+        const tried = [];
         app.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
           const oi = +b.dataset.o, fb = document.getElementById("fb");
           if (oi !== Q.a) {
+            if (!tried.includes(oi)) tried.push(oi);
             b.classList.add("wrong");
             b.disabled = true;
             b.querySelector(".k").textContent = "✗";
-            fb.innerHTML = '<div class="msg no">'.concat(wrongWhy(Q, oi), "မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>");
+            fb.innerHTML = '<div class="msg no">မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>';
             return;
           }
           app.querySelectorAll(".opt").forEach((x) => {
@@ -1165,7 +1173,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           });
           b.classList.add("right");
           b.querySelector(".k").textContent = "✓";
-          fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ')</span></div><button class="btn" id="nx">ဆက်သွားမည် ›</button>');
+          fb.innerHTML = '<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>'.concat(esc(Q.e), '<br><span class="pg">(').concat(esc(Q.pg), ")</span></div>").concat(wrongList(Q, tried), '<button class="btn" id="nx">ဆက်သွားမည် ›</button>');
           document.getElementById("nx").onclick = next;
         });
       } else if (p === "game") {
@@ -1718,7 +1726,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202045829";
+  const BUILD = "20261202094608";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
