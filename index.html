@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202202031-->
+<!--build:20261202203025-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1130,7 +1130,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     android: (own) => {
       const ia = !own || DEV.inApp, n = { i: 1 };
       const menuName = !own || !chromeVer ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။)' : chromeVer >= 149 ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (မတွေ့ရင် "Add to Home screen" ကို ရှာပါ။)' : '<b style="display:inline">"Add to Home screen"</b> (သို့) "Install app" ကို နှိပ်ပါ။';
-      return "".concat(ia ? '\n    <div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(!own || DEV.inAppName !== "Viber" ? step("msgrMenu", own && DEV.inAppName ? DEV.inAppName : "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : "", "\n    ").concat(!own || DEV.inAppName === "Viber" ? step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : "", '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>') : "", "\n    ").concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", "ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက " + menuName + " မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။"), '\n    <p class="note">⋮ စာရင်းထဲမှာလည်း မပါ၊ အောက်ခြေ ခလုတ်လည်း မပေါ်ရင် — ဒီဖုန်းမှာ App ထည့်ပြီးသား ဖြစ်နိုင်ပါတယ်။ Home screen (သို့) App စာရင်းထဲမှာ ကြာပန်း icon ကို ရှာကြည့်ပါ။</p>\n    ').concat(!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : "");
+      return "".concat(ia ? '\n    <div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(!own || DEV.inAppName !== "Viber" ? step("msgrMenu", own && DEV.inAppName ? DEV.inAppName : "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : "", "\n    ").concat(!own || DEV.inAppName === "Viber" ? step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : "", '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>') : "", "\n    ").concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", "ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက " + menuName + " မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။"), '\n    <p class="note">⋮ စာရင်းထဲမှာလည်း မပါ၊ အောက်ခြေ ခလုတ်လည်း မပေါ်ရင် —<br>• App ထည့်ပြီးသား ဖြစ်နိုင်ပါတယ်။ App စာရင်းထဲမှာ ကြာပန်း icon ကို ရှာကြည့်ပါ။<br>• မရှိရင် ဒီဖုန်းက App ထည့်ခွင့် မပေးတဲ့ ဖုန်း (ဥပမာ Android Go) ဖြစ်နိုင်ပါတယ်။ ဒီလိုဆိုရင် ⋮ ကို နှိပ်ပြီး အပေါ်တန်းက <b style="display:inline">☆</b> ကို နှိပ်ထားပါ။ နောက်တစ်ခါ Chrome ⋮ → <b style="display:inline">Bookmarks</b> ကနေ ချက်ချင်း ပြန်ဖွင့်နိုင်ပါတယ်။</p>\n    ').concat(!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : "");
     },
     iphone: (own) => ios("iphone", own),
     ipad: (own) => ios("ipad", own)
@@ -1852,7 +1852,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202202031";
+  const BUILD = "20261202203025";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
