@@ -874,40 +874,53 @@ const PICS = {
   iosAdd: () => `<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>${ring('top:2px;right:2px;width:42px;height:28px',4,'top:36px;right:10px')}</div>`,
   ipadShare: () => `<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>${SHARE}</span></div>${lines(4)}${ring('top:2px;right:2px;width:32px;height:28px',1,'top:36px;right:6px')}</div>`
 };
-const IOS26 = (m => m && +m[1] >= 26)(navigator.userAgent.match(/Version\/(\d+)/));
 const step = (pic, title, text) => `<div class="st">${PICS[pic]()}<div class="tx"><b>${title}</b>${text}</div></div>`;
+// Which steps to show: only this phone's own steps when we can tell; all steps when we can't (or when the person picks another device tab)
+const UA = navigator.userAgent;
+const iosVer = (() => { const m = UA.match(/Version\/(\d+)/) || UA.match(/FBSV\/(\d+)/) || UA.match(/OS (\d+)_\d+(?:_\d+)? like Mac/); if (!m) return 0; const v = +m[1]; return (v === 18 && !/Version\/|FBSV\//.test(UA)) ? 0 : v; })(); // 0 = unknown (iOS 26 reports "OS 18_x")
+const chromeVer = (m => m ? +m[1] : 0)(UA.match(/Chrome\/(\d+)/));
+const my2 = n => '(' + my(n) + ')';
 const GUIDES = {
-  android: () => `
-    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
+  android: own => {
+    const ia = !own || DEV.inApp, n = { i: 1 };
+    const menuName = !own || !chromeVer ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။)'
+      : chromeVer >= 149 ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (မတွေ့ရင် "Add to Home screen" ကို ရှာပါ။)'
+      : '<b style="display:inline">"Add to Home screen"</b> (သို့) "Install app" ကို နှိပ်ပါ။';
+    return `${ia ? `
+    <div class="sec">${own && DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
     ${step('bannerChrome','အဆင့် (၁)','အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။')}
     <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>
-    ${step('msgrMenu','Messenger','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။')}
-    ${step('viberMenu','Viber','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။')}
-    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>
+    ${!own || DEV.inAppName !== 'Viber' ? step('msgrMenu', own && DEV.inAppName ? DEV.inAppName : 'Messenger','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : ''}
+    ${!own || DEV.inAppName === 'Viber' ? step('viberMenu','Viber','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : ''}
+    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>` : ''}
     ${step('installBanner','အဆင့် (၁)','အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။')}
     ${step('installDialog','အဆင့် (၂)','"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}
     <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>
-    ${step('chromeMenu','Chrome menu','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက <b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။) မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။')}
-    <p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>`,
-  iphone: () => `
-    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
-    ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)')}
-    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
-    ${IOS26 ? step('iosDots','အဆင့် (၁)','အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" '+SHARE+' ကို နှိပ်ပါ။') : step('iosShare','အဆင့် (၁)','အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။ iPhone အသစ်တွေမှာ ဒီခလုတ် မပေါ်ပါ — ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။')}
-    ${step('iosMore','အဆင့် (၂)','iPhone အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။')}
-    <p class="or">"View More" မမြင်ရရင် (iPhone အဟောင်း) ဒီအဆင့်ကို ကျော်ပါ —</p>
-    ${step('iosSheet','အဆင့် (၃)','စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
-    ${step('iosAdd','အဆင့် (၄)','ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')}`,
-  ipad: () => `
-    <div class="sec">${DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
-    ${step('iosInApp','အဆင့် (၁)','ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)')}
-    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>
-    ${step('ipadShare','အဆင့် (၁)','iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။')}
-    ${step('iosMore','အဆင့် (၂)','iPad အသစ်တွေမှာ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။ မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ။')}
-    ${step('iosSheet','အဆင့် (၃)','စာရင်းကို အောက်ကို ဆွဲချပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။')}
-    ${step('iosAdd','အဆင့် (၄)','"Add" ကို နှိပ်ပါ။')}`
+    ${step('chromeMenu','Chrome menu','ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက ' + menuName + ' မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။')}
+    ${!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : ''}`;
+  },
+  iphone: own => ios('iphone', own),
+  ipad: own => ios('ipad', own)
 };
-
+function ios(kind, own){
+  const ia = !own || DEV.inApp, v = own ? iosVer : 0, pad = kind === 'ipad';
+  const isNew = v >= 26, isOld = v && v < 26;   // neither = unknown → show both ways
+  let i = 0; const N = () => 'အဆင့် ' + my2(++i);
+  let h = '';
+  if (ia) h += `<div class="sec">${own && DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
+    ${step('iosInApp', N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)')}
+    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>`;
+  i = 0;
+  if (pad) h += step('ipadShare', N(), 'iPad မှာ Share ခလုတ် '+SHARE+' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။');
+  else if (isNew) h += step('iosDots', N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" '+SHARE+' ကို နှိပ်ပါ။');
+  else if (isOld) h += step('iosShare', N(), 'အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။');
+  else h += step('iosShare', N(), 'အောက်ခြေက Share ခလုတ် '+SHARE+' ကို နှိပ်ပါ။') + '<p class="or">ဒီခလုတ် မမြင်ရရင် (iPhone အသစ်) —</p>' + step('iosDots', 'iPhone အသစ်', 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" '+SHARE+' ကို နှိပ်ပါ။');
+  if (isNew) h += step('iosMore', N(), 'အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။');
+  else if (!isOld) h += step('iosMore', N(), (pad ? 'iPad' : 'iPhone') + ' အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။') + '<p class="or">"View More" မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ —</p>';
+  h += step('iosSheet', N(), 'စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။');
+  h += step('iosAdd', N(), (pad ? '' : 'ညာဘက်အပေါ်က ') + '"Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။');
+  return h;
+}
 function help(kind){
   kind = kind || DEV.kind;
   const ib = document.getElementById('inst'); if (ib) { ib.remove(); document.body.classList.remove('hasinst'); }
@@ -916,7 +929,7 @@ function help(kind){
   app.innerHTML = `<h1>ဖုန်းမှာ App လို ထည့်နည်း</h1>
   <p class="lead">တစ်ကြိမ် ထည့်ထားရင် Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။ ကိုယ့်ဖုန်း အမျိုးအစားကို ရွေးပါ။</p>
   <div class="devs">${Object.keys(names).map(k=>`<button data-d="${k}" class="${k===kind?'on':''}">${names[k]}</button>`).join('')}</div>
-  ${GUIDES[kind]()}
+  ${GUIDES[kind](kind === DEV.kind)}
   <p class="note">ပုံများသည် ဥပမာပုံကြမ်း ဖြစ်ပြီး ဖုန်းအမျိုးအစား၊ ဗားရှင်းအလိုက် အနည်းငယ် ကွဲပြားနိုင်ပါတယ်။</p>
   <button class="btn alt" id="hb">ပင်မစာမျက်နှာသို့ ပြန်သွားမည်</button>`;
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>help(b.dataset.d));

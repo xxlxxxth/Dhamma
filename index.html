@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202193658-->
+<!--build:20261202200336-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1116,13 +1116,43 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     iosAdd: () => '<div class="ph"><div class="tb"><span>Cancel</span><b style="color:#185fa5">Add</b></div><div style="display:flex;gap:8px;align-items:center;padding:12px"><span style="width:38px;height:38px;border-radius:10px;background:#7a1f12;border:1px solid #7a1f12"></span><span style="font-size:11px">ဓမ္မ လေ့ကျင့်ခန်း</span></div>'.concat(ring("top:2px;right:2px;width:42px;height:28px", 4, "top:36px;right:10px"), "</div>"),
     ipadShare: () => '<div class="ph tab"><div class="tb"><span>‹ ›</span><span style="flex:1;margin:0 8px;background:#ecebe6;border-radius:6px;height:18px"></span><span>'.concat(SHARE, "</span></div>").concat(lines(4)).concat(ring("top:2px;right:2px;width:32px;height:28px", 1, "top:36px;right:6px"), "</div>")
   };
-  const IOS26 = ((m) => m && +m[1] >= 26)(navigator.userAgent.match(/Version\/(\d+)/));
   const step = (pic, title, text) => '<div class="st">'.concat(PICS[pic](), '<div class="tx"><b>').concat(title, "</b>").concat(text, "</div></div>");
+  const UA = navigator.userAgent;
+  const iosVer = (() => {
+    const m = UA.match(/Version\/(\d+)/) || UA.match(/FBSV\/(\d+)/) || UA.match(/OS (\d+)_\d+(?:_\d+)? like Mac/);
+    if (!m) return 0;
+    const v = +m[1];
+    return v === 18 && !/Version\/|FBSV\//.test(UA) ? 0 : v;
+  })();
+  const chromeVer = ((m) => m ? +m[1] : 0)(UA.match(/Chrome\/(\d+)/));
+  const my2 = (n) => "(" + my(n) + ")";
   const GUIDES = {
-    android: () => '\n    <div class="sec">'.concat(DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(step("msgrMenu", "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။'), "\n    ").concat(step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။'), '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>\n    ').concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက <b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။) မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။'), '\n    <p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>'),
-    iphone: () => '\n    <div class="sec">'.concat(DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("iosInApp", "အဆင့် (၁)", 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>\n    ').concat(IOS26 ? step("iosDots", "အဆင့် (၁)", 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။") : step("iosShare", "အဆင့် (၁)", "အောက်ခြေက Share ခလုတ် " + SHARE + ' ကို နှိပ်ပါ။ iPhone အသစ်တွေမှာ ဒီခလုတ် မပေါ်ပါ — ညာဘက်အောက်က ⋯ ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။'), "\n    ").concat(step("iosMore", "အဆင့် (၂)", 'iPhone အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။'), '\n    <p class="or">"View More" မမြင်ရရင် (iPhone အဟောင်း) ဒီအဆင့်ကို ကျော်ပါ —</p>\n    ').concat(step("iosSheet", "အဆင့် (၃)", 'စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။'), "\n    ").concat(step("iosAdd", "အဆင့် (၄)", 'ညာဘက်အပေါ်က "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။')),
-    ipad: () => '\n    <div class="sec">'.concat(DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("iosInApp", "အဆင့် (၁)", 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>\n    ').concat(step("ipadShare", "အဆင့် (၁)", "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။'), "\n    ").concat(step("iosMore", "အဆင့် (၂)", 'iPad အသစ်တွေမှာ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။ မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ။'), "\n    ").concat(step("iosSheet", "အဆင့် (၃)", 'စာရင်းကို အောက်ကို ဆွဲချပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။'), "\n    ").concat(step("iosAdd", "အဆင့် (၄)", '"Add" ကို နှိပ်ပါ။'))
+    android: (own) => {
+      const ia = !own || DEV.inApp, n = { i: 1 };
+      const menuName = !own || !chromeVer ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။)' : chromeVer >= 149 ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (မတွေ့ရင် "Add to Home screen" ကို ရှာပါ။)' : '<b style="display:inline">"Add to Home screen"</b> (သို့) "Install app" ကို နှိပ်ပါ။';
+      return "".concat(ia ? '\n    <div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(!own || DEV.inAppName !== "Viber" ? step("msgrMenu", own && DEV.inAppName ? DEV.inAppName : "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : "", "\n    ").concat(!own || DEV.inAppName === "Viber" ? step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : "", '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>') : "", "\n    ").concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", "ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက " + menuName + " မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။"), "\n    ").concat(!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : "");
+    },
+    iphone: (own) => ios("iphone", own),
+    ipad: (own) => ios("ipad", own)
   };
+  function ios(kind, own) {
+    const ia = !own || DEV.inApp, v = own ? iosVer : 0, pad = kind === "ipad";
+    const isNew = v >= 26, isOld = v && v < 26;
+    let i = 0;
+    const N = () => "အဆင့် " + my2(++i);
+    let h = "";
+    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
+    i = 0;
+    if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။');
+    else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
+    else if (isOld) h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။");
+    else h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">ဒီခလုတ် မမြင်ရရင် (iPhone အသစ်) —</p>' + step("iosDots", "iPhone အသစ်", 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
+    if (isNew) h += step("iosMore", N(), 'အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။');
+    else if (!isOld) h += step("iosMore", N(), (pad ? "iPad" : "iPhone") + ' အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။') + '<p class="or">"View More" မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ —</p>';
+    h += step("iosSheet", N(), 'စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။');
+    h += step("iosAdd", N(), (pad ? "" : "ညာဘက်အပေါ်က ") + '"Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။');
+    return h;
+  }
   function help(kind) {
     kind = kind || DEV.kind;
     const ib = document.getElementById("inst");
@@ -1132,7 +1162,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     backBtn("ပင်မစာမျက်နှာသို့", home);
     const names = { android: "Android ဖုန်း / တက်ဘလက်", iphone: "iPhone", ipad: "iPad" };
-    app.innerHTML = '<h1>ဖုန်းမှာ App လို ထည့်နည်း</h1>\n  <p class="lead">တစ်ကြိမ် ထည့်ထားရင် Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။ ကိုယ့်ဖုန်း အမျိုးအစားကို ရွေးပါ။</p>\n  <div class="devs">'.concat(Object.keys(names).map((k) => '<button data-d="'.concat(k, '" class="').concat(k === kind ? "on" : "", '">').concat(names[k], "</button>")).join(""), "</div>\n  ").concat(GUIDES[kind](), '\n  <p class="note">ပုံများသည် ဥပမာပုံကြမ်း ဖြစ်ပြီး ဖုန်းအမျိုးအစား၊ ဗားရှင်းအလိုက် အနည်းငယ် ကွဲပြားနိုင်ပါတယ်။</p>\n  <button class="btn alt" id="hb">ပင်မစာမျက်နှာသို့ ပြန်သွားမည်</button>');
+    app.innerHTML = '<h1>ဖုန်းမှာ App လို ထည့်နည်း</h1>\n  <p class="lead">တစ်ကြိမ် ထည့်ထားရင် Home screen မှ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။ ကိုယ့်ဖုန်း အမျိုးအစားကို ရွေးပါ။</p>\n  <div class="devs">'.concat(Object.keys(names).map((k) => '<button data-d="'.concat(k, '" class="').concat(k === kind ? "on" : "", '">').concat(names[k], "</button>")).join(""), "</div>\n  ").concat(GUIDES[kind](kind === DEV.kind), '\n  <p class="note">ပုံများသည် ဥပမာပုံကြမ်း ဖြစ်ပြီး ဖုန်းအမျိုးအစား၊ ဗားရှင်းအလိုက် အနည်းငယ် ကွဲပြားနိုင်ပါတယ်။</p>\n  <button class="btn alt" id="hb">ပင်မစာမျက်နှာသို့ ပြန်သွားမည်</button>');
     app.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => help(b.dataset.d));
     document.getElementById("hb").onclick = home;
     scrollTo(0, 0);
@@ -1571,8 +1601,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } else sendBox(text, url);
   }
   function shareGuideHTML() {
-    const ios = DEV.ios;
-    return '<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>\n  '.concat(step("shBtn", "အဆင့် (၁)", 'ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? "ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။" : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။')), "\n  ").concat(!navigator.share ? step("shOwn", "အဆင့် (၂)", '"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios ? "shIos" : "shAndroid", "အဆင့် (၂)", ios ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။'), "\n  ").concat(step("shSend", "အဆင့် (၃)", 'ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။'), '\n  <div class="sec">Facebook မှာ တင်နည်း</div>\n  ').concat(step("fbBtn", "အဆင့် (၁)", 'အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။'), "\n  ").concat(step("fbPost", "အဆင့် (၂)", 'Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။'));
+    const ios2 = DEV.ios;
+    return '<h2 id="rh" style="margin-top:0">📤 မျှဝေနည်း</h2>\n  '.concat(step("shBtn", "အဆင့် (၁)", 'ဒီလမ်းညွှန်ရဲ့ အောက်ဆုံးက "📤 မျှဝေမည်" ကို နှိပ်ပါ။ ' + (navigator.share ? "ဖုန်းရဲ့ မျှဝေရန် စာရင်း (Share) ပေါ်လာပါမယ်။" : '"ဘယ်ကနေ ပို့မလဲ" ဆိုတဲ့ အကွက် ပေါ်လာပါမယ်။')), "\n  ").concat(!navigator.share ? step("shOwn", "အဆင့် (၂)", '"Messenger" (သို့) "Viber" ကို နှိပ်ပါ။ အဲဒီ app ပွင့်လာပါမယ်။') : step(ios2 ? "shIos" : "shAndroid", "အဆင့် (၂)", ios2 ? 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် အိုင်ကွန်တန်းကို ဘေးတိုက် ဆွဲကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။' : 'စာရင်းထဲက <b style="display:inline">Messenger</b> (သို့) <b style="display:inline">Viber</b> ကို နှိပ်ပါ။ မမြင်ရရင် စာရင်းကို အပေါ်ကို ဆွဲတင်ကြည့်ပါ (သို့) "More" ကို နှိပ်ပါ။'), "\n  ").concat(step("shSend", "အဆင့် (၃)", 'ပို့ချင်တဲ့ မိတ်ဆွေရဲ့ ဘေးက <b style="display:inline">"Send"</b> ကို နှိပ်ပါ။ ပြီးပါပြီ။'), '\n  <div class="sec">Facebook မှာ တင်နည်း</div>\n  ').concat(step("fbBtn", "အဆင့် (၁)", 'အပြာရောင် "Facebook မှာ တင်မည်" ကို နှိပ်ပါ။'), "\n  ").concat(step("fbPost", "အဆင့် (၂)", 'Facebook post ရေးတဲ့နေရာ ပွင့်လာပါမယ်။ App ရဲ့ လင့်ခ်နဲ့ ပုံက အဆင်သင့် ပါပြီးသားပါ။ စာလေး ရေးချင်ရင် ရေးပြီး <b style="display:inline">"Post"</b> ကို နှိပ်ပါ။'));
   }
   const fbInApp = () => /^(Facebook|Messenger|Instagram)$/.test(DEV.inAppName);
   const FBLOGO = '<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" style="vertical-align:-.2em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 24v-8.5h2.8l.4-3.3h-3.2v-2.1c0-.95.27-1.6 1.64-1.6h1.75V5.6c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37v2.43H7.35v3.3h2.85V24z"/></svg>';
@@ -1766,7 +1796,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202193658";
+  const BUILD = "20261202200336";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
