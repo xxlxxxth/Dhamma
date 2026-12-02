@@ -156,3 +156,10 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   "အဟောသိကံ" (Q3), "ဈာန်မဖြစ်နိုင်" for dead person (Q6), Q1 commentary. Pali: book "မဂ္ဂီယတီတိ" (post "မဂ္ဂီယတေတိ"),
   book "နိက္ခမ္မေ" (post "နိက္ခမေ"). Unverified: app glossary "ခီဏံ ပုရာဏံ နဝ" vs post "နဝံ" — check p.161–168.
 - Post reuses our glossary wording in places → our errors can spread; blind check matters.
+
+## Wrong-answer reasons (2 Dec 2026)
+- Live: all reasons shown only AFTER the correct answer (wrongList), because ~90% leaked the answer.
+- Pilot of 20 (wis/pilot20_done.json): 2 keep, 13 rewrite ("point back to the book" style, no new facts), 5 after (yes/no type).
+- Friend job: dhamma-reasons-kit.zip (REASONS-GUIDE.md + examples.json + reasons_todo.json, 1180 items, 24 batches of 50).
+  Returns reasons_done.jsonl {id, verdict keep|rewrite|after, new_reason}. On receipt: spot-check a sample for leaks & new facts,
+  then add per-question field (e.g. Q.wa = indices shown only after) and show keep/rewrite reasons immediately again.
