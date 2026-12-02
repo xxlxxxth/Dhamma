@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202200702-->
+<!--build:20261202201128-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1609,12 +1609,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const FBLOGO = '<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" style="vertical-align:-.2em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 24v-8.5h2.8l.4-3.3h-3.2v-2.1c0-.95.27-1.6 1.64-1.6h1.75V5.6c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37v2.43H7.35v3.3h2.85V24z"/></svg>';
   const FBARROW = (sz) => '<svg viewBox="0 0 24 24" width="'.concat(sz, '" height="').concat(sz, '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" style="vertical-align:-.2em" aria-hidden="true"><path d="M13.5 4.5l7 6.5-7 6.5v-3.8c-5 0-8.2 1.6-10.5 5 .9-5.2 3.9-9.7 10.5-10.4z"/></svg>');
   const fbPicBar = () => '<div class="ph" style="background:#18191a"><div class="tb" style="background:#242526;border-color:#3a3b3c;color:#e4e6eb"><span>✕</span><span style="font-size:9px">Facebook</span><span>⋯</span></div><div style="opacity:.25">'.concat(lines(5, 16), '</div><div class="bb" style="background:#242526;border-color:#3a3b3c;color:#b0b3b8"><span style="flex:1;text-align:center">‹</span><span style="flex:1;text-align:center">›</span><span style="flex:1;text-align:center;color:#e4e6eb">').concat(FBARROW(20), '</span><span style="flex:1;text-align:center">↺</span></div>').concat(ring("bottom:3px;left:75px;width:34px;height:32px", 1, "bottom:42px;left:79px"), "</div>");
-  const fbPicSheet = () => '<div class="ph" style="background:#18191a"><div style="position:absolute;left:0;right:0;bottom:0;top:120px;background:#242526;border-radius:14px 14px 0 0;color:#e4e6eb;padding:10px 8px;font-size:10px;text-align:left"><div style="color:#b0b3b8">Share from Facebook</div><div style="font-weight:700;margin:8px 0 6px">Share to</div><div style="display:flex;gap:7px;text-align:center"><div><div style="width:30px;height:30px;border-radius:50%;background:#3a3b3c;display:flex;align-items:center;justify-content:center">✎</div>Feed</div><div><div style="width:30px;height:30px;border-radius:50%;background:#3a3b3c"></div>Story</div><div><div style="width:30px;height:30px;border-radius:50%;background:#0866ff"></div>&nbsp;</div><div><div style="width:30px;height:30px;border-radius:50%;background:#25d366"></div>&nbsp;</div></div></div>'.concat(ring("top:183px;left:3px;width:40px;height:54px", 2, "top:241px;left:10px"), "</div>");
-  function fbInAppGuide() {
+  const fbPicSheet = (which) => {
+    const c = (bg, t) => '<div style="width:56px;text-align:center"><div style="width:28px;height:28px;border-radius:50%;background:'.concat(bg, ';margin:0 auto 2px;display:flex;align-items:center;justify-content:center">').concat(t || "", "</div>");
+    return '<div class="ph" style="background:#18191a"><div style="position:absolute;left:0;right:0;bottom:0;top:84px;background:#242526;border-radius:14px 14px 0 0;color:#e4e6eb;padding:8px;font-size:9px;text-align:left;line-height:1.3"><div style="color:#b0b3b8">Share from Facebook</div><div style="font-weight:700;margin:6px 0 4px">Send in Messenger</div><div style="display:flex">'.concat(c("#8a8d91"), "Friend</div>").concat(c("#3a3b3c", "⋯"), 'More</div></div><div style="font-weight:700;margin:8px 0 4px">Share to</div><div style="display:flex">').concat(c("#3a3b3c", "✎"), "Feed</div>").concat(c("#3a3b3c"), "Story</div></div></div>").concat(which === "msgr" ? ring("top:126px;left:3px;width:112px;height:46px", 2, "top:134px;left:120px") : ring("top:190px;left:5px;width:52px;height:48px", 2, "top:196px;left:112px"), "</div>");
+  };
+  function fbInAppGuide(which) {
     const ov = document.createElement("div");
     ov.className = "ov";
-    const steps = DEV.ios ? '<div class="st">'.concat(fbPicBar(), '<div class="tx"><b>အဆင့် (၁)</b>အောက်ခြေက ').concat(FBARROW("1.3em"), ' ကို နှိပ်ပါ။<br><small>(မမြင်ရရင် ညာဘက်အပေါ်က ⋯ → "Share")</small></div></div>\n       <div class="st">').concat(fbPicSheet(), '<div class="tx"><b>အဆင့် (၂)</b>"Feed" ကို နှိပ်ပြီး တင်ပါ။</div></div>') : '<p style="line-height:2">(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>';
-    ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true"><h2 style="margin-top:0">'.concat(FBLOGO, " Facebook မှာ တင်ရန်</h2>\n  ").concat(steps, '\n  <button class="btn" id="fgok">နားလည်ပါပြီ</button></div>');
+    const steps = DEV.ios ? '<div class="st">'.concat(fbPicBar(), '<div class="tx"><b>အဆင့် (၁)</b>အောက်ခြေက ').concat(FBARROW("1.3em"), ' ကို နှိပ်ပါ။<br><small>(မမြင်ရရင် ညာဘက်အပေါ်က ⋯ → "Share")</small></div></div>\n       <div class="st">').concat(fbPicSheet(which), '<div class="tx"><b>အဆင့် (၂)</b>').concat(which === "msgr" ? '"Send in Messenger" အောက်က မိတ်ဆွေကို နှိပ်ပါ။ (မတွေ့ရင် "More" ကို နှိပ်ပြီး ရှာပါ။)' : '"Feed" ကို နှိပ်ပြီး တင်ပါ။', "</div></div>") : '<p style="line-height:2">(၁) ညာဘက်အပေါ်က <b style="display:inline">⋮</b> ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။<br>(၂) <b style="display:inline">"Feed"</b> ကို နှိပ်ပြီး တင်ပါ။</p>';
+    ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true"><h2 style="margin-top:0">'.concat(which === "msgr" ? '<span style="display:inline-flex;vertical-align:-.25em;background:#0a7cff;border-radius:50%;padding:.15em">' + MSGR_IC.replace(/1\.5em/g, "1em") + "</span> Messenger နဲ့ ပို့ရန်" : FBLOGO + " Facebook မှာ တင်ရန်", "</h2>\n  ").concat(steps, '\n  <button class="btn" id="fgok">နားလည်ပါပြီ</button></div>');
     ov.onclick = (e) => {
       if (e.target === ov || e.target.id === "fgok") ov.remove();
     };
@@ -1667,7 +1670,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (m) m.onclick = () => {
         store.set("share_known", true);
         close();
-        openApp(mHref, "Messenger", doShare);
+        if (fbInApp() && DEV.ios) fbInAppGuide("msgr");
+        else openApp(mHref, "Messenger", doShare);
       };
       if (v) v.onclick = () => {
         store.set("share_known", true);
@@ -1848,7 +1852,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202200702";
+  const BUILD = "20261202201128";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
