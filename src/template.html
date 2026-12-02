@@ -640,6 +640,7 @@ function show(){
 }
 
 // why a wrong choice is wrong (from the book), shown when it is picked
+const hintFor = (Q, oi) => (Q.wh && Q.wh[oi]) ? `<strong>✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ</strong>${esc(Q.wh[oi])}<br><br>` : '';
 const wrongList = (Q, tried) => { const xs = (tried||[]).filter(oi => Q.w && Q.w[oi]); return xs.length ? `<div class="msg no wl"><strong>✗ ရွေးခဲ့တဲ့ အဖြေမှား${xs.length>1?'တွေ':''} ဘာကြောင့် မှားလဲ</strong>${xs.map(oi => `<div class="wli"><b>${esc(Q.o[oi])}</b>${esc(Q.w[oi])}</div>`).join('')}</div>` : ''; };
 function pick(oi, btn){
   const cc = cur(), it = cc.it, Q = cc.Q;
@@ -647,7 +648,7 @@ function pick(oi, btn){
   if (oi !== Q.a){
     if (!it.wrong.includes(oi)) it.wrong.push(oi);
     btn.classList.add('wrong'); btn.disabled = true; btn.querySelector('.k').textContent = '✗';
-    fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
+    fb.innerHTML = `<div class="msg no">${hintFor(Q,oi)}မမှန်သေးပါ။ ကျန်တဲ့အဖြေများထဲက ထပ်ရွေးကြည့်ပါ။</div>${Q.h?`<div class="hint">အရိပ်အမြွက် — ${esc(Q.h)}</div>`:''}`;
     return;
   }
   app.querySelectorAll('.opt').forEach(b=>{ b.disabled = true; if (+b.dataset.o!==Q.a && !b.classList.contains('wrong')) b.classList.add('dim'); });
@@ -954,7 +955,7 @@ function lesson(li, ci, i){
       const tried = [];
       app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         const oi = +b.dataset.o, fb = document.getElementById('fb');
-        if (oi !== Q.a) { if (!tried.includes(oi)) tried.push(oi); b.classList.add('wrong'); b.disabled = true; b.querySelector('.k').textContent='✗'; fb.innerHTML = `<div class="msg no">မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>`; return; }
+        if (oi !== Q.a) { if (!tried.includes(oi)) tried.push(oi); b.classList.add('wrong'); b.disabled = true; b.querySelector('.k').textContent='✗'; fb.innerHTML = `<div class="msg no">${hintFor(Q,oi)}မမှန်သေးပါ။ ထပ်ရွေးကြည့်ပါ။</div>`; return; }
         app.querySelectorAll('.opt').forEach(x=>{ x.disabled = true; if (+x.dataset.o!==Q.a && !x.classList.contains('wrong')) x.classList.add('dim'); });
         b.classList.add('right'); b.querySelector('.k').textContent='✓';
         fb.innerHTML = `<div class="msg ok"><strong>✓ မှန်ပါတယ်</strong>${esc(Q.e)}<br><span class="pg">(${esc(Q.pg)})</span></div>${wrongList(Q, tried)}<button class="btn" id="nx">ဆက်သွားမည် ›</button>`;

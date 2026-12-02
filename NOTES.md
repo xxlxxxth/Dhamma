@@ -163,3 +163,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Friend job: dhamma-reasons-kit.zip (REASONS-GUIDE.md + examples.json + reasons_todo.json, 1180 items, 24 batches of 50).
   Returns reasons_done.jsonl {id, verdict keep|rewrite|after, new_reason}. On receipt: spot-check a sample for leaks & new facts,
   then add per-question field (e.g. Q.wa = indices shown only after) and show keep/rewrite reasons immediately again.
+- 2 Dec: friend's reasons job merged. Q.wh = immediate hint (688 rewrites incl. pilot), shown on wrong pick (hintFor).
+  Q.w = original full reasons, listed after the correct answer (wrongList). Spot-check: rewrites clean;
+  "keep" verdicts ~1 in 5 leaked → treated as after (no wh). Optional later: stricter re-pass on the 256 keeps.
+  Friend's raw output kept at /home/claude/wis/reasons_done_friend.jsonl (not in repo).
