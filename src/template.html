@@ -1226,13 +1226,14 @@ function fbInAppGuide(which){
   document.body.appendChild(ov);
 }
 function leaveFb(name, go){
+  const saf = name === 'Safari', title = saf ? 'Facebook' : 'Leave Facebook?', btn = saf ? 'Open' : 'Open app';
   const ov = document.createElement('div'); ov.className = 'ov';
   ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">${name} ဖွင့်ခါနီး</h2>
-  <p>Facebook က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"Open app"</b> ကို နှိပ်ပါ။</p>
+  <p>Facebook က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"${btn}"</b> ကို နှိပ်ပါ။</p>
   <div style="position:relative;background:#2b2a28;color:#e8e6e1;border-radius:18px;padding:14px 14px 12px;margin:4px auto 16px;max-width:300px;text-align:left;font-family:-apple-system,system-ui,sans-serif">
-    <div style="font-weight:700;font-size:1rem">Leave Facebook?</div>
+    <div style="font-weight:700;font-size:1rem">${title}</div>
     <div style="font-size:.78rem;color:#a8a6a1;margin:4px 0 12px;line-height:1.35">This web page is trying to open an app outside of Facebook. Are you sure you want to open it?</div>
-    <div style="display:flex;gap:8px;font-size:.85rem;text-align:center"><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0">Cancel</div><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0;outline:3px solid #e0703e;outline-offset:2px">Open app</div></div>
+    <div style="display:flex;gap:8px;font-size:.85rem;text-align:center"><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0">Cancel</div><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0;outline:3px solid #e0703e;outline-offset:2px">${btn}</div></div>
   </div>
   <button class="btn pulse" id="lfGo">ဆက်သွားမည် →</button><button class="btn alt" id="lfX">မလုပ်တော့ပါ</button></div>`;
   ov.querySelector('#lfGo').onclick = () => { ov.remove(); go(); };
@@ -1264,7 +1265,7 @@ function openApp(href, name, doShare){
     ov.querySelector('#oaX').onclick = () => ov.remove();
     ov.onclick = e => { if (e.target === ov) ov.remove(); };
     document.body.appendChild(ov);
-  }, 2500);
+  }, fbInApp() ? 9000 : 2500);
   location.href = href;
 }
 function shareFlow(doShare, url, text){
