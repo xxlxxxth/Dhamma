@@ -24,3 +24,20 @@ else:
     print('WARNING: esbuild not found - script NOT converted for old phones')
 (root.parent / 'index.html').write_text(html, encoding='utf-8')
 print('built index.html')
+
+# --- Answer-length check: the correct option must not give itself away by being much longer.
+# (Known leftovers where every wrong option is only a word or two are listed in LEN_OK until their wrong options are filled out from the book.)
+LEN_OK = {'ba1-c23#3', 'ba1-c25#9', 'ba1-c27#3'}
+longest, flagged, total = 0, [], 0
+for L in data:
+    for C in L.get('chapters', []):
+        for qi, Q in enumerate(C.get('qs', [])):
+            if 'o' not in Q: continue
+            total += 1
+            a = Q['a']; A = len(Q['o'][a]); w = max(len(x) for i, x in enumerate(Q['o']) if i != a)
+            if A == max(len(x) for x in Q['o']): longest += 1
+            k = f"{C['id']}#{qi}"
+            if A >= 1.6 * w and A - w >= 15 and k not in LEN_OK: flagged.append(f"{k} ({A} vs {w})")
+print(f'answer-length check: correct is the longest option in {longest}/{total} ({100*longest//max(total,1)}%)')
+if flagged:
+    print('WARNING: correct answer much longer than the others in', len(flagged), 'question(s):', ', '.join(flagged[:20]))

@@ -167,3 +167,9 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   Q.w = original full reasons, listed after the correct answer (wrongList). Spot-check: rewrites clean;
   "keep" verdicts ~1 in 5 leaked → treated as after (no wh). Optional later: stricter re-pass on the 256 keeps.
   Friend's raw output kept at /home/claude/wis/reasons_done_friend.jsonl (not in repo).
+
+## Answer-length rule (Dec 2026)
+- The correct option must not give itself away by being longer/more detailed. Put reasoning in `e`, not in the option.
+- 87 B.A options trimmed (cuts of my own wording only; book quotes kept exact or quote marks dropped). Log: /home/claude/lenfix/applied_log.json
+- build.py prints the "correct is longest" share and warns on any option ≥1.6× the longest wrong one.
+- Still to do (step 2): correct is the longest in 66% of questions. Fill out thin wrong options ONLY with views the book itself raises and rejects (page-check each). LEN_OK in build.py lists 3 with one-word wrong options.
