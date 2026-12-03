@@ -120,6 +120,13 @@ button:disabled{cursor:default}
 .lvpanel{border:2px solid var(--acc);border-radius:18px;padding:12px;background:var(--accbg);margin:4px 0 10px}
 .lvpanel .hsec{color:var(--acc);text-align:center;font-weight:700;font-size:1rem;margin:0 0 10px}
 .lvpanel .tiles{margin:0}
+.ubadge{display:block;text-align:center;border-radius:12px;padding:6px 12px;margin-top:10px;font-size:.9rem;font-weight:700;line-height:1.7;color:#fff;animation:ubp 2.6s ease-in-out infinite}
+.ubadge.fix{background:#c4501f;--pc:rgba(216,90,48,.6)}.ubadge.new{background:#2f78c4;--pc:rgba(55,138,221,.6)}
+@keyframes ubp{0%,100%{box-shadow:0 0 0 0 var(--pc);transform:scale(1)}50%{box-shadow:0 0 0 9px rgba(0,0,0,0);transform:scale(1.03)}}
+.tile{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:#c4501f;color:#fff;border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:rgba(216,90,48,.6);animation:ubp 2.6s ease-in-out infinite}
+.uban{background:var(--accbg);border:2px solid #c4501f;border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
+.qtag{display:inline-block;background:#c4501f;color:#fff;border-radius:10px;padding:0 10px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0}.qtag.new{background:#2f78c4}
+@media (prefers-reduced-motion:reduce){.ubadge,.udot{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -543,7 +550,7 @@ function home(){
   ${askCdHTML()}${cdRowHTML()}
   <div class="lvpanel"><div class="hsec">လေ့လာလိုသည့် အတန်းရွေးပါ</div>
   <div class="tiles">${DATA.map((l,i)=>{ const t = l.chapters.length, d = doneCh(l), n = l.chapters.reduce((s,c)=>s+c.qs.length,0);
-    return `<button class="tile" data-l="${i}">${hic('book',30)}<b>${esc(l.level)}</b><span>မေးခွန်း ${my(n)} ခု</span><span class="bar"><i style="width:${Math.round(d*100/t)}%"></i></span><span>အခန်း ${my(d)} / ${my(t)} လေ့ကျင့်ပြီး</span></button>`; }).join('')}</div></div>
+    const u = levelUpd(l); return `<button class="tile" data-l="${i}">${u ? '<span class="udot">ပြင်ဆင်/အသစ် ' + my(u) + '</span>' : ''}${hic('book',30)}<b>${esc(l.level)}</b><span>မေးခွန်း ${my(n)} ခု</span><span class="bar"><i style="width:${Math.round(d*100/t)}%"></i></span><span>အခန်း ${my(d)} / ${my(t)} လေ့ကျင့်ပြီး</span></button>`; }).join('')}</div></div>
   <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>
   ${weekHTML()}
   <button class="act" id="hlp">${hic('phone')}<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>
@@ -580,11 +587,12 @@ function level(li){
    : `<button class="card hl" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း</b><span>မေးခွန်း ${my(plan.items.length)} ပုဒ် · ${dueN ? 'ပြန်မေး ' + my(dueN) + ' · ' : ''}အသစ် ${my(plan.items.length - dueN)} · အခန်းအားလုံးမှ</span></button>`}
   <div class="ltabs" role="tablist">${LT.map((t,k)=>`<button class="ltab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-tab="${k}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div>
   <div class="lpane" data-pane="0"${paneOf(tab)===0?'':' hidden'}>
-  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}<span class="rb"><i style="width:${readyOf(L,c)/c.qs.length*100}%"></i></span><span class="rbt">အသင့် ${my(readyOf(L,c))} / ${my(c.qs.length)}</span></button>`).join('')}
+  ${L.chapters.some(c => chState(L,c) === 'fix') ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : ''}
+  ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}<span class="rb"><i style="width:${readyOf(L,c)/c.qs.length*100}%"></i></span><span class="rbt">အသင့် ${my(readyOf(L,c))} / ${my(c.qs.length)}</span>${uBadge(chState(L,c))}</button>`).join('')}
   <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>
   </div>
   ${hasEx?`<div class="lpane" data-pane="1"${paneOf(tab)===1?'':' hidden'}>`:''}
-  ${(L.exams||[]).length?L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span></button>`).join(''):''}
+  ${(L.exams||[]).length?L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span>${uBadge(exState(x))}</button>`).join(''):''}
   ${hasEx?'</div>':''}
   ${hasTl?`<div class="lpane" data-pane="2"${paneOf(tab)===2?'':' hidden'}>`:''}
   ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
@@ -594,8 +602,8 @@ function level(li){
   document.getElementById('dly').onclick = () => startDaily(li, plan.done);
   const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
   const fc = document.getElementById('fc'); if (fc) fc.onclick = () => flash(li);
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const ci = +b.dataset.c, c = L.chapters[ci]; if (c.lessons) chapter(li, ci); else begin(li, pool(li,[ci]), c.title, c.id); });
-  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exam(li,+b.dataset.x));
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const ci = +b.dataset.c, c = L.chapters[ci]; chSeen(c); if (c.lessons) chapter(li, ci); else begin(li, pool(li,[ci]), c.title, c.id); });
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ exSeen(L.exams[+b.dataset.x]); exam(li,+b.dataset.x); });
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     const k = +b.dataset.tab; store.set('ltab_' + L.id, k);
     app.querySelectorAll('[data-tab]').forEach(x => { const on = +x.dataset.tab === k; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
@@ -646,7 +654,7 @@ function show(){
   backBtn('ထွက်မည်', ()=>level(st.li));
   app.innerHTML = `<div class="bar"><span>${esc(st.title)}${st.bestId?'':' · '+esc(C.title)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
   <div class="track"><i style="width:${st.pos/n*100}%"></i></div>
-  ${Q.k==='think'?'<span class="tk">ဆက်စပ်စဉ်းစား</span>':''}<p class="q">${esc(Q.p)}</p>
+  ${(q => q === 'fix' ? '<span class="qtag">ပြင်ဆင်ထား</span>' : q === 'new' ? '<span class="qtag new">မေးခွန်းအသစ်</span>' : '')(qState(C, it.qi))}${Q.k==='think'?'<span class="tk">ဆက်စပ်စဉ်းစား</span>':''}<p class="q">${esc(Q.p)}</p>
   <div>${it.order.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${KEYS[k]}</span><span>${esc(Q.o[oi])}</span></button>`).join('')}</div>
   <div id="fb"></div>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.o, b));
@@ -659,6 +667,7 @@ const hintFor = (Q, oi) => (Q.wh && Q.wh[oi]) ? `<strong>✗ ဒီအဖြေ 
 const wrongList = (Q, tried) => { const xs = (tried||[]).filter(oi => Q.w && Q.w[oi]); return xs.length ? `<div class="msg no wl"><strong>✗ ရွေးခဲ့တဲ့ အဖြေမှား${xs.length>1?'တွေ':''} ဘာကြောင့် မှားလဲ</strong>${xs.map(oi => `<div class="wli"><b>${esc(Q.o[oi])}</b>${esc(Q.w[oi])}</div>`).join('')}</div>` : ''; };
 function pick(oi, btn){
   const cc = cur(), it = cc.it, Q = cc.Q;
+  if (oi === Q.a) qSeen(cc.C, it.qi);
   const fb = document.getElementById('fb');
   if (oi !== Q.a){
     if (!it.wrong.includes(oi)) it.wrong.push(oi);
@@ -1092,6 +1101,35 @@ const fmtDay = n => { const x = dayToDate(n); return my(x.y)+' '+MONTHS[x.m]+' '
 // ---- spaced review record: srs_<level> = { "chapterId.qi": [box, due, lastDay] }
 const srsGet = L => store.get('srs_'+L.id, {});
 const qkey = (C, qi) => C.id + '.' + qi;
+// ---- "changed since you studied it" badges: compare each chapter/question/paper's stamp with what this phone last saw
+function seenGet(){
+  let s = store.get('seen', null);
+  if (!s) { s = { c: {}, x: {}, q: {} };   // first visit: everything counts as already seen, so no badges
+    DATA.forEach(L => { L.chapters.forEach(C => { s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); }); (L.exams||[]).forEach(X => s.x[X.id] = X.v); });
+    store.set('seen', s); }
+  return s;
+}
+const studied = (L, C) => store.get('best_'+C.id, null) != null || (C.lessons||[]).some((_,i) => store.get('les_'+C.id+'_'+i, false)) || (s => C.qs.some((_,i) => s[qkey(C,i)]))(srsGet(L));
+function chState(L, C){
+  const s = seenGet();
+  if (!(C.id in s.c)) return 'new';
+  if (s.c[C.id] === C.v) return '';
+  if (studied(L, C)) return 'fix';
+  s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); store.set('seen', s); return '';   // never studied: nothing to correct
+}
+function exState(X){
+  const s = seenGet();
+  if (!(X.id in s.x)) return 'new';
+  if (s.x[X.id] === X.v) return '';
+  if (X.qs.some((_,i) => store.get('exm_'+X.id+'_'+i, null))) return 'fix';
+  s.x[X.id] = X.v; store.set('seen', s); return '';
+}
+function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.v; if (wasNew) C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); store.set('seen', s); }
+function exSeen(X){ const s = seenGet(); s.x[X.id] = X.v; store.set('seen', s); }
+function qState(C, qi){ const s = seenGet(), h = s.q[qkey(C, qi)]; return h === undefined ? ((C.id in s.c) ? 'new' : '') : (h === C.qs[qi].h ? '' : 'fix'); }
+function qSeen(C, qi){ const s = seenGet(); s.q[qkey(C, qi)] = C.qs[qi].h; store.set('seen', s); }
+const uBadge = st => st === 'fix' ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : '';
+const levelUpd = L => L.chapters.filter(C => chState(L, C)).length + (L.exams||[]).filter(X => exState(X)).length;
 function srsRecord(L, C, qi, firstTry){
   const s = srsGet(L), k = qkey(C, qi), t = today();
   const e = s[k] || [0, t, -1];

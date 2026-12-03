@@ -9,6 +9,17 @@ for L in data:
     for c in L['chapters']:
         for i, q in enumerate(c['qs']):
             assert len(q['o']) == 4 and 0 <= q['a'] < 4, (c['id'], i)
+# --- version stamps for "changed since you studied it" badges. Spacing/dash-only edits don't count.
+import hashlib, re as _re
+_norm = lambda x: _re.sub(r'[\s\u2014\u2013\-]+', '', x if isinstance(x, str) else json.dumps(x, ensure_ascii=False, sort_keys=True))
+_h = lambda x, n: hashlib.sha1(_norm(x).encode('utf-8')).hexdigest()[:n]
+for L in data:
+    for c in L['chapters']:
+        for q in c['qs']:
+            q['h'] = _h([q.get('p'), q.get('o'), q.get('a'), q.get('e')], 6)
+        c['v'] = _h([[q['h'] for q in c['qs']], c.get('lessons')], 8)
+    for x in L.get('exams', []):
+        x['v'] = _h(x.get('qs'), 8)
 import time
 build_id = time.strftime('%Y%m%d%H%M%S')
 html = (root / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False)).replace('/*BUILD*/', build_id)

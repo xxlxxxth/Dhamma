@@ -174,3 +174,8 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - build.py prints the "correct is longest" share and warns on any option ≥1.6× the longest wrong one.
 - Still to do (step 2): correct is the longest in 66% of questions. Fill out thin wrong options ONLY with views the book itself raises and rejects (page-check each). LEN_OK in build.py lists 3 with one-word wrong options.
 - USER RULE (Dec 2026): wrong options must ALSO come from textbooks only. Allowed sources: the level's own book, lower-level books (e.g. Diploma 1–3 for B.A), and basic Abhidhamma — but only books I have actually been given and read. Not yet given: Diploma L1, L2, basic Abhidhamma. Step-2 sample for ba1-c27#5 NOT applied (option "မျက်လုံး ကိုယ်တိုင် မြင်တယ်" has no book source yet).
+
+## Update badges (Dec 2026)
+- build.py stamps each question (Q.h), chapter (C.v), exam paper (X.v); spacing/dash-only edits don't change stamps.
+- Phone stores 'seen' {c,x,q}. First visit records everything (no badges). Chapter studied + stamp changed → orange "ပြင်ဆင်ချက် ရှိပါတယ်" badge until opened; new chapter/paper → blue "အသစ်". Changed question → "ပြင်ဆင်ထား" tag until answered correctly; added question in a known chapter → "မေးခွန်းအသစ်". Home tile shows count.
+- NOTE: inserting a question in the middle shifts indices (qkey = cid.index) → following questions show as changed. Prefer appending.
