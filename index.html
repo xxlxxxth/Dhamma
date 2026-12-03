@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261203075100-->
+<!--build:20261203075511-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -329,7 +329,7 @@ body.hasinst main{padding-bottom:260px}
 .show.ex{border-color:var(--acc);color:var(--acc)}
 #spl{display:none;position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:50;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:splOut .35s ease 1s forwards}
 #spl b{color:var(--acc);font-size:1.2rem;animation:splIn .3s ease .45s both}
-#spl.hold{animation:none}#spl.bye{animation:splOut .35s ease forwards}
+#spl{pointer-events:none}#spl.hold{animation:none;pointer-events:auto}#spl.bye{animation:splOut .35s ease forwards}
 #splm{max-width:26rem;padding:0 22px;text-align:center;animation:splIn .5s ease 1s both}
 #splm p{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:6px 0 14px;line-height:2;font-size:.95rem;text-align:start}
 @keyframes splOut{to{opacity:0;visibility:hidden}}@keyframes splIn{from{opacity:0}to{opacity:1}}
@@ -1891,7 +1891,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261203075100";
+  const BUILD = "20261203075511";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
