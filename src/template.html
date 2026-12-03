@@ -524,6 +524,7 @@ let scRaf = 0;
 window.addEventListener('scroll', () => { if (!scRaf) scRaf = requestAnimationFrame(() => { scRaf = 0; scrollCues(); }); }, { passive: true });
 window.addEventListener('resize', () => scrollCues());
 try { new MutationObserver(() => setTimeout(() => { scrollCues(); syncCd(); }, 50)).observe(app, { childList: true }); } catch(e) {}
+try { new MutationObserver(() => updBarText()).observe(app, { childList: true }); } catch(e) {}
 function home(){
   backBtn('', null);
   topl.innerHTML = `<button class="brand" id="brand" aria-label="အပေါ်ဆုံးသို့"><svg width="34" height="34" aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><span>ဓမ္မ လေ့ကျင့်ခန်း</span></button>`;
@@ -1427,6 +1428,15 @@ document.getElementById('cdt').onclick = () => { store.set('cd', !cdOn()); syncC
 // ---- updates for home-screen users: check whenever the app comes back to the screen
 const BUILD = '/*BUILD*/';
 let updChecked = 0;
+// the small line under the update button depends on what the person is doing right now
+function updBarText(bar){
+  bar = bar || document.getElementById('updbar'); if (!bar) return;
+  const lesson = app.querySelector('.steps'), quiz = !lesson && app.querySelector('.opt');
+  const note = quiz ? 'ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ ဖြေနေတုန်း ဆိုရင် ဒီမေးခွန်းဖြေပြီးမှ နှိပ်ပါ။'
+    : lesson ? 'ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ သင်ခန်းစာ ရောက်နေတဲ့နေရာကို မှတ်ထားပေးပါတယ်။'
+    : 'ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။';
+  bar.innerHTML = '🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(' + note + ')</small>';
+}
 function checkUpdate(){
   if (Date.now() - updChecked < 60000 || location.protocol !== 'https:') return;
   updChecked = Date.now();
@@ -1436,7 +1446,7 @@ function checkUpdate(){
     const safe = app.querySelector('.hero') || document.getElementById('dly');   // home or level page: nothing to lose
     if (safe) { location.reload(); return; }
     let bar = document.getElementById('updbar');
-    if (!bar) { bar = document.createElement('button'); bar.id = 'updbar'; bar.innerHTML = '🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ ဖြေပြီးမှ နှိပ်ပါ။)</small>'; bar.onclick = () => location.reload(); const tp = document.querySelector('.top'); if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling); else document.body.appendChild(bar); try { window.scrollTo(0, 0); } catch(e) {} }
+    if (!bar) { bar = document.createElement('button'); bar.id = 'updbar'; updBarText(bar); bar.onclick = () => location.reload(); const tp = document.querySelector('.top'); if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling); else document.body.appendChild(bar); try { window.scrollTo(0, 0); } catch(e) {} }
   }).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });

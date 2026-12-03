@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261203080533-->
+<!--build:20261203080939-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -675,6 +675,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       scrollCues();
       syncCd();
     }, 50)).observe(app, { childList: true });
+  } catch (e) {
+  }
+  try {
+    new MutationObserver(() => updBarText()).observe(app, { childList: true });
   } catch (e) {
   }
   function home() {
@@ -1894,8 +1898,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261203080533";
+  const BUILD = "20261203080939";
   let updChecked = 0;
+  function updBarText(bar) {
+    bar = bar || document.getElementById("updbar");
+    if (!bar) return;
+    const lesson2 = app.querySelector(".steps"), quiz = !lesson2 && app.querySelector(".opt");
+    const note = quiz ? "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ ဖြေနေတုန်း ဆိုရင် ဒီမေးခွန်းဖြေပြီးမှ နှိပ်ပါ။" : lesson2 ? "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ သင်ခန်းစာ ရောက်နေတဲ့နေရာကို မှတ်ထားပေးပါတယ်။" : "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။";
+    bar.innerHTML = "🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(" + note + ")</small>";
+  }
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
     updChecked = Date.now();
@@ -1911,7 +1922,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (!bar) {
         bar = document.createElement("button");
         bar.id = "updbar";
-        bar.innerHTML = "🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ ဖြေပြီးမှ နှိပ်ပါ။)</small>";
+        updBarText(bar);
         bar.onclick = () => location.reload();
         const tp = document.querySelector(".top");
         if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling);
