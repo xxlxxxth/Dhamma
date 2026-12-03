@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261202203025-->
+<!--build:20261203040320-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -239,6 +239,7 @@ body.hasinst main{padding-bottom:260px}
 .devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
 .devs button{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:58px;font-weight:600;font-size:.86rem;padding:4px}
 .devs button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.pulse{animation:pls 1.8s ease-in-out infinite}@keyframes pls{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,184,98,.6)}50%{transform:scale(1.045);box-shadow:0 0 0 12px rgba(224,184,98,0)}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}.stb{grid-template-columns:1fr;padding:14px 20px 18px}
 .st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
 .st .tx{font-size:.95rem;line-height:1.9}
 .st .tx b{display:block;color:var(--acc);font-size:.85rem}
@@ -1141,7 +1142,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     let i = 0;
     const N = () => "အဆင့် " + my2(++i);
     let h = "";
-    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<a class="btn" id="tosaf" href="x-safari-'.concat(SITE(), '">🧭 Safari မှာ ဖွင့်မည်</a><p class="note" style="margin-top:-4px">').concat(fbInApp() ? '"Leave Facebook?" မေးရင် <b style="display:inline">"Open app"</b> ကို နှိပ်ပါ။ ' : "", "Safari မပွင့်လာရင် အောက်က အဆင့်အတိုင်း လုပ်ပါ —</p>") : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
+    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-'.concat(SITE(), '" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>') : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
     i = 0;
     if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။');
     else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
@@ -1623,6 +1624,29 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     document.body.appendChild(ov);
   }
+  function leaveFb(name, go) {
+    const ov = document.createElement("div");
+    ov.className = "ov";
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">'.concat(name, ' ဖွင့်ခါနီး</h2>\n  <p>Facebook က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"Open app"</b> ကို နှိပ်ပါ။</p>\n  <div style="position:relative;background:#2b2a28;color:#e8e6e1;border-radius:18px;padding:14px 14px 12px;margin:4px auto 16px;max-width:300px;text-align:left;font-family:-apple-system,system-ui,sans-serif">\n    <div style="font-weight:700;font-size:1rem">Leave Facebook?</div>\n    <div style="font-size:.78rem;color:#a8a6a1;margin:4px 0 12px;line-height:1.35">This web page is trying to open an app outside of Facebook. Are you sure you want to open it?</div>\n    <div style="display:flex;gap:8px;font-size:.85rem;text-align:center"><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0">Cancel</div><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0;outline:3px solid #e0703e;outline-offset:2px">Open app</div></div>\n  </div>\n  <button class="btn pulse" id="lfGo">ဆက်သွားမည် →</button><button class="btn alt" id="lfX">မလုပ်တော့ပါ</button></div>');
+    ov.querySelector("#lfGo").onclick = () => {
+      ov.remove();
+      go();
+    };
+    ov.querySelector("#lfX").onclick = () => ov.remove();
+    ov.onclick = (e) => {
+      if (e.target === ov) ov.remove();
+    };
+    document.body.appendChild(ov);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("#tosaf");
+    if (!a || !fbInApp()) return;
+    e.preventDefault();
+    const href = a.getAttribute("href");
+    leaveFb("Safari", () => {
+      location.href = href;
+    });
+  });
   const fbShare = (url) => {
     if (fbInApp()) return fbInAppGuide();
     const u = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
@@ -1664,7 +1688,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const ov = document.createElement("div");
     ov.className = "ov";
     const close = () => ov.remove();
-    const appBtns = (sfx) => MOBILE ? '<button class="btn sbm" id="sgm'.concat(sfx, '">').concat(MSGR_IC, 'Messenger နဲ့ ပို့မည်</button>\n       <button class="btn sbv" id="sgv').concat(sfx, '" style="flex-wrap:wrap">').concat(VIBER_IC, "Viber နဲ့ ပို့မည်").concat(fbInApp() ? '<small style="flex-basis:100%;font-size:.8rem;font-weight:600">"Leave Facebook?" မေးရင် "Open app" ကို နှိပ်ပါ</small>' : "", "</button>") : "";
+    const appBtns = (sfx) => MOBILE ? '<button class="btn sbm" id="sgm'.concat(sfx, '">').concat(MSGR_IC, 'Messenger နဲ့ ပို့မည်</button>\n       <button class="btn sbv" id="sgv').concat(sfx, '" >').concat(VIBER_IC, "Viber နဲ့ ပို့မည်</button>") : "";
     const wire = (sfx) => {
       const m = ov.querySelector("#sgm" + sfx), v = ov.querySelector("#sgv" + sfx);
       if (m) m.onclick = () => {
@@ -1676,7 +1700,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (v) v.onclick = () => {
         store.set("share_known", true);
         close();
-        openApp(vHref, "Viber", doShare);
+        if (fbInApp()) leaveFb("Viber", () => openApp(vHref, "Viber", doShare));
+        else openApp(vHref, "Viber", doShare);
       };
     };
     const choose = () => {
@@ -1852,7 +1877,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261202203025";
+  const BUILD = "20261203040320";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
