@@ -366,7 +366,13 @@ a.innerHTML='<div style="padding:24px 8px;line-height:2">'+(ia?'<div style="bord
 var k='dq_errsent';if(localStorage.getItem(k)===String(m))return;localStorage.setItem(k,String(m));
 var x=new XMLHttpRequest();x.open('POST','https://api.web3forms.com/submit');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({access_key:'8678f483-c179-49a3-a695-7e19e5ac73a3',subject:'Dhamma site error (auto)',message:String(m)+'\n\n'+navigator.userAgent+'\n'+location.href}));}catch(e){}};
 window.onerror=function(m,s,l,c){if(/^Script error.?$/i.test(String(m))&&!l)return;window.__dqErr(m+' @'+l+':'+c);};
-setTimeout(function(){var a=document.getElementById('app');if(a&&!a.getAttribute('data-ok'))window.__dqErr('blank: page did not finish loading');},/FBAN|FBAV|FB_IAB|Messenger|Viber/i.test(navigator.userAgent)?3000:8000);
+(function(){var ok=function(){var a=document.getElementById('app');return !a||a.getAttribute('data-ok');},t0=Date.now();
+/* still downloading on a slow connection: reassure, don't call it an error */
+setTimeout(function(){var a=document.getElementById('app');if(a&&!ok()){var p=a.querySelector('p');if(p)p.innerHTML='ဖွင့်နေပါသည်…<br><small>အင်တာနက် နှေးနေရင် ခဏ ကြာနိုင်ပါတယ်။ စောင့်ပေးပါ။</small>';}},5000);
+/* page fully downloaded but the app didn't draw: that is a real problem */
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!ok())window.__dqErr('blank: downloaded in '+Math.round((Date.now()-t0)/1000)+'s but did not draw');},4000);});
+/* very slow download: tell us (no error screen) */
+setTimeout(function(){if(!ok()&&document.readyState==='loading'){try{var k='dq_slowsent';if(localStorage.getItem(k))return;localStorage.setItem(k,'1');var x=new XMLHttpRequest();x.open('POST','https://api.web3forms.com/submit');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({access_key:'8678f483-c179-49a3-a695-7e19e5ac73a3',subject:'Dhamma site slow (auto)',message:'slow: still downloading after 30s (not an error screen)\n\n'+navigator.userAgent+'\n'+location.href}));}catch(e){}}},30000);})();
 </script>
 <script>
 (function(){ 'use strict';
