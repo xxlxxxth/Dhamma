@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261203040707-->
+<!--build:20261203041600-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1130,22 +1130,26 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const GUIDES = {
     android: (own) => {
       const ia = !own || DEV.inApp, n = { i: 1 };
+      if (own && /SamsungBrowser/.test(UA)) return '<div class="sec">Samsung Internet ထဲမှာ ဖွင့်ထားပါတယ်</div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အဆင့် (၁)</b>အောက်ခြေ ညာဘက်က <b style="display:inline">≡</b> ကို နှိပ်ပါ။ (လိပ်စာဘားမှာ ⤓ ပုံစံ install ခလုတ် ပေါ်နေရင် အဲဒါကို တန်းနှိပ်လို့လည်း ရပါတယ်။)</div></div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အဆင့် (၂)</b><b style="display:inline">"Add page to"</b> ကို နှိပ်ပါ။</div></div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အဆင့် (၃)</b><b style="display:inline">"Home screen"</b> ကို နှိပ်ပြီး "Add" ကို နှိပ်ပါ။</div></div>\n    <p class="note">မရရင် ဒီ link ကို Chrome နဲ့ ဖွင့်ပြီး ထည့်ကြည့်ပါ။</p>';
       const menuName = !own || !chromeVer ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (Chrome အဟောင်းမှာ "Add to Home screen" (သို့) "Install app" လို့ ပြပါတယ်။)' : chromeVer >= 149 ? '<b style="display:inline">"Install and create shortcut"</b> ကို နှိပ်ပါ။ (မတွေ့ရင် "Add to Home screen" ကို ရှာပါ။)' : '<b style="display:inline">"Add to Home screen"</b> (သို့) "Install app" ကို နှိပ်ပါ။';
-      return "".concat(ia ? '\n    <div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(!own || DEV.inAppName !== "Viber" ? step("msgrMenu", own && DEV.inAppName ? DEV.inAppName : "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : "", "\n    ").concat(!own || DEV.inAppName === "Viber" ? step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : "", '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>') : "", "\n    ").concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", "ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပါ။ စာရင်းထဲက " + menuName + " မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။"), '\n    <p class="note">⋮ စာရင်းထဲမှာလည်း မပါ၊ အောက်ခြေ ခလုတ်လည်း မပေါ်ရင် —<br>• App ထည့်ပြီးသား ဖြစ်နိုင်ပါတယ်။ App စာရင်းထဲမှာ ကြာပန်း icon ကို ရှာကြည့်ပါ။<br>• မရှိရင် ဒီဖုန်းက App ထည့်ခွင့် မပေးတဲ့ ဖုန်း (ဥပမာ Android Go) ဖြစ်နိုင်ပါတယ်။ ဒီလိုဆိုရင် ⋮ ကို နှိပ်ပြီး အပေါ်တန်းက <b style="display:inline">☆</b> ကို နှိပ်ထားပါ။ နောက်တစ်ခါ Chrome ⋮ → <b style="display:inline">Bookmarks</b> ကနေ ချက်ချင်း ပြန်ဖွင့်နိုင်ပါတယ်။</p>\n    ').concat(!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : "");
+      return "".concat(ia ? '\n    <div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(step("bannerChrome", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"Chrome ဖြင့် ဖွင့်မည်"</b> ကို နှိပ်ပါ။'), '\n    <p class="or">ခလုတ် မပေါ်ရင် (သို့) Chrome မပွင့်ရင် —</p>\n    ').concat(!own || DEV.inAppName !== "Viber" ? step("msgrMenu", own && DEV.inAppName ? DEV.inAppName : "Messenger", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in Chrome" (သို့) "Open in external browser" ကို နှိပ်ပါ။') : "", "\n    ").concat(!own || DEV.inAppName === "Viber" ? step("viberMenu", "Viber", 'ညာဘက်အပေါ်က ⋮ ကို နှိပ်ပြီး "Open in browser" ကို နှိပ်ပါ။') : "", '\n    <div class="sec">Chrome ထဲမှာ ဖွင့်ပြီးရင်</div>') : "", "\n    ").concat(step("installBanner", "အဆင့် (၁)", 'အောက်ခြေမှာ ပေါ်လာတဲ့ <b style="display:inline">"App အဖြစ် ထည့်မည်"</b> ကို နှိပ်ပါ။'), "\n    ").concat(step("installDialog", "အဆင့် (၂)", '"Install" (သို့) "Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။'), '\n    <p class="or">အောက်ခြေမှာ ခလုတ် မပေါ်ရင် —</p>\n    ').concat(step("chromeMenu", "Chrome menu", "လိပ်စာဘားဘေး ညာဘက်က ⋮ ကို နှိပ်ပါ။ (လိပ်စာဘားကို အောက်ခြေမှာ ထားထားရင် ⋮ လည်း အောက်ခြေမှာ ရှိပါတယ်။) စာရင်းထဲက " + menuName + " မမြင်ရရင် စာရင်းကို အောက်ကို ဆွဲချကြည့်ပါ။"), '\n    <p class="note">⋮ စာရင်းထဲမှာလည်း မပါ၊ အောက်ခြေ ခလုတ်လည်း မပေါ်ရင် —<br>• App ထည့်ပြီးသား ဖြစ်နိုင်ပါတယ်။ App စာရင်းထဲမှာ ကြာပန်း icon ကို ရှာကြည့်ပါ။<br>• မရှိရင် ဒီဖုန်းက App ထည့်ခွင့် မပေးတဲ့ ဖုန်း (ဥပမာ Android Go) ဖြစ်နိုင်ပါတယ်။ ဒီလိုဆိုရင် ⋮ ကို နှိပ်ပြီး အပေါ်တန်းက <b style="display:inline">☆</b> ကို နှိပ်ထားပါ။ နောက်တစ်ခါ Chrome ⋮ → <b style="display:inline">Bookmarks</b> ကနေ ချက်ချင်း ပြန်ဖွင့်နိုင်ပါတယ်။</p>\n    ').concat(!own ? '<p class="note">Android တက်ဘလက်တွေမှာလည်း အဆင့်တွေ အတူတူပါပဲ။</p>' : "");
     },
     iphone: (own) => ios("iphone", own),
     ipad: (own) => ios("ipad", own)
   };
   function ios(kind, own) {
+    const other = own && !DEV.inApp && (UA.match(/(CriOS|EdgiOS|FxiOS|OPiOS)/) || [])[1];
+    const otherName = { CriOS: "Chrome", EdgiOS: "Edge", FxiOS: "Firefox", OPiOS: "Opera" }[other];
     const ia = !own || DEV.inApp, v = own ? iosVer : 0, pad = kind === "ipad";
     const isNew = v >= 26, isOld = v && v < 26;
     let i = 0;
     const N = () => "အဆင့် " + my2(++i);
     let h = "";
+    if (otherName) h += '<div class="sec">'.concat(otherName, ' ထဲမှာ ဖွင့်ထားပါတယ်</div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b>Safari မှာ ဖွင့်ပြီး ထည့်ပါ —<a class="btn pulse" id="tosaf" href="x-safari-').concat(SITE(), '" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div>\n    <p class="or">').concat(otherName, " ထဲမှာပဲ ထည့်ချင်ရင် —</p>\n    ").concat(step("iosShare", otherName, otherName + " ရဲ့ Share ခလုတ် " + SHARE + ' (လိပ်စာဘားနား) ကို နှိပ်ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။ မပါရင် Safari နဲ့ ဖွင့်ပါ။'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
     if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-'.concat(SITE(), '" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>') : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
     i = 0;
-    if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။');
-    else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
+    if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။' + (isOld ? "" : ' မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။'));
+    else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">အောက်ခြေမှာ Share ခလုတ် ' + SHARE + " တန်းမြင်ရရင် (ဖုန်း setting အပေါ်မူတည်ပါတယ်) —</p>" + step("iosShare", "ဒါဆိုရင်", "အဲဒီ Share ခလုတ် " + SHARE + " ကို တန်းနှိပ်ပါ။");
     else if (isOld) h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။");
     else h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">ဒီခလုတ် မမြင်ရရင် (iPhone အသစ်) —</p>' + step("iosDots", "iPhone အသစ်", 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
     if (isNew) h += step("iosMore", N(), 'အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။');
@@ -1878,7 +1882,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261203040707";
+  const BUILD = "20261203041600";
   let updChecked = 0;
   function checkUpdate() {
     if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
