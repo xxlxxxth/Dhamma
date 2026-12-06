@@ -179,3 +179,9 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - build.py stamps each question (Q.h), chapter (C.v), exam paper (X.v); spacing/dash-only edits don't change stamps.
 - Phone stores 'seen' {c,x,q}. First visit records everything (no badges). Chapter studied + stamp changed → orange "ပြင်ဆင်ချက် ရှိပါတယ်" badge until opened; new chapter/paper → blue "အသစ်". Changed question → "ပြင်ဆင်ထား" tag until answered correctly; added question in a known chapter → "မေးခွန်းအသစ်". Home tile shows count.
 - NOTE: inserting a question in the middle shifts indices (qkey = cid.index) → following questions show as changed. Prefer appending.
+
+## Ideas for later (from a user's FB post on how her mother studies, Dec 2026)
+- Backward revision plan: one chapter per day from last to first, ending the day before the exam. Only once a level has ALL chapters (user: not yet).
+- First-syllable list recall (e.g. မော·ဓေါ·ဒု…) for the book's numbered lists — book-only content.
+- Pali spelling: build the word from its own syllable tiles (no invented misspellings).
+- Optional line inviting a family member to quiz them using the past-paper reveal screen.
