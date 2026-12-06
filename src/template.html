@@ -1185,7 +1185,7 @@ function whyScreen(li, go){
 
 // ---- countdown on/off (asked once, ⏳ switch on every page)
 const cdOn = () => store.get('cd', null) === true;
-function syncCd(){ const b = document.getElementById('cdt'); if (!b) return; const anyDate = DATA.some(L => L.examDate); b.style.display = (anyDate && app.querySelector('.hero')) ? '' : 'none'; b.classList.toggle('on', cdOn()); b.setAttribute('aria-pressed', cdOn()); }
+function syncCd(){ const b = document.getElementById('cdt'); if (!b) return; const anyDate = DATA.some(L => L.examDate && daysLeft(L) >= 0); b.style.display = (anyDate && app.querySelector('.hero')) ? '' : 'none'; b.classList.toggle('on', cdOn()); b.setAttribute('aria-pressed', cdOn()); }
 // encouragement: book lines show their source page; everyday lines have none
 const ENC = {
   gen: [['တစ်နေ့ နည်းနည်းချင်း လေ့ကျင့်ရုံနဲ့ မှတ်ဉာဏ် တဖြည်းဖြည်း အားကောင်းလာပါတယ်။',''],
@@ -1213,8 +1213,8 @@ function countdownHTML(Ls){
 }
 const fmtDayShort = n => { const x = dayToDate(n); return MONTHS[x.m] + ' ' + my(x.d) + ' ရက် (' + WDAYS[x.w] + ')'; };
 function askCdHTML(){
-  if (store.get('cd', null) !== null || !DATA.some(L => L.examDate)) return '';
-  return `<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ဘယ်စာမျက်နှာမှာမဆို အပေါ်က <span class="kb" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></span> ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>`;
+  if (store.get('cd', null) !== null || !DATA.some(L => L.examDate && daysLeft(L) >= 0)) return '';
+  return `<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ပင်မစာမျက်နှာ အပေါ်က <span class="kb" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></span> ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>`;
 }
 function bindAskCd(){ const y = document.getElementById('cdy'); if (!y) return; y.onclick = () => { store.set('cd', true); syncCd(); refresh(); }; document.getElementById('cdn').onclick = () => { store.set('cd', false); syncCd(); refresh(); }; }
 let curView = null;
