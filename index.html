@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261206182302-->
+<!--build:20261206184935-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1092,7 +1092,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (inApp && isAndroid) {
       const url = location.host + location.pathname;
       const intent = "intent://".concat(url, "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
-      show2('<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>\n      <div class="row"><a class="btn" href="'.concat(intent, '">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>').concat(picBtn));
+      show2('<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>\n      <div class="row"><a class="btn" id="ichrome" href="'.concat(intent, '">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>').concat(picBtn));
+      packState("help").then((t) => {
+        const a = document.getElementById("ichrome");
+        if (a) a.href = "intent://".concat(url, "?p=").concat(t, "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
+      }).catch(() => {
+      });
       return;
     }
     if (inApp && isIOS) {
@@ -1252,6 +1257,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     app.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => help(b.dataset.d));
     document.getElementById("hb").onclick = home;
     scrollTo(0, 0);
+    guideSnapshot();
+    if (DEV.inApp && DEV.ios) packState("help").then((t) => {
+      const a = document.getElementById("tosaf");
+      if (a) a.href = "x-safari-" + SITE() + "#p=" + t;
+    }).catch(() => {
+    });
   }
   function chapter(li, ci) {
     const L = DATA[li], C = L.chapters[ci];
@@ -1955,6 +1966,114 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function shareQ(L, C, qi) {
     shareIt(qTxt(L, C, qi), SITE() + "#q=" + C.id + "." + qi);
   }
+  const PK_SKIP = /^dq_(spl|slowsent|imp_)/;
+  const IS_SA = (() => {
+    try {
+      return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    } catch (e) {
+      return false;
+    }
+  })();
+  function progOf(map) {
+    let n = 0;
+    for (const k in map) {
+      if (PK_SKIP.test(k)) continue;
+      n++;
+      if (/^dq_srs_/.test(k)) {
+        try {
+          n += Object.keys(JSON.parse(map[k]) || {}).length;
+        } catch (e) {
+        }
+      }
+    }
+    return n;
+  }
+  function curMap() {
+    const m = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf("dq_") === 0 && !PK_SKIP.test(k)) m[k] = localStorage.getItem(k);
+      }
+    } catch (e) {
+    }
+    return m;
+  }
+  const b64u = (bytes) => {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const unb64u = (t) => {
+    const s = atob(t.replace(/-/g, "+").replace(/_/g, "/"));
+    const b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  };
+  async function packState(route) {
+    const id = Date.now().toString(36);
+    store.set("imp_" + id, true);
+    const raw = new TextEncoder().encode(JSON.stringify({ v: 1, id, r: route, d: curMap() }));
+    try {
+      if (window.CompressionStream) {
+        const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+        return "z" + b64u(z);
+      }
+    } catch (e) {
+    }
+    return "j" + b64u(raw);
+  }
+  async function unpackState(t) {
+    const b = unb64u(t.slice(1));
+    const raw = t[0] === "z" ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()) : b;
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+  async function importFromURL() {
+    const m = /[#&]p=([zj][\w-]+)/.exec(location.hash || "") || /[?&]p=([zj][\w-]+)/.exec(location.search || "");
+    if (!m) return;
+    let P;
+    try {
+      P = await unpackState(m[1]);
+    } catch (e) {
+      return;
+    }
+    if (!IS_SA) {
+      try {
+        history.replaceState(null, "", SITE());
+      } catch (e) {
+      }
+    }
+    if (!P || !P.d || store.get("imp_" + P.id, false)) return;
+    store.set("imp_" + P.id, true);
+    if (progOf(P.d) <= progOf(curMap())) return;
+    try {
+      Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
+      Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
+    } catch (e) {
+      return;
+    }
+    if (P.r === "help") help();
+    else home();
+  }
+  async function guideSnapshot() {
+    if (!DEV.ios || DEV.inApp || IS_SA) return;
+    try {
+      const t = await packState("home");
+      if (document.querySelector(".devs")) history.replaceState(null, "", SITE() + "#p=" + t);
+    } catch (e) {
+    }
+  }
+  try {
+    new MutationObserver(() => {
+      if (/^#p=/.test(location.hash) && !document.querySelector(".devs") && !IS_SA) {
+        try {
+          history.replaceState(null, "", SITE());
+        } catch (e) {
+        }
+      }
+    }).observe(app, { childList: true });
+  } catch (e) {
+  }
   function openFromLink() {
     const m = /^#q=([\w-]+)\.(\d+)$/.exec(location.hash || "");
     if (!m) return false;
@@ -2083,7 +2202,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261206182302";
+  const BUILD = "20261206184935";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -2128,6 +2247,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   });
   syncCd();
   if (!openFromLink()) home();
+  importFromURL();
   app.setAttribute("data-ok", "1");
   flushReports();
   let installPrompt = null;

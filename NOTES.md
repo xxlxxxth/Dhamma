@@ -184,3 +184,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Backward revision plan: one chapter per day from last to first, ending the day before the exam. Only once a level has ALL chapters (user: not yet).
 - First-syllable list recall (e.g. မော·ဓေါ·ဒု…) for the book's numbered lists — book-only content.
 - Pali spelling: build the word from its own syllable tiles (no invented misspellings).
+
+## Progress carry-over (Dec 2026)
+- packState()/importFromURL(): all dq_ keys, deflate+base64url, in '#p=' (iOS x-safari link) or '?p=' (Android intent). Each snapshot id imported once; import only if it has MORE progress (progOf). Lands on install guide.
+- iPhone Home Screen app has its own empty storage. Trick: while the install guide is open in Safari, the address carries '#p=<snapshot>' so the web clip may keep it. UNTESTED on a real iPhone — ask user to test.
