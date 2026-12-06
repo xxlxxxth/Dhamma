@@ -433,8 +433,8 @@ const applyZoom = () => { zi = Math.max(0, Math.min(SIZES.length-1, zi)); docume
 const zoomBy = d => { const b = document.getElementById(d < 0 ? 'zm' : 'zp'), n = zi + d;
   if (n < 0 || n > SIZES.length-1) { tip(b, d < 0 ? 'အသေးဆုံး ဖြစ်နေပါပြီ' : 'အကြီးဆုံး ဖြစ်နေပါပြီ', 'a-no'); return; }
   zi = n; applyZoom(); tip(b, d < 0 ? 'စာလုံး သေးလိုက်ပါပြီ' : 'စာလုံး ကြီးလိုက်ပါပြီ', d < 0 ? 'a-out' : 'a-in'); };
-document.getElementById('zm').onclick = () => zoomBy(-1);
-document.getElementById('zp').onclick = () => zoomBy(1);
+document.getElementById('zm').onclick = () => { zoomBy(-1); requestAnimationFrame(fitTop); };
+document.getElementById('zp').onclick = () => { zoomBy(1); requestAnimationFrame(fitTop); };
 applyZoom();
 const applyTheme = th => {
   document.documentElement.dataset.theme = th; store.set('theme', th);
@@ -448,8 +448,11 @@ document.getElementById('mlight').onclick = () => { applyTheme('light'); tip(doc
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk" aria-label="${label}">‹<span class="lbl"> ${label}</span></button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+const backBtn = (label, fn) => { requestAnimationFrame(fitTop); topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg class="tlogo" width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk" aria-label="${label}">‹<span class="lbl"> ${label}</span></button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
+// small lotus beside the back button: hide it when the top bar would otherwise wrap onto two rows (big text sizes)
+function fitTop(){ const tp = document.querySelector('.top'), lg = topl.querySelector('.tlogo'); if (!tp || !lg) return; lg.style.display = ''; const kids = [...tp.children].filter(x => x.offsetParent); if (kids.length > 1 && kids.some(x => x.offsetTop > kids[0].offsetTop + 10)) lg.style.display = 'none'; }
+addEventListener('resize', () => requestAnimationFrame(fitTop));
 const WIS = [["\"န ဟိ သတိ ဝိရဟိတာ ပညာ နာမ အတ္ထိ\" သတိမပါတဲ့ ပညာဆိုတာ မရှိဘူးတဲ့။ သတိရှိမှ ပညာဆိုတာဖြစ်တယ်။", "", "ba", 126], ["လူတွေရဲ့သန္တာန်မှာ ကုသိုလ်တရားတွေကို ဝီရိယနဲ့ ထောက်ပံ့ပေးထားမယ်ဆိုရင် ကုသိုလ်တရားတွေဟာ လျော့မသွားနိုင်ပါဘူး။", "အရှင်နာဂသေန", "ba", 115], ["သမာဟိတော ယထာဘူတံ ဇာနာတိ ပဿတိ - သမာဓိရှိတဲ့ပုဂ္ဂိုလ်ဟာ အမှန်အကန်ကို နားလည်၏။", "မြတ်စွာဘုရား", "ba", 134], ["စိတ်ကိုစုစည်းလို့မရရင် စိတ်ရဲ့စွမ်းအားတွေဟာလည်း လျော့ကျသွားတယ်။", "", "ba", 135], ["ပညာ မဟာရာဇ ဥပ္ပဇ္ဇမာနာ အဝိဇ္ဇန္ဓကာရံ ဝိဓမေတိ - လူတွေရဲ့အသိစိတ်ထဲမှာ အသိပညာဆိုတာ ဖြစ်လာပြီဆိုရင် မသိဘူးဆိုတဲ့ အမှောင်ဟာ ပျောက်သွားတယ်။", "အရှင်နာဂသေန", "ba", 137], ["ရုပ်ခန္ဓာကိုယ် နာချင်နာပါစေ၊ စိတ်မနာပါစေနဲ့။", "မြတ်စွာဘုရား", "ba", 183], ["မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့အတွက် ဖြစ်တယ်။", "", "ba", 293], ["အဲဒီတော့ လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့သက်ဆိုင်တယ်။", "", "ba", 304], ["သီလပရိဓောတာ ပညာ – ပညာကို သီလနဲ့ ဆေးကြောရတယ်၊ ပညာပရိဓောတံ သီလံ – သီလကို ပညာနဲ့ဆေးကြောရတယ်။", "", "l3", 3], ["ဘယ်လိုစကားမျိုး ပြောရတုန်းဆိုလို့ရှိရင် ယာ သာ ဝါစာ နေလာ – ကိုယ်ပြောလိုက်တဲ့ စကားတစ်ခုဟာ အပြစ်ကင်းရမယ်။", "", "l3", 5], ["အတ္တာ ဟိ အတ္တနော နာထော – မိမိသည်သာလျှင် မိမိရဲ့ကိုးကွယ်ရာဖြစ်သည်", "ဗုဒ္ဓမြတ်စွာ", "l3", 36], ["အကာလိကော – ဆိုင်းစရာ မလိုဘူး၊ အခုကျင့် အခုသိတယ်", "", "l3", 40], ["ဗြာဟ္မဏပဲဖြစ်ဖြစ်၊ ခတ္တိယပဲဖြစ်ဖြစ်၊ ဝေဿပဲဖြစ်ဖြစ်၊ သုဒ္ဒပဲဖြစ်ဖြစ် ကောင်းတာလုပ်ရင် ကောင်းတယ်။ မကောင်းတာလုပ်ရင် မကောင်းဘူး။ ကုသိုလ်လုပ်ရင် လူတော်လူကောင်း၊ အကုသိုလ်လုပ်ရင် လူဆိုးလူမိုက်", "", "l3", 46], ["အတိတ္တော လောကော – လောကသားတွေဟာ ဘယ်တော့မှ တင်းတိမ်သွားတာမရှိဘူး", "ဗုဒ္ဓမြတ်စွာ", "l3", 68], ["အမှတ်တမဲ့ မနေရဘူးတဲ့။ အပ္ပမာဒ ဆိုတဲ့ သတိတရားနဲ့ ထာဝရသတိ ရှိနေမယ်၊ သတိကပ်နေမယ်ဆိုလို့ရှိရင် ဘယ်နေရာမှာပဲဖြစ်ဖြစ် ဝိပဿနာအာရုံတွေက ပေါ်နေတာတဲ့။", "", "l3", 200]];
 const WISSRC = { ba: 'B.A Part (1) · မိလိန္ဒပဉှာ', l3: 'Diploma Level (3)' };
 const PETALS = [['M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z','.65',58],['M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z','.65',-58],['M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z','.85',34],['M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z','.85',-34]];
