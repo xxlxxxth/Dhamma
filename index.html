@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261206193319-->
+<!--build:20261206193943-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -136,6 +136,10 @@ button:disabled{cursor:default}
 .mfg{position:absolute;font-size:2rem;transition:left 1.2s ease,top 1.2s ease,opacity .5s;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 @media (prefers-reduced-motion:reduce){.mfg{transition:none}.mcol.shk{animation:none}}
 .vmi{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;font-size:.62rem;line-height:1.15;font-weight:600}.vmi i{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#dcdad3;color:#2c2c2a;font-style:normal;font-size:1rem;margin-bottom:2px}
+.pstpic{position:relative;height:118px;margin:4px auto 14px;max-width:240px;background:var(--card);border-radius:14px}
+.pst{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#3a3a3c;color:#fff;font-family:-apple-system,system-ui,sans-serif;font-size:.9rem;padding:6px 14px;border-radius:9px;outline:3px solid #e0703e;outline-offset:3px}
+.pstar{position:absolute;left:50%;top:44px;transform:translateX(-50%);color:#e0703e;font-size:1.2rem}
+.pstbtn{position:absolute;left:14px;right:14px;bottom:10px;background:var(--acc);color:var(--onacc);border-radius:10px;padding:6px;text-align:center;font-size:.85rem;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -1754,7 +1758,49 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, true);
   function clipAskHTML() {
     if (!DEV.ios || !IS_SA || store.get("clip_ask", false) || hasProg() || !(navigator.clipboard && navigator.clipboard.readText)) return "";
-    return '<div class="card" id="clipask" style="border-color:var(--acc)"><b>🪷 Safari မှာ လေ့လာခဲ့တာတွေ ရှိပါသလား</b>\n  <button class="btn" id="clipyes" style="margin-top:10px">📥 Safari က လေ့လာခဲ့တာတွေ ဆက်ယူမည်</button>\n  <button class="btn alt" id="clipno">မရှိပါ — အသစ်က စမည်</button>\n  <p class="note" id="clipmsg" style="margin:8px 0 0">နှိပ်ပြီးရင် "Paste" ပေါ်လာပါမယ်။ အဲဒါကို နှိပ်ပေးပါ။</p></div>';
+    return '<div class="card" id="clipask" style="border-color:var(--acc)"><b>🪷 Safari မှာ လေ့လာခဲ့တာတွေ ရှိပါသလား</b>\n  <button class="btn" id="clipyes" style="margin-top:10px">📥 Safari က လေ့လာခဲ့တာတွေ ဆက်ယူမည်</button>\n  <button class="btn alt" id="clipno">မရှိပါ — အသစ်က စမည်</button>\n</div>';
+  }
+  async function clipImport(txt) {
+    if (!txt || txt.indexOf(CLIP_TAG) !== 0) return false;
+    const P = await unpackState(txt.slice(CLIP_TAG.length));
+    Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
+    Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
+    store.set("clip_ask", true);
+    try {
+      navigator.clipboard.writeText("");
+    } catch (e) {
+    }
+    return true;
+  }
+  function clipBox() {
+    const ov = document.createElement("div");
+    ov.className = "ov";
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📥 လေ့လာခဲ့တာတွေ ဆက်ယူရန်</h2>\n  <p>အောက်က ခလုတ်ကို နှိပ်ရင် ခလုတ်ရဲ့ အပေါ်မှာ ဒီလို <b style="display:inline">"Paste"</b> အကွက်လေး ပေါ်လာပါမယ်။ <b style="display:inline">အဲဒါကို နှိပ်ပါ။</b></p>\n  <div class="pstpic"><span class="pst">Paste</span><span class="pstbtn">📥 ယူမည်</span></div>\n  <button class="btn pulse" id="cbGo">📥 ယူမည်</button>\n  <p class="or" style="margin-top:14px">"Paste" မပေါ်ရင် —</p>\n  <p style="margin:0 0 6px">ဒီအကွက်ကို <b style="display:inline">ဖိထားပါ</b>။ ပေါ်လာတဲ့ <b style="display:inline">"Paste"</b> ကို နှိပ်ပါ။</p>\n  <textarea id="cbTa" rows="2" style="width:100%;font:inherit;font-size:1rem;border:2px dashed var(--acc);border-radius:12px;padding:12px;background:var(--card);color:inherit" placeholder="ဒီနေရာကို ဖိထားပါ"></textarea>\n  <p class="note" id="cbMsg" style="margin:6px 0 0"></p>\n  <button class="btn alt" id="cbX">ပိတ်မည်</button></div>';
+    document.body.appendChild(ov);
+    const msg = ov.querySelector("#cbMsg"), done = async (txt) => {
+      let ok = false;
+      try {
+        ok = await clipImport(txt);
+      } catch (e) {
+      }
+      if (ok) {
+        ov.remove();
+        home();
+      } else msg.textContent = 'မတွေ့ပါ။ Safari မှာ "ဖုန်းမှာ App လို ထည့်မည်" ကို တစ်ခါ ပြန်နှိပ်ပြီးမှ ဒီမှာ ပြန်စမ်းပါ။';
+    };
+    ov.querySelector("#cbGo").onclick = () => {
+      try {
+        navigator.clipboard.readText().then(done).catch(() => {
+          msg.textContent = 'အောက်က အကွက်ကို ဖိထားပြီး "Paste" ကို နှိပ်ကြည့်ပါ။';
+        });
+      } catch (e) {
+      }
+    };
+    const ta = ov.querySelector("#cbTa");
+    ta.addEventListener("input", () => {
+      if (ta.value.trim()) done(ta.value.trim());
+    });
+    ov.querySelector("#cbX").onclick = () => ov.remove();
   }
   function bindClipAsk() {
     const y = document.getElementById("clipyes");
@@ -1763,29 +1809,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       store.set("clip_ask", true);
       document.getElementById("clipask").remove();
     };
-    y.onclick = () => navigator.clipboard.readText().then(async (txt) => {
-      const msg = document.getElementById("clipmsg");
-      if (!txt || txt.indexOf(CLIP_TAG) !== 0) {
-        msg.textContent = 'မတွေ့ပါ။ Safari မှာ "ဖုန်းမှာ App လို ထည့်မည်" ကို တစ်ခါ ပြန်နှိပ်ပြီးမှ ဒီမှာ ပြန်စမ်းပါ။';
-        return;
-      }
-      try {
-        const P = await unpackState(txt.slice(CLIP_TAG.length));
-        Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
-        Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
-      } catch (e) {
-        msg.textContent = "ယူလို့ မရပါ။ နောက်တစ်ခါ ပြန်စမ်းပါ။";
-        return;
-      }
-      store.set("clip_ask", true);
-      try {
-        navigator.clipboard.writeText("");
-      } catch (e) {
-      }
-      home();
-    }).catch(() => {
-      document.getElementById("clipmsg").textContent = '"Paste" ကို နှိပ်မှ ယူလို့ ရပါတယ်။ ထပ်စမ်းပါ။';
-    });
+    y.onclick = clipBox;
   }
   function bindAskCd() {
     const y = document.getElementById("cdy");
@@ -2292,7 +2316,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261206193319";
+  const BUILD = "20261206193943";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
