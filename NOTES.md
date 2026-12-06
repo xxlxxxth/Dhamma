@@ -184,4 +184,3 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Backward revision plan: one chapter per day from last to first, ending the day before the exam. Only once a level has ALL chapters (user: not yet).
 - First-syllable list recall (e.g. မော·ဓေါ·ဒု…) for the book's numbered lists — book-only content.
 - Pali spelling: build the word from its own syllable tiles (no invented misspellings).
-- Optional line inviting a family member to quiz them using the past-paper reveal screen.
