@@ -62,10 +62,10 @@ html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulatio
 .hero .sub{color:var(--acc);font-size:.9rem;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:-webkit-sticky;position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;border-bottom:1px solid transparent;transition:border-color .35s}
 .top.tsh{border-bottom-color:var(--line)}
-.top.cmp{flex-wrap:nowrap}
-.top.cmp #topl{flex:none}
-.top.cmp #topl svg{display:none}
-.top.cmp .back{white-space:nowrap;padding:6px 14px;min-height:48px}
+.top.cmp,.top.tight{flex-wrap:nowrap}
+.top.cmp #topl,.top.tight #topl{flex:none}
+.top.cmp #topl svg,.top.tight #topl svg{display:none}
+.top.cmp .back,.top.tight .back{white-space:nowrap;padding:6px 14px;min-height:48px}
 .back.ico .lbl{display:none}
 .back .lbl{transition:opacity .3s}
 .brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
@@ -451,7 +451,10 @@ let st = {};
 const backBtn = (label, fn) => { requestAnimationFrame(fitTop); topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg class="tlogo" width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk" aria-label="${label}">‹<span class="lbl"> ${label}</span></button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
 // small lotus beside the back button: hide it when the top bar would otherwise wrap onto two rows (big text sizes)
-function fitTop(){ const tp = document.querySelector('.top'), lg = topl.querySelector('.tlogo'); if (!tp || !lg) return; lg.style.display = ''; const kids = [...tp.children].filter(x => x.offsetParent); if (kids.length > 1 && kids.some(x => x.offsetTop > kids[0].offsetTop + 10)) lg.style.display = 'none'; }
+function fitTop(){ const tp = document.querySelector('.top'); if (!tp) return; tp.classList.remove('tight'); const lg = topl.querySelector('.tlogo'); if (lg) lg.style.display = '';
+  const wraps = () => { const kids = [...tp.children].filter(x => x.offsetParent); return kids.length > 1 && kids.some(x => x.offsetTop > kids[0].offsetTop + 10); };
+  if (lg && wraps()) lg.style.display = 'none';
+  if (topl.querySelector('#bk') && wraps()) { tp.classList.add('tight'); const bk = topl.querySelector('#bk'); if (bk && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add('ico'); } }
 addEventListener('resize', () => requestAnimationFrame(fitTop));
 const WIS = [["\"န ဟိ သတိ ဝိရဟိတာ ပညာ နာမ အတ္ထိ\" သတိမပါတဲ့ ပညာဆိုတာ မရှိဘူးတဲ့။ သတိရှိမှ ပညာဆိုတာဖြစ်တယ်။", "", "ba", 126], ["လူတွေရဲ့သန္တာန်မှာ ကုသိုလ်တရားတွေကို ဝီရိယနဲ့ ထောက်ပံ့ပေးထားမယ်ဆိုရင် ကုသိုလ်တရားတွေဟာ လျော့မသွားနိုင်ပါဘူး။", "အရှင်နာဂသေန", "ba", 115], ["သမာဟိတော ယထာဘူတံ ဇာနာတိ ပဿတိ - သမာဓိရှိတဲ့ပုဂ္ဂိုလ်ဟာ အမှန်အကန်ကို နားလည်၏။", "မြတ်စွာဘုရား", "ba", 134], ["စိတ်ကိုစုစည်းလို့မရရင် စိတ်ရဲ့စွမ်းအားတွေဟာလည်း လျော့ကျသွားတယ်။", "", "ba", 135], ["ပညာ မဟာရာဇ ဥပ္ပဇ္ဇမာနာ အဝိဇ္ဇန္ဓကာရံ ဝိဓမေတိ - လူတွေရဲ့အသိစိတ်ထဲမှာ အသိပညာဆိုတာ ဖြစ်လာပြီဆိုရင် မသိဘူးဆိုတဲ့ အမှောင်ဟာ ပျောက်သွားတယ်။", "အရှင်နာဂသေန", "ba", 137], ["ရုပ်ခန္ဓာကိုယ် နာချင်နာပါစေ၊ စိတ်မနာပါစေနဲ့။", "မြတ်စွာဘုရား", "ba", 183], ["မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့အတွက် ဖြစ်တယ်။", "", "ba", 293], ["အဲဒီတော့ လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့သက်ဆိုင်တယ်။", "", "ba", 304], ["သီလပရိဓောတာ ပညာ – ပညာကို သီလနဲ့ ဆေးကြောရတယ်၊ ပညာပရိဓောတံ သီလံ – သီလကို ပညာနဲ့ဆေးကြောရတယ်။", "", "l3", 3], ["ဘယ်လိုစကားမျိုး ပြောရတုန်းဆိုလို့ရှိရင် ယာ သာ ဝါစာ နေလာ – ကိုယ်ပြောလိုက်တဲ့ စကားတစ်ခုဟာ အပြစ်ကင်းရမယ်။", "", "l3", 5], ["အတ္တာ ဟိ အတ္တနော နာထော – မိမိသည်သာလျှင် မိမိရဲ့ကိုးကွယ်ရာဖြစ်သည်", "ဗုဒ္ဓမြတ်စွာ", "l3", 36], ["အကာလိကော – ဆိုင်းစရာ မလိုဘူး၊ အခုကျင့် အခုသိတယ်", "", "l3", 40], ["ဗြာဟ္မဏပဲဖြစ်ဖြစ်၊ ခတ္တိယပဲဖြစ်ဖြစ်၊ ဝေဿပဲဖြစ်ဖြစ်၊ သုဒ္ဒပဲဖြစ်ဖြစ် ကောင်းတာလုပ်ရင် ကောင်းတယ်။ မကောင်းတာလုပ်ရင် မကောင်းဘူး။ ကုသိုလ်လုပ်ရင် လူတော်လူကောင်း၊ အကုသိုလ်လုပ်ရင် လူဆိုးလူမိုက်", "", "l3", 46], ["အတိတ္တော လောကော – လောကသားတွေဟာ ဘယ်တော့မှ တင်းတိမ်သွားတာမရှိဘူး", "ဗုဒ္ဓမြတ်စွာ", "l3", 68], ["အမှတ်တမဲ့ မနေရဘူးတဲ့။ အပ္ပမာဒ ဆိုတဲ့ သတိတရားနဲ့ ထာဝရသတိ ရှိနေမယ်၊ သတိကပ်နေမယ်ဆိုလို့ရှိရင် ဘယ်နေရာမှာပဲဖြစ်ဖြစ် ဝိပဿနာအာရုံတွေက ပေါ်နေတာတဲ့။", "", "l3", 200]];
 const WISSRC = { ba: 'B.A Part (1) · မိလိန္ဒပဉှာ', l3: 'Diploma Level (3)' };
@@ -541,7 +544,7 @@ function scrollCues(){
   up.className = (list && y > window.innerHeight * 0.6) ? 'on' : '';
   const tp = document.querySelector('.top'); if (tp) tp.classList.toggle('tsh', y > 4);
   const bk = document.getElementById('bk');
-  if (tp) { const was = tp.classList.contains('cmp'), cmp = !!bk && (was ? y > 8 : y > 80); if (tp.classList.contains('cmp') !== cmp) { tp.classList.toggle('cmp', cmp); if (bk) bk.classList.remove('ico'); }
+  if (tp) { const was = tp.classList.contains('cmp'), cmp = !!bk && (was ? y > 8 : y > 80); if (tp.classList.contains('cmp') !== cmp) { tp.classList.toggle('cmp', cmp); if (bk) bk.classList.remove('ico'); if (!cmp) requestAnimationFrame(fitTop); }
     if (cmp && !bk.classList.contains('ico') && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add('ico'); }
   const br = document.getElementById('brand'), hero = app.querySelector('.hero');
   if (br) { const tb = tp ? tp.getBoundingClientRect().bottom : 60; br.classList.toggle('on', !!hero && hero.getBoundingClientRect().bottom < tb + 10); }
