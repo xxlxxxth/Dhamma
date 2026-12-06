@@ -673,7 +673,13 @@ function show(){
 }
 
 // why a wrong choice is wrong (from the book), shown when it is picked
-const showFb = el => { try { el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest'}); } catch(e) { el.scrollIntoView(false); } };
+// bring feedback into view: if it is taller than the screen, show its START (just under the sticky top bar), never its end
+const showFb = el => { try {
+  const sm = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+  const bar = document.querySelector('.top'), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 10, r = el.getBoundingClientRect();
+  if (r.height > innerHeight - off - 20 || r.top < off) scrollTo({ top: scrollY + r.top - off, behavior: sm });
+  else if (r.bottom > innerHeight - 20) scrollTo({ top: scrollY + r.bottom - innerHeight + 30, behavior: sm });
+} catch(e) { try { el.scrollIntoView(true); } catch(_) {} } };
 const hintFor = (Q, oi) => (Q.wh && Q.wh[oi]) ? `<strong>✗ ဒီအဖြေ ဘာကြောင့် မှားလဲ</strong>${esc(Q.wh[oi])}<br><br>` : '';
 const wrongList = (Q, tried) => { const xs = (tried||[]).filter(oi => Q.w && Q.w[oi]); return xs.length ? `<div class="msg no wl"><strong>✗ ရွေးခဲ့တဲ့ အဖြေမှား${xs.length>1?'တွေ':''} ဘာကြောင့် မှားလဲ</strong>${xs.map(oi => `<div class="wli"><b>${esc(Q.o[oi])}</b>${esc(Q.w[oi])}</div>`).join('')}</div>` : ''; };
 function pick(oi, btn){
@@ -698,7 +704,7 @@ function pick(oi, btn){
   document.getElementById('rp').onclick = () => report({ level: DATA[st.li].level, where: cur().C.title, q: Q.p, pg: Q.pg, ans: Q.o[Q.a] });
   const nx = document.getElementById('nx');
   nx.onclick = () => { if (last) result(); else { st.pos++; show(); } };
-  nx.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+  showFb(fb);
 }
 
 function result(){
@@ -1004,7 +1010,6 @@ function help(kind){
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>help(b.dataset.d));
   document.getElementById('hb').onclick = home;
   scrollTo(0,0);
-  guideSnapshot();
   if (DEV.inApp && DEV.ios) packState('help').then(t => { const a = document.getElementById('tosaf'); if (a) a.href = 'x-safari-' + SITE() + '#p=' + t; }).catch(() => {});
 }
 
@@ -1164,7 +1169,7 @@ const qkey = (C, qi) => C.id + '.' + qi;
 function seenGet(){
   let s = store.get('seen', null);
   if (!s) { s = { c: {}, x: {}, q: {} };   // first visit: everything counts as already seen, so no badges
-    DATA.forEach(L => { L.chapters.forEach(C => { s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); }); (L.exams||[]).forEach(X => s.x[X.id] = X.v); });
+    DATA.forEach(L => { L.chapters.forEach(C => { s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); }); (L.exams||[]).forEach(X => s.x[X.id] = X.v); });
     store.set('seen', s); }
   return s;
 }
@@ -1174,7 +1179,7 @@ function chState(L, C){
   if (!(C.id in s.c)) return 'new';
   if (s.c[C.id] === C.v) return '';
   if (studied(L, C)) return 'fix';
-  s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); store.set('seen', s); return '';   // never studied: nothing to correct
+  s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); return '';   // never studied: nothing to correct
 }
 function exState(X){
   const s = seenGet();
@@ -1183,10 +1188,10 @@ function exState(X){
   if (X.qs.some((_,i) => store.get('exm_'+X.id+'_'+i, null))) return 'fix';
   s.x[X.id] = X.v; store.set('seen', s); return '';
 }
-function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.v; if (wasNew) C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.h); store.set('seen', s); }
+function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.v; if (wasNew) C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); }
 function exSeen(X){ const s = seenGet(); s.x[X.id] = X.v; store.set('seen', s); }
-function qState(C, qi){ const s = seenGet(), h = s.q[qkey(C, qi)]; return h === undefined ? ((C.id in s.c) ? 'new' : '') : (h === C.qs[qi].h ? '' : 'fix'); }
-function qSeen(C, qi){ const s = seenGet(); s.q[qkey(C, qi)] = C.qs[qi].h; store.set('seen', s); }
+function qState(C, qi){ const s = seenGet(), h = s.q[qkey(C, qi)]; return h === undefined ? ((C.id in s.c) ? 'new' : '') : (h === C.qs[qi].hs ? '' : 'fix'); }
+function qSeen(C, qi){ const s = seenGet(); s.q[qkey(C, qi)] = C.qs[qi].hs; store.set('seen', s); }
 const uBadge = st => st === 'fix' ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : '';
 const levelUpd = L => L.chapters.filter(C => chState(L, C)).length + (L.exams||[]).filter(X => exState(X)).length;
 function srsRecord(L, C, qi, firstTry){
@@ -1375,19 +1380,22 @@ const VIBER_IC = '<svg viewBox="0 0 24 24" width="1.5em" height="1.5em" aria-hid
 const MOBILE = DEV.android || DEV.ios;
 // open a share link in Messenger / Viber; if the app didn't open, say so and offer the phone's own share list
 function openApp(href, name, doShare){
-  let gone = false; const seen = () => { if (document.hidden) gone = true; };
+  // if the app opens, the page goes into the background: then never show the "app didn't open" box (and remove it if it already showed)
+  let gone = false, ov = null;
+  const seen = () => { if (document.hidden) { gone = true; if (ov) { ov.remove(); ov = null; } } };
   document.addEventListener('visibilitychange', seen);
   setTimeout(() => {
-    document.removeEventListener('visibilitychange', seen);
-    if (gone || document.hidden) return;
-    const ov = document.createElement('div'); ov.className = 'ov';
+    if (gone || document.hidden) { document.removeEventListener('visibilitychange', seen); return; }
+    ov = document.createElement('div'); ov.className = 'ov';
     ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><p>${name} မပွင့်လာရင် ဒီဖုန်းမှာ ${name} မရှိသေးတာ ဖြစ်နိုင်ပါတယ်။</p>
     <button class="btn" id="oaS">📤 အခြား app နဲ့ ပို့မည်</button><button class="btn alt" id="oaX">ပိတ်မည်</button></div>`;
-    ov.querySelector('#oaS').onclick = () => { ov.remove(); doShare(); };
-    ov.querySelector('#oaX').onclick = () => ov.remove();
-    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+    const close = () => { if (ov) { ov.remove(); ov = null; } document.removeEventListener('visibilitychange', seen); };
+    ov.querySelector('#oaS').onclick = () => { close(); doShare(); };
+    ov.querySelector('#oaX').onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
     document.body.appendChild(ov);
-  }, fbInApp() ? 9000 : 2500);
+    setTimeout(close, 6000);   // only a few seconds: people who have the app never need it
+  }, fbInApp() ? 9000 : 3500);
   location.href = href;
 }
 function shareFlow(doShare, url, text){

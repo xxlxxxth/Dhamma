@@ -16,8 +16,8 @@ _h = lambda x, n: hashlib.sha1(_norm(x).encode('utf-8')).hexdigest()[:n]
 for L in data:
     for c in L['chapters']:
         for q in c['qs']:
-            q['h'] = _h([q.get('p'), q.get('o'), q.get('a'), q.get('e')], 6)
-        c['v'] = _h([[q['h'] for q in c['qs']], c.get('lessons')], 8)
+            q['hs'] = _h([q.get('p'), q.get('o'), q.get('a'), q.get('e')], 6)
+        c['v'] = _h([[q['hs'] for q in c['qs']], c.get('lessons')], 8)
     for x in L.get('exams', []):
         x['v'] = _h(x.get('qs'), 8)
 import time
