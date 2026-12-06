@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261206193943-->
+<!--build:20261206194918-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1192,6 +1192,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   } catch (e) {
   }
   const PICS = {
+    iosHomeSafari: () => '<div class="ph" style="background:#e8e6f0">'.concat('<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:18px 10px">'.concat(Array.from({ length: 16 }, (_, i) => i === 9 ? '<span style="display:flex;flex-direction:column;align-items:center;font-size:8px;color:#5f5e5a;gap:2px"><span data-r="1" style="width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center;font-size:18px">🧭</span>Safari</span>' : '<span style="width:26px;height:26px;border-radius:7px;background:#dcdad3;margin:auto"></span>').join(""), "</div>")).concat(ring("top:0;left:0;width:10px;height:10px", 1, "top:0;left:0"), "</div>"),
+    iosSwipeUp: () => '<div class="ph">'.concat(lines(5, 16), '<div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:34px;color:#d85a30;line-height:1">↑</div><div data-r="1" style="position:absolute;left:45px;right:45px;bottom:10px;height:6px;border-radius:3px;background:#2c2c2a"></div>').concat(ring("top:0;left:0;width:10px;height:10px", 1, "top:0;left:0"), "</div>"),
+    appInstBtn: () => '<div class="ph" style="background:#1b1512">'.concat(lines(3, 16), '<div data-r="1" style="margin:14px 10px 0;background:#e0b862;color:#2b1d08;border-radius:10px;padding:8px 4px;text-align:center;font-size:10px;font-weight:700">📲 ဖုန်းမှာ App လို ထည့်မည်</div>').concat(ring("top:0;left:0;width:10px;height:10px", 1, "top:0;left:0"), "</div>"),
+    iosHomeLotus: () => '<div class="ph" style="background:#e8e6f0">'.concat('<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:18px 10px">'.concat(Array.from({ length: 16 }, (_, i) => i === 6 ? '<img data-r="1" src="icon-192.png" alt="" style="width:26px;height:26px;border-radius:7px;margin:auto;display:block">' : '<span style="width:26px;height:26px;border-radius:7px;background:#dcdad3;margin:auto"></span>').join(""), "</div>")).concat(ring("top:0;left:0;width:10px;height:10px", 1, "top:0;left:0"), "</div>"),
+    iosAllowPaste: () => '<div class="ph" style="background:#1b1512"><div style="position:absolute;left:8px;right:8px;top:70px;background:#2c2c2e;color:#fff;border-radius:16px;padding:12px 10px;font-family:-apple-system,system-ui,sans-serif"><div style="font-size:11px;font-weight:600;line-height:1.35">“Safari” would like to paste from “Safari”</div><div style="font-size:9px;color:#a8a6a1;margin:6px 0 10px">Do you want to allow this?</div><div style="background:#3b8ef0;border-radius:14px;padding:6px;text-align:center;font-size:10px;margin-bottom:6px">Don’t Allow Paste</div><div data-r="1" style="background:#3a3a3c;border-radius:14px;padding:6px;text-align:center;font-size:10px">Allow Paste</div></div>'.concat(ring("top:0;left:0;width:10px;height:10px", 1, "top:0;left:0"), "</div>"),
     bannerChrome: () => '<div class="ph">'.concat(lines(5, 16), '<div class="bn">Chrome ဖြင့် ဖွင့်ပါ<i data-r="1">Chrome ဖြင့် ဖွင့်မည်</i></div>').concat(ring("bottom:10px;left:10px;right:10px;height:28px", 1, "bottom:80px;right:10px"), "</div>"),
     msgrMenu: () => '<div class="ph"><div class="tb"><span>✕</span><span></span><span style="font-size:17px" data-r="1">⋮</span></div>'.concat(lines(4), '<div class="menu" style="top:28px;right:6px;width:122px"><div>Refresh</div><div>Copy link</div><div class="hi" data-r="2">Open in Chrome</div></div>').concat(ring("top:2px;right:2px;width:30px;height:28px", 1, "top:4px;right:36px")).concat(ring("top:87px;right:4px;width:126px;height:34px", 2, "top:124px;right:52px"), "</div>"),
     viberMenu: () => '<div class="ph"><div class="tb"><span>‹</span><span></span><span style="font-size:17px" data-r="1">⋮</span></div>'.concat(lines(4), '<div class="menu" style="top:28px;right:6px;width:122px"><div>Share</div><div>Copy link</div><div class="hi" data-r="2">Open in browser</div></div>').concat(ring("top:2px;right:2px;width:30px;height:28px", 1, "top:4px;right:36px")).concat(ring("top:87px;right:4px;width:126px;height:34px", 2, "top:124px;right:52px"), "</div>"),
@@ -1775,32 +1780,36 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function clipBox() {
     const ov = document.createElement("div");
     ov.className = "ov";
-    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">📥 လေ့လာခဲ့တာတွေ ဆက်ယူရန်</h2>\n  <p>အောက်က ခလုတ်ကို နှိပ်ရင် ခလုတ်ရဲ့ အပေါ်မှာ ဒီလို <b style="display:inline">"Paste"</b> အကွက်လေး ပေါ်လာပါမယ်။ <b style="display:inline">အဲဒါကို နှိပ်ပါ။</b></p>\n  <div class="pstpic"><span class="pst">Paste</span><span class="pstbtn">📥 ယူမည်</span></div>\n  <button class="btn pulse" id="cbGo">📥 ယူမည်</button>\n  <p class="or" style="margin-top:14px">"Paste" မပေါ်ရင် —</p>\n  <p style="margin:0 0 6px">ဒီအကွက်ကို <b style="display:inline">ဖိထားပါ</b>။ ပေါ်လာတဲ့ <b style="display:inline">"Paste"</b> ကို နှိပ်ပါ။</p>\n  <textarea id="cbTa" rows="2" style="width:100%;font:inherit;font-size:1rem;border:2px dashed var(--acc);border-radius:12px;padding:12px;background:var(--card);color:inherit" placeholder="ဒီနေရာကို ဖိထားပါ"></textarea>\n  <p class="note" id="cbMsg" style="margin:6px 0 0"></p>\n  <button class="btn alt" id="cbX">ပိတ်မည်</button></div>';
     document.body.appendChild(ov);
-    const msg = ov.querySelector("#cbMsg"), done = async (txt) => {
-      let ok = false;
-      try {
-        ok = await clipImport(txt);
-      } catch (e) {
-      }
-      if (ok) {
-        ov.remove();
-        home();
-      } else msg.textContent = 'မတွေ့ပါ။ Safari မှာ "ဖုန်းမှာ App လို ထည့်မည်" ကို တစ်ခါ ပြန်နှိပ်ပြီးမှ ဒီမှာ ပြန်စမ်းပါ။';
+    const ask = () => {
+      ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true"><h2 style="margin-top:0">📥 လေ့လာခဲ့တာတွေ ဆက်ယူရန်</h2>\n    '.concat(step("iosAllowPaste", "အဆင့် (၁)", 'အောက်က <b style="display:inline">"ယူမည်"</b> ကို နှိပ်ပါ။ ပြီးရင် iPhone က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"Allow Paste"</b> ကို နှိပ်ပါ။ (အပြာရောင် ခလုတ် <b style="display:inline">မဟုတ်ပါ</b>)'), '\n    <button class="btn pulse" id="cbGo">📥 ယူမည်</button><button class="btn alt" id="cbX">ပိတ်မည်</button></div>');
+      ov.querySelector(".dlg").scrollTop = 0;
+      ov.querySelector("#cbX").onclick = () => ov.remove();
+      ov.querySelector("#cbGo").onclick = () => {
+        try {
+          navigator.clipboard.readText().then(async (txt) => {
+            let ok = false;
+            try {
+              ok = await clipImport(txt);
+            } catch (e) {
+            }
+            if (ok) {
+              ov.remove();
+              home();
+            } else loop();
+          }).catch(loop);
+        } catch (e) {
+          loop();
+        }
+      };
     };
-    ov.querySelector("#cbGo").onclick = () => {
-      try {
-        navigator.clipboard.readText().then(done).catch(() => {
-          msg.textContent = 'အောက်က အကွက်ကို ဖိထားပြီး "Paste" ကို နှိပ်ကြည့်ပါ။';
-        });
-      } catch (e) {
-      }
+    const loop = () => {
+      ov.innerHTML = '<div class="dlg guide" role="dialog" aria-modal="true"><h2 style="margin-top:0">ယူလို့ မရသေးပါ — ဒီလို လုပ်ပေးပါ</h2>\n    '.concat(step("iosSwipeUp", "အဆင့် (၁)", 'ဒီ App ကနေ ထွက်ပါ — ဖုန်းအောက်ခြေက မျဉ်းလေးကနေ <b style="display:inline">အပေါ်ကို ပွတ်တင်ပါ</b>။ (Home ခလုတ် ရှိတဲ့ ဖုန်းဆိုရင် အဲဒီခလုတ်ကို နှိပ်ပါ)'), "\n    ").concat(step("iosHomeSafari", "အဆင့် (၂)", 'Home screen မှာ <b style="display:inline">Safari</b> ကို ဖွင့်ပါ။ ဒီ App ကို Safari ထဲမှာ ပြန်တွေ့ပါမယ်။'), "\n    ").concat(step("appInstBtn", "အဆင့် (၃)", 'Safari ထဲက ပင်မစာမျက်နှာမှာ <b style="display:inline">"ဖုန်းမှာ App လို ထည့်မည်"</b> ကို တစ်ချက် နှိပ်ပါ။ (ထပ် ထည့်စရာ မလိုပါ — နှိပ်ရုံပါပဲ)'), "\n    ").concat(step("iosSwipeUp", "အဆင့် (၄)", 'Safari ကနေ ထွက်ပါ — အောက်ခြေကနေ <b style="display:inline">အပေါ်ကို ပွတ်တင်ပါ</b>။'), "\n    ").concat(step("iosHomeLotus", "အဆင့် (၅)", 'Home screen က <b style="display:inline">ကြာပန်း icon</b> ကို နှိပ်ပြီး ဒီ App ကို ပြန်ဖွင့်ပါ။'), "\n    ").concat(step("iosAllowPaste", "အဆင့် (၆)", '<b style="display:inline">"Safari က လေ့လာခဲ့တာတွေ ဆက်ယူမည်"</b> → <b style="display:inline">"ယူမည်"</b> ကို နှိပ်ပြီး <b style="display:inline">"Allow Paste"</b> ကို နှိပ်ပါ။'), '\n    <button class="btn" id="cbAgain">📥 အခု ထပ်စမ်းမည်</button><button class="btn alt" id="cbX">ပိတ်မည်</button></div>');
+      ov.querySelector(".dlg").scrollTop = 0;
+      ov.querySelector("#cbX").onclick = () => ov.remove();
+      ov.querySelector("#cbAgain").onclick = ask;
     };
-    const ta = ov.querySelector("#cbTa");
-    ta.addEventListener("input", () => {
-      if (ta.value.trim()) done(ta.value.trim());
-    });
-    ov.querySelector("#cbX").onclick = () => ov.remove();
+    ask();
   }
   function bindClipAsk() {
     const y = document.getElementById("clipyes");
@@ -2316,7 +2325,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261206193943";
+  const BUILD = "20261206194918";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
