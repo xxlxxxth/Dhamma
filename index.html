@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261206191541-->
+<!--build:20261206193319-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -135,6 +135,7 @@ button:disabled{cursor:default}
 .mguide .btn{margin:auto 0 0}
 .mfg{position:absolute;font-size:2rem;transition:left 1.2s ease,top 1.2s ease,opacity .5s;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 @media (prefers-reduced-motion:reduce){.mfg{transition:none}.mcol.shk{animation:none}}
+.vmi{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;font-size:.62rem;line-height:1.15;font-weight:600}.vmi i{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#dcdad3;color:#2c2c2a;font-style:normal;font-size:1rem;margin-bottom:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -709,13 +710,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const r = store.get("resume", null);
     const resL = r && DATA.find((x) => x.id === r.l), resC = resL && resL.chapters.find((x) => x.id === r.c);
     const showRes = !!(resC && resC.lessons && resC.lessons[r.i]);
-    app.innerHTML = '<div class="hero">'.concat(lotusBtnHTML(), '<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div>').concat(lotusHintHTML(), '<div class="wis" id="wis" role="status"></div></div>\n  ').concat(plan ? plan.done ? '<button class="card ok" id="hdly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>'.concat(esc(DATA[li0].level), " · ဆက်လုပ်ချင်ရင် နှိပ်ပါ</span></button>") : '<button class="btn hdly" id="hdly">'.concat(hic("sun", 24), "<span>ယနေ့ လေ့ကျင့်ခန်း စမည်<small>").concat(esc(DATA[li0].level), " · မေးခွန်း ").concat(my(plan.items.length), " ပုဒ်</small></span></button>") : "", "\n  ").concat(showRes ? '<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>'.concat(esc(resL.level), " · ").concat(esc(resC.title), " · သင်ခန်းစာ ").concat(my(r.i + 1), " — ").concat(esc(resC.lessons[r.i].t), "</span></button>") : "", "\n  ").concat(askCdHTML()).concat(cdRowHTML(), '\n  <div class="lvpanel"><div class="hsec">လေ့လာလိုသည့် အတန်းရွေးပါ</div>\n  <div class="tiles">').concat(DATA.map((l, i) => {
+    app.innerHTML = '<div class="hero">'.concat(lotusBtnHTML(), '<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div>').concat(lotusHintHTML(), '<div class="wis" id="wis" role="status"></div></div>\n  ').concat(plan ? plan.done ? '<button class="card ok" id="hdly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>'.concat(esc(DATA[li0].level), " · ဆက်လုပ်ချင်ရင် နှိပ်ပါ</span></button>") : '<button class="btn hdly" id="hdly">'.concat(hic("sun", 24), "<span>ယနေ့ လေ့ကျင့်ခန်း စမည်<small>").concat(esc(DATA[li0].level), " · မေးခွန်း ").concat(my(plan.items.length), " ပုဒ်</small></span></button>") : "", "\n  ").concat(showRes ? '<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>'.concat(esc(resL.level), " · ").concat(esc(resC.title), " · သင်ခန်းစာ ").concat(my(r.i + 1), " — ").concat(esc(resC.lessons[r.i].t), "</span></button>") : "", "\n  ").concat(clipAskHTML()).concat(askCdHTML()).concat(cdRowHTML(), '\n  <div class="lvpanel"><div class="hsec">လေ့လာလိုသည့် အတန်းရွေးပါ</div>\n  <div class="tiles">').concat(DATA.map((l, i) => {
       const t = l.chapters.length, d = doneCh(l), n = l.chapters.reduce((s, c) => s + c.qs.length, 0);
       const u = levelUpd(l);
       return '<button class="tile" data-l="'.concat(i, '">').concat(u ? '<span class="udot">ပြင်ဆင်/အသစ် ' + my(u) + "</span>" : "").concat(hic("book", 30), "<b>").concat(esc(l.level), "</b><span>မေးခွန်း ").concat(my(n), ' ခု</span><span class="bar"><i style="width:').concat(Math.round(d * 100 / t), '%"></i></span><span>အခန်း ').concat(my(d), " / ").concat(my(t), " လေ့ကျင့်ပြီး</span></button>");
     }).join(""), '</div></div>\n  <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>\n  ').concat(weekHTML(), '\n  <button class="act" id="hlp">').concat(hic("phone"), '<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>\n  <button class="act" id="shapp">').concat(hic("share"), '<span><b>မိတ်ဆွေတွေထံ မျှဝေမည်</b><small>စာမေးပွဲ ဖြေမယ့် မိတ်ဆွေတွေကိုလည်း Messenger / Viber နဲ့ ပို့ပေးပါ။</small></span></button>\n  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>');
     app.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => level(+b.dataset.l));
     bindAskCd();
+    bindClipAsk();
     bindLotus();
     document.getElementById("shapp").onclick = () => shareFlow(shareApp);
     document.getElementById("hlp").onclick = () => {
@@ -847,8 +849,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     try {
       const sm = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
       const bar = document.querySelector(".top"), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 10, r = el.getBoundingClientRect();
-      if (r.height > innerHeight - off - 20 || r.top < off) scrollTo({ top: scrollY + r.top - off, behavior: sm });
-      else if (r.bottom > innerHeight - 20) scrollTo({ top: scrollY + r.bottom - innerHeight + 30, behavior: sm });
+      scrollTo({ top: scrollY + r.top - off, behavior: sm });
     } catch (e) {
       try {
         el.scrollIntoView(true);
@@ -1244,8 +1245,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">အောက်ခြေမှာ Share ခလုတ် ' + SHARE + " တန်းမြင်ရရင် (ဖုန်း setting အပေါ်မူတည်ပါတယ်) —</p>" + step("iosShare", "ဒါဆိုရင်", "အဲဒီ Share ခလုတ် " + SHARE + " ကို တန်းနှိပ်ပါ။");
     else if (isOld) h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။");
     else h += step("iosShare", N(), "အောက်ခြေက Share ခလုတ် " + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">ဒီခလုတ် မမြင်ရရင် (iPhone အသစ်) —</p>' + step("iosDots", "iPhone အသစ်", 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။");
-    if (isNew) h += step("iosMore", N(), 'အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။');
-    else if (!isOld) h += step("iosMore", N(), (pad ? "iPad" : "iPhone") + ' အသစ်တွေမှာ အပေါ်ဆုံးတန်းမှာ ဝိုင်းလေး ၄ ခု ပေါ်ပါတယ်။ ညာဘက်ဆုံးက <b style="display:inline">"View More" ⌄</b> ကို နှိပ်ပါ။') + '<p class="or">"View More" မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ —</p>';
+    if (isNew) h += step("iosMore", N(), '<span class="vmi"><i>⌄</i>View<br>More</span> <b style="display:inline">"View More"</b> ကို နှိပ်ပါ။');
+    else if (!isOld) h += step("iosMore", N(), (pad ? "iPad" : "iPhone") + ' အသစ်တွေမှာ <span class="vmi"><i>⌄</i>View<br>More</span> <b style="display:inline">"View More"</b> ကို နှိပ်ပါ။') + '<p class="or">"View More" မမြင်ရရင် ဒီအဆင့်ကို ကျော်ပါ —</p>';
     h += step("iosSheet", N(), 'စာရင်းကို <b style="display:inline">အောက်ကို ဆွဲချ</b>ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။');
     h += step("iosAdd", N(), (pad ? "" : "ညာဘက်အပေါ်က ") + '"Add" ကို နှိပ်ပါ။ Home screen မှာ ကြာပန်း icon ပေါ်လာပါမယ်။');
     return h;
@@ -1724,6 +1725,68 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (store.get("cd", null) !== null || !DATA.some((L) => L.examDate && daysLeft(L) >= 0)) return "";
     return '<div class="lcard hl" id="askcd"><b>စာမေးပွဲ ရောက်ဖို့ ကျန်တဲ့ ရက်ကို ပြပေးရမလား။</b><p class="note" style="text-align:start;margin:4px 0 8px">ပင်မစာမျက်နှာ အပေါ်က <span class="kb" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></span> ခလုတ်နဲ့ အချိန်မရွေး ဖွင့်/ပိတ် လုပ်လို့ရပါတယ်။</p><div class="row"><button class="btn" id="cdy">ပြပါ</button><button class="btn alt" id="cdn">မပြပါနဲ့</button></div></div>';
   }
+  const CLIP_TAG = "dhamma-study-progress:";
+  const hasProg = () => Object.keys(curMap()).some((k) => /^dq_(srs_|best_|les_)/.test(k));
+  let SNAP = "", _snapT;
+  function refreshSnap() {
+    if (!DEV.ios || DEV.inApp || IS_SA) return;
+    clearTimeout(_snapT);
+    _snapT = setTimeout(() => {
+      if (!hasProg()) {
+        SNAP = "";
+        return;
+      }
+      packState("home", false).then((t) => {
+        SNAP = t;
+      }).catch(() => {
+      });
+    }, 800);
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("#hlp, #ipics");
+    if (t && SNAP && navigator.clipboard) {
+      try {
+        navigator.clipboard.writeText(CLIP_TAG + SNAP).catch(() => {
+        });
+      } catch (_) {
+      }
+    }
+  }, true);
+  function clipAskHTML() {
+    if (!DEV.ios || !IS_SA || store.get("clip_ask", false) || hasProg() || !(navigator.clipboard && navigator.clipboard.readText)) return "";
+    return '<div class="card" id="clipask" style="border-color:var(--acc)"><b>🪷 Safari မှာ လေ့လာခဲ့တာတွေ ရှိပါသလား</b>\n  <button class="btn" id="clipyes" style="margin-top:10px">📥 Safari က လေ့လာခဲ့တာတွေ ဆက်ယူမည်</button>\n  <button class="btn alt" id="clipno">မရှိပါ — အသစ်က စမည်</button>\n  <p class="note" id="clipmsg" style="margin:8px 0 0">နှိပ်ပြီးရင် "Paste" ပေါ်လာပါမယ်။ အဲဒါကို နှိပ်ပေးပါ။</p></div>';
+  }
+  function bindClipAsk() {
+    const y = document.getElementById("clipyes");
+    if (!y) return;
+    document.getElementById("clipno").onclick = () => {
+      store.set("clip_ask", true);
+      document.getElementById("clipask").remove();
+    };
+    y.onclick = () => navigator.clipboard.readText().then(async (txt) => {
+      const msg = document.getElementById("clipmsg");
+      if (!txt || txt.indexOf(CLIP_TAG) !== 0) {
+        msg.textContent = 'မတွေ့ပါ။ Safari မှာ "ဖုန်းမှာ App လို ထည့်မည်" ကို တစ်ခါ ပြန်နှိပ်ပြီးမှ ဒီမှာ ပြန်စမ်းပါ။';
+        return;
+      }
+      try {
+        const P = await unpackState(txt.slice(CLIP_TAG.length));
+        Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
+        Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
+      } catch (e) {
+        msg.textContent = "ယူလို့ မရပါ။ နောက်တစ်ခါ ပြန်စမ်းပါ။";
+        return;
+      }
+      store.set("clip_ask", true);
+      try {
+        navigator.clipboard.writeText("");
+      } catch (e) {
+      }
+      home();
+    }).catch(() => {
+      document.getElementById("clipmsg").textContent = '"Paste" ကို နှိပ်မှ ယူလို့ ရပါတယ်။ ထပ်စမ်းပါ။';
+    });
+  }
   function bindAskCd() {
     const y = document.getElementById("cdy");
     if (!y) return;
@@ -1845,11 +1908,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     document.body.appendChild(ov);
   }
-  function leaveFb(name, go) {
-    const saf = name === "Safari", title = saf ? "Facebook" : "Leave Facebook?", btn = saf ? "Open" : "Open app";
+  function leaveFb(name, go, ios2) {
+    const saf = name === "Safari", title = saf ? "Facebook" : "Leave Facebook?", btn = ios2 ? "Open" : saf ? "Open" : "Open app";
     const ov = document.createElement("div");
     ov.className = "ov";
-    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">'.concat(name, ' ဖွင့်ခါနီး</h2>\n  <p>Facebook က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"').concat(btn, '"</b> ကို နှိပ်ပါ။</p>\n  <div style="position:relative;background:#2b2a28;color:#e8e6e1;border-radius:18px;padding:14px 14px 12px;margin:4px auto 16px;max-width:300px;text-align:left;font-family:-apple-system,system-ui,sans-serif">\n    <div style="font-weight:700;font-size:1rem">').concat(title, '</div>\n    <div style="font-size:.78rem;color:#a8a6a1;margin:4px 0 12px;line-height:1.35">This web page is trying to open an app outside of Facebook. Are you sure you want to open it?</div>\n    <div style="display:flex;gap:8px;font-size:.85rem;text-align:center"><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0">Cancel</div><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0;outline:3px solid #e0703e;outline-offset:2px">').concat(btn, '</div></div>\n  </div>\n  <button class="btn pulse" id="lfGo">ဆက်သွားမည် →</button><button class="btn alt" id="lfX">မလုပ်တော့ပါ</button></div>');
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h2 style="margin-top:0">'.concat(name, " ဖွင့်ခါနီး</h2>\n  <p>").concat(ios2 ? "iPhone" : "Facebook", ' က ဒီလို မေးပါလိမ့်မယ်။ <b style="display:inline">"').concat(btn, '"</b> ကို နှိပ်ပါ။</p>').concat(ios2 ? '<div style="background:#2c2c2e;color:#fff;border-radius:16px;padding:14px 16px 12px;margin:4px auto 16px;max-width:300px;text-align:left;font-family:-apple-system,system-ui,sans-serif"><div style="font-size:1rem">Open in “'.concat(name, '”?</div><div style="display:flex;justify-content:flex-end;gap:22px;margin-top:16px;color:#5e9cf0;font-size:.95rem"><span>Cancel</span><span style="font-weight:700;outline:3px solid #e0703e;outline-offset:3px;border-radius:6px;padding:0 4px">Open</span></div></div>') : '\n  <div style="position:relative;background:#2b2a28;color:#e8e6e1;border-radius:18px;padding:14px 14px 12px;margin:4px auto 16px;max-width:300px;text-align:left;font-family:-apple-system,system-ui,sans-serif">\n    <div style="font-weight:700;font-size:1rem">'.concat(title, '</div>\n    <div style="font-size:.78rem;color:#a8a6a1;margin:4px 0 12px;line-height:1.35">This web page is trying to open an app outside of Facebook. Are you sure you want to open it?</div>\n    <div style="display:flex;gap:8px;font-size:.85rem;text-align:center"><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0">Cancel</div><div style="flex:1;background:#3d3c39;border-radius:14px;padding:7px 0;outline:3px solid #e0703e;outline-offset:2px">').concat(btn, "</div></div>\n  </div>"), '\n  <button class="btn pulse" id="lfGo">ဆက်သွားမည် →</button><button class="btn alt" id="lfX">မလုပ်တော့ပါ</button></div>');
     ov.querySelector("#lfGo").onclick = () => {
       ov.remove();
       go();
@@ -1933,12 +1996,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         store.set("share_known", true);
         close();
         if (fbInApp() && DEV.ios) fbInAppGuide("msgr");
+        else if (DEV.ios && !DEV.inApp && /#q=/.test(url)) leaveFb("Messenger", () => openApp(mHref, "Messenger", doShare), true);
         else openApp(mHref, "Messenger", doShare);
       };
       if (v) v.onclick = () => {
         store.set("share_known", true);
         close();
         if (fbInApp()) leaveFb("Viber", () => openApp(vHref, "Viber", doShare));
+        else if (DEV.ios && !DEV.inApp && /#q=/.test(url)) leaveFb("Viber", () => openApp(vHref, "Viber", doShare), true);
         else openApp(vHref, "Viber", doShare);
       };
     };
@@ -1982,7 +2047,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const shareApp = () => shareIt(APP_TXT, SITE());
   const qTxt = (L, C, qi) => {
     const Q = C.qs[qi];
-    return "🪷 ဓမ္မ မေးခွန်းလေး တစ်ခု —\n" + Q.p + "\n(" + L.level + " · " + C.title + " · " + Q.pg + ")\nဖြေကြည့်ပြီး ဒီမှာ စစ်ပါ 👉";
+    return "🪷 ဓမ္မ မေးခွန်းလေး တစ်ခု\n\n❓ " + Q.p + "\n\n📖 " + L.level + " · " + C.title + " · " + Q.pg + "\n\nဖြေကြည့်ပြီး ဒီမှာ စစ်ပါ 👇";
   };
   function shareQ(L, C, qi) {
     shareIt(qTxt(L, C, qi), SITE() + "#q=" + C.id + "." + qi);
@@ -2031,9 +2096,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
     return b;
   };
-  async function packState(route) {
+  async function packState(route, mark) {
     const id = Date.now().toString(36);
-    store.set("imp_" + id, true);
+    if (mark !== false) store.set("imp_" + id, true);
     const raw = new TextEncoder().encode(JSON.stringify({ v: 1, id, r: route, d: curMap() }));
     try {
       if (window.CompressionStream) {
@@ -2083,6 +2148,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (document.querySelector(".devs")) history.replaceState(null, "", SITE() + "#p=" + t);
     } catch (e) {
     }
+  }
+  try {
+    new MutationObserver(() => refreshSnap()).observe(app, { childList: true });
+  } catch (e) {
   }
   try {
     new MutationObserver(() => {
@@ -2223,7 +2292,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261206191541";
+  const BUILD = "20261206193319";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
