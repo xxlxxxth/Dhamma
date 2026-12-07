@@ -862,10 +862,10 @@ function setupInstall(){
   const hide = () => { const b = document.getElementById('inst'); if (b) b.remove(); document.body.classList.remove('hasinst'); };
   if (inApp && isAndroid) {
     const url = location.host + location.pathname;
-    const intent = `intent://${url}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+    const intent = `intent://${url}?go=help#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
     show(`<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>
       <div class="row"><a class="btn" id="ichrome" href="${intent}">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>${picBtn}`);
-    packState('help').then(t => { const a = document.getElementById('ichrome'); if (a) a.href = `intent://${url}?p=${t}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`; }).catch(() => {});
+    packState('help').then(t => { const a = document.getElementById('ichrome'); if (a) a.href = `intent://${url}?go=help&p=${t}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`; }).catch(() => {});
     return;
   }
   if (inApp && isIOS) {
@@ -992,12 +992,12 @@ function ios(kind, own){
   let i = 0; const N = () => 'အဆင့် ' + my2(++i);
   let h = '';
   if (otherName) h += `<div class="sec">${otherName} ထဲမှာ ဖွင့်ထားပါတယ်</div>
-    <div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b>Safari မှာ ဖွင့်ပြီး ထည့်ပါ —<a class="btn pulse" id="tosaf" href="x-safari-${SITE()}" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div>
+    <div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b>Safari မှာ ဖွင့်ပြီး ထည့်ပါ —<a class="btn pulse" id="tosaf" href="x-safari-${SITE()}?go=help" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div>
     <p class="or">${otherName} ထဲမှာပဲ ထည့်ချင်ရင် —</p>
     ${step('iosShare', otherName, otherName + ' ရဲ့ Share ခလုတ် '+SHARE+' (လိပ်စာဘားနား) ကို နှိပ်ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။ မပါရင် Safari နဲ့ ဖွင့်ပါ။')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>`;
   if (ia) h += `<div class="sec">${own && DEV.inAppName ? DEV.inAppName : 'Facebook / Messenger / Viber'} ထဲက ဖွင့်ထားရင်</div>
-    ${own && DEV.inApp ? `<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-${SITE()}" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>` : ''}
+    ${own && DEV.inApp ? `<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-${SITE()}?go=help" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>` : ''}
     ${step('iosInApp', N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)')}
     <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>`;
   i = 0;
@@ -1025,7 +1025,7 @@ function help(kind){
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>help(b.dataset.d));
   document.getElementById('hb').onclick = home;
   scrollTo(0,0);
-  if (DEV.inApp && DEV.ios) packState('help').then(t => { const a = document.getElementById('tosaf'); if (a) a.href = 'x-safari-' + SITE() + '#p=' + t; }).catch(() => {});
+  if (DEV.inApp && DEV.ios) packState('help').then(t => { const a = document.getElementById('tosaf'); if (a) a.href = 'x-safari-' + SITE() + '?go=help#p=' + t; }).catch(() => {});
 }
 
 function chapter(li, ci){
@@ -1532,14 +1532,17 @@ async function unpackState(t){
   return JSON.parse(new TextDecoder().decode(raw));
 }
 async function importFromURL(){
-  const m = /[#&]p=([zj][\w-]+)/.exec(location.hash || '') || /[?&]p=([zj][\w-]+)/.exec(location.search || ''); if (!m) return;
-  let P; try { P = await unpackState(m[1]); } catch(e) { return; }
-  if (!IS_SA) { try { history.replaceState(null, '', SITE()); } catch(e) {} }
-  if (!P || !P.d || store.get('imp_' + P.id, false)) return;   // each snapshot is used once
-  store.set('imp_' + P.id, true);
-  if (progOf(P.d) <= progOf(curMap())) return;                  // keep whichever has more progress
-  try { Object.keys(curMap()).forEach(k => localStorage.removeItem(k)); Object.keys(P.d).forEach(k => localStorage.setItem(k, P.d[k])); } catch(e) { return; }
-  if (P.r === 'help') help(); else home();
+  const go = /[?&]go=help\b/.test(location.search || '');            // "open the install guide" travels in the plain part of the link
+  const m = /[#&]p=([zj][\w-]+)/.exec(location.hash || '') || /[?&]p=([zj][\w-]+)/.exec(location.search || '');
+  if (!IS_SA && (go || m)) { try { history.replaceState(null, '', SITE()); } catch(e) {} }
+  let P = null; if (m) { try { P = await unpackState(m[1]); } catch(e) {} }
+  if (P && P.d && !store.get('imp_' + P.id, false)) {
+    store.set('imp_' + P.id, true);
+    if (progOf(P.d) > progOf(curMap())) {                            // keep whichever has more progress
+      try { Object.keys(curMap()).forEach(k => localStorage.removeItem(k)); Object.keys(P.d).forEach(k => localStorage.setItem(k, P.d[k])); } catch(e) {}
+    }
+  }
+  if (go || (P && P.r === 'help')) help(); else if (P) home();
 }
 // iPhone: the Home Screen app starts with empty storage, so while the install guide is open in Safari keep a snapshot in the address — the icon may keep it
 async function guideSnapshot(){

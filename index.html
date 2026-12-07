@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261206200220-->
+<!--build:20261207044853-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -1128,11 +1128,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     if (inApp && isAndroid) {
       const url = location.host + location.pathname;
-      const intent = "intent://".concat(url, "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
+      const intent = "intent://".concat(url, "?go=help#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
       show2('<b>Chrome ဖြင့် ဖွင့်ပါ</b><p>Messenger / Viber ထဲမှာ ဖွင့်ထားလို့ ဖုန်းမှာ App အဖြစ် ထည့်လို့ မရသေးပါ။ အောက်က ခလုတ်ကို နှိပ်ပြီး Chrome ဖြင့် ဖွင့်ပါ။</p>\n      <div class="row"><a class="btn" id="ichrome" href="'.concat(intent, '">Chrome ဖြင့် ဖွင့်မည်</a><button class="btn alt" id="ilater">နောက်မှ ထည့်မယ်</button></div>').concat(picBtn));
       packState("help").then((t) => {
         const a = document.getElementById("ichrome");
-        if (a) a.href = "intent://".concat(url, "?p=").concat(t, "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
+        if (a) a.href = "intent://".concat(url, "?go=help&p=").concat(t, "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=").concat(encodeURIComponent(location.href), ";end");
       }).catch(() => {
       });
       return;
@@ -1273,8 +1273,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     let i = 0;
     const N = () => "အဆင့် " + my2(++i);
     let h = "";
-    if (otherName) h += '<div class="sec">'.concat(otherName, ' ထဲမှာ ဖွင့်ထားပါတယ်</div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b>Safari မှာ ဖွင့်ပြီး ထည့်ပါ —<a class="btn pulse" id="tosaf" href="x-safari-').concat(SITE(), '" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div>\n    <p class="or">').concat(otherName, " ထဲမှာပဲ ထည့်ချင်ရင် —</p>\n    ").concat(step("iosShare", otherName, otherName + " ရဲ့ Share ခလုတ် " + SHARE + ' (လိပ်စာဘားနား) ကို နှိပ်ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။ မပါရင် Safari နဲ့ ဖွင့်ပါ။'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
-    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-'.concat(SITE(), '" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>') : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
+    if (otherName) h += '<div class="sec">'.concat(otherName, ' ထဲမှာ ဖွင့်ထားပါတယ်</div>\n    <div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b>Safari မှာ ဖွင့်ပြီး ထည့်ပါ —<a class="btn pulse" id="tosaf" href="x-safari-').concat(SITE(), '?go=help" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div>\n    <p class="or">').concat(otherName, " ထဲမှာပဲ ထည့်ချင်ရင် —</p>\n    ").concat(step("iosShare", otherName, otherName + " ရဲ့ Share ခလုတ် " + SHARE + ' (လိပ်စာဘားနား) ကို နှိပ်ပြီး "Add to Home Screen" ကို ရှာနှိပ်ပါ။ မပါရင် Safari နဲ့ ဖွင့်ပါ။'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
+    if (ia) h += '<div class="sec">'.concat(own && DEV.inAppName ? DEV.inAppName : "Facebook / Messenger / Viber", " ထဲက ဖွင့်ထားရင်</div>\n    ").concat(own && DEV.inApp ? '<div class="st stb"><div class="tx" style="width:100%"><b>အလွယ်ဆုံး နည်း</b><a class="btn pulse" id="tosaf" href="x-safari-'.concat(SITE(), '?go=help" style="margin:8px 0 0">🧭 Safari မှာ ဖွင့်မည်</a></div></div><p class="or">Safari မပွင့်လာရင် —</p>') : "", "\n    ").concat(step("iosInApp", N(), 'ညာဘက်အပေါ်က ⋯ ကို နှိပ်ပါ။ အောက်ကနေ ပေါ်လာတဲ့ စာရင်းထဲက "Open in external browser" ကို နှိပ်ပါ။ (တချို့ app မှာ "Open in Safari" လို့ ပြပါတယ်။)'), '\n    <div class="sec">Safari ထဲမှာ ဖွင့်ပြီးရင်</div>');
     i = 0;
     if (pad) h += step("ipadShare", N(), "iPad မှာ Share ခလုတ် " + SHARE + ' က <b style="display:inline">ညာဘက်အပေါ်</b>မှာ ရှိပါတယ်။ နှိပ်ပါ။' + (isOld ? "" : ' မတွေ့ရင် ⋯ ကို နှိပ်ပြီး "Share" ကို နှိပ်ပါ။'));
     else if (isNew) h += step("iosDots", N(), 'အောက်ခြေ ညာဘက်က ⋯ ကို နှိပ်ပြီး "Share" ' + SHARE + " ကို နှိပ်ပါ။") + '<p class="or">အောက်ခြေမှာ Share ခလုတ် ' + SHARE + " တန်းမြင်ရရင် (ဖုန်း setting အပေါ်မူတည်ပါတယ်) —</p>" + step("iosShare", "ဒါဆိုရင်", "အဲဒီ Share ခလုတ် " + SHARE + " ကို တန်းနှိပ်ပါ။");
@@ -1301,7 +1301,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     scrollTo(0, 0);
     if (DEV.inApp && DEV.ios) packState("help").then((t) => {
       const a = document.getElementById("tosaf");
-      if (a) a.href = "x-safari-" + SITE() + "#p=" + t;
+      if (a) a.href = "x-safari-" + SITE() + "?go=help#p=" + t;
     }).catch(() => {
     });
   }
@@ -2174,31 +2174,33 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return JSON.parse(new TextDecoder().decode(raw));
   }
   async function importFromURL() {
+    const go = /[?&]go=help\b/.test(location.search || "");
     const m = /[#&]p=([zj][\w-]+)/.exec(location.hash || "") || /[?&]p=([zj][\w-]+)/.exec(location.search || "");
-    if (!m) return;
-    let P;
-    try {
-      P = await unpackState(m[1]);
-    } catch (e) {
-      return;
-    }
-    if (!IS_SA) {
+    if (!IS_SA && (go || m)) {
       try {
         history.replaceState(null, "", SITE());
       } catch (e) {
       }
     }
-    if (!P || !P.d || store.get("imp_" + P.id, false)) return;
-    store.set("imp_" + P.id, true);
-    if (progOf(P.d) <= progOf(curMap())) return;
-    try {
-      Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
-      Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
-    } catch (e) {
-      return;
+    let P = null;
+    if (m) {
+      try {
+        P = await unpackState(m[1]);
+      } catch (e) {
+      }
     }
-    if (P.r === "help") help();
-    else home();
+    if (P && P.d && !store.get("imp_" + P.id, false)) {
+      store.set("imp_" + P.id, true);
+      if (progOf(P.d) > progOf(curMap())) {
+        try {
+          Object.keys(curMap()).forEach((k) => localStorage.removeItem(k));
+          Object.keys(P.d).forEach((k) => localStorage.setItem(k, P.d[k]));
+        } catch (e) {
+        }
+      }
+    }
+    if (go || P && P.r === "help") help();
+    else if (P) home();
   }
   async function guideSnapshot() {
     if (!DEV.ios || DEV.inApp || IS_SA) return;
@@ -2351,7 +2353,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261206200220";
+  const BUILD = "20261207044853";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
