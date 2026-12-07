@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261207075231-->
+<!--build:20261207112039-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -140,6 +140,9 @@ button:disabled{cursor:default}
 .pst{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#3a3a3c;color:#fff;font-family:-apple-system,system-ui,sans-serif;font-size:.9rem;padding:6px 14px;border-radius:9px;outline:3px solid #e0703e;outline-offset:3px}
 .pstar{position:absolute;left:50%;top:44px;transform:translateX(-50%);color:#e0703e;font-size:1.2rem}
 .pstbtn{position:absolute;left:14px;right:14px;bottom:10px;background:var(--acc);color:var(--onacc);border-radius:10px;padding:6px;text-align:center;font-size:.85rem;font-weight:700}
+.stg>*{animation:stgUp .5s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes stgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.stg>*{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -743,6 +746,32 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     new MutationObserver(() => updBarText()).observe(app, { childList: true });
   } catch (e) {
   }
+  let splOn = !!document.getElementById("spl"), stgWait = false;
+  function stagger(el) {
+    if (!el) return;
+    if (splOn && el === app && app.querySelector(".hero")) {
+      stgWait = true;
+      return;
+    }
+    el.classList.remove("stg");
+    [...el.children].forEach((x, i) => {
+      x.style.animationDelay = Math.min(i, 8) * 0.12 + "s";
+    });
+    void el.offsetWidth;
+    el.classList.add("stg");
+  }
+  function splDone() {
+    if (!splOn) return;
+    splOn = false;
+    if (stgWait) {
+      stgWait = false;
+      stagger(app);
+    }
+  }
+  try {
+    document.getElementById("splok").addEventListener("click", () => setTimeout(splDone, 200));
+  } catch (e) {
+  }
   function home() {
     backBtn("", null);
     topl.innerHTML = '<button class="brand" id="brand" aria-label="အပေါ်ဆုံးသို့"><svg width="34" height="34" aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><span>ဓမ္မ လေ့ကျင့်ခန်း</span></button>';
@@ -776,6 +805,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     };
     const hd = document.getElementById("hdly");
     if (hd) hd.onclick = () => startDaily(li0, plan.done);
+    stagger(app);
     const rs = document.getElementById("res");
     if (rs) rs.onclick = () => {
       const r2 = store.get("resume");
@@ -979,6 +1009,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (rm) rm.onclick = () => begin(li, missed.map((i) => ({ ci: i.ci, qi: i.qi })), "အမှားများ ပြန်ဖြေခြင်း", null);
     document.getElementById("ra").onclick = () => begin(li, base, t, bid);
     document.getElementById("bc").onclick = () => level(li);
+    stagger(app);
     scrollTo(0, 0);
   }
   function flash(li) {
@@ -2366,7 +2397,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261207075231";
+  const BUILD = "20261207112039";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -2496,6 +2527,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         else {
           sp.classList.remove("chk");
           sp.classList.add("bye");
+          splDone();
         }
       }, Math.max(0, delay || 0));
     };
@@ -2515,6 +2547,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     if (location.protocol !== "https:" && location.hostname !== "localhost" || navigator.webdriver || !window.ReadableStream) {
       if (hold) showNotice();
+      else setTimeout(splDone, 2900);
       return;
     }
     sp.classList.add("chk");

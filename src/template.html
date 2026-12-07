@@ -140,6 +140,9 @@ button:disabled{cursor:default}
 .pst{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#3a3a3c;color:#fff;font-family:-apple-system,system-ui,sans-serif;font-size:.9rem;padding:6px 14px;border-radius:9px;outline:3px solid #e0703e;outline-offset:3px}
 .pstar{position:absolute;left:50%;top:44px;transform:translateX(-50%);color:#e0703e;font-size:1.2rem}
 .pstbtn{position:absolute;left:14px;right:14px;bottom:10px;background:var(--acc);color:var(--onacc);border-radius:10px;padding:6px;text-align:center;font-size:.85rem;font-weight:700}
+.stg>*{animation:stgUp .5s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes stgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.stg>*{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
 .tile{display:block;min-width:0;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 10px}
 .tile .hic{display:block;margin:0 auto 4px;color:var(--acc)}
@@ -567,6 +570,12 @@ window.addEventListener('scroll', () => { if (!scRaf) scRaf = requestAnimationFr
 window.addEventListener('resize', () => scrollCues());
 try { new MutationObserver(() => setTimeout(() => { scrollCues(); syncCd(); }, 50)).observe(app, { childList: true }); } catch(e) {}
 try { new MutationObserver(() => updBarText()).observe(app, { childList: true }); } catch(e) {}
+// gentle staggered fade-in (items are visible by default; the animation only plays on top)
+let splOn = !!document.getElementById('spl'), stgWait = false;
+function stagger(el){ if (!el) return; if (splOn && el === app && app.querySelector('.hero')) { stgWait = true; return; }
+  el.classList.remove('stg'); [...el.children].forEach((x, i) => { x.style.animationDelay = (Math.min(i, 8) * 0.12) + 's'; }); void el.offsetWidth; el.classList.add('stg'); }
+function splDone(){ if (!splOn) return; splOn = false; if (stgWait) { stgWait = false; stagger(app); } }
+try { document.getElementById('splok').addEventListener('click', () => setTimeout(splDone, 200)); } catch(e) {}
 function home(){
   backBtn('', null);
   topl.innerHTML = `<button class="brand" id="brand" aria-label="အပေါ်ဆုံးသို့"><svg width="34" height="34" aria-hidden="true"><use href="#lotus" xlink:href="#lotus"/></svg><span>ဓမ္မ လေ့ကျင့်ခန်း</span></button>`;
@@ -597,6 +606,7 @@ function home(){
   document.getElementById('shapp').onclick = () => shareFlow(shareApp);
   document.getElementById('hlp').onclick = () => { if (installPrompt) { const pr = installPrompt; installPrompt = null; try { pr.prompt(); } catch(e) { help(); } } else help(); };
   const hd = document.getElementById('hdly'); if (hd) hd.onclick = () => startDaily(li0, plan.done);
+  stagger(app);
   const rs = document.getElementById('res'); if (rs) rs.onclick = () => { const r = store.get('resume'); const li = DATA.findIndex(x=>x.id===r.l); const ci = DATA[li].chapters.findIndex(x=>x.id===r.c); lesson(li, ci, r.i); };
   scrollTo(0,0);
 }
@@ -767,6 +777,7 @@ function result(){
   const rm = document.getElementById('rm'); if (rm) rm.onclick = () => begin(li, missed.map(i=>({ci:i.ci,qi:i.qi})), 'အမှားများ ပြန်ဖြေခြင်း', null);
   document.getElementById('ra').onclick = () => begin(li, base, t, bid);
   document.getElementById('bc').onclick = () => level(li);
+  stagger(app);
   scrollTo(0,0);
 }
 
@@ -1703,11 +1714,11 @@ window.addEventListener('pageshow', e => { if (e.persisted) checkUpdate(); });
   const setP = (p, live) => { bar.classList.remove('ind'); bar.classList.toggle('run', !!live); fill.style.width = (p * 100) + '%'; };
   const showNotice = () => { const m = document.getElementById('splm'); if (m) { m.style.animationDelay = '0s'; m.hidden = false; } };
   let ended = false;
-  const end = (delay) => { if (ended) return; ended = true; setTimeout(() => { bar.classList.remove('on','ind','run'); if (hold) showNotice(); else { sp.classList.remove('chk'); sp.classList.add('bye'); } }, Math.max(0, delay || 0)); };
+  const end = (delay) => { if (ended) return; ended = true; setTimeout(() => { bar.classList.remove('on','ind','run'); if (hold) showNotice(); else { sp.classList.remove('chk'); sp.classList.add('bye'); splDone(); } }, Math.max(0, delay || 0)); };
   // just updated: say so for a moment
   let justUpd = false; try { justUpd = sessionStorage.getItem('dq_updated') === '1'; sessionStorage.removeItem('dq_updated'); } catch(e) {}
   if (justUpd) { sp.classList.add('chk'); bar.classList.add('on'); setP(1); line.textContent = 'Update ပြီးပါပြီ ✓'; end(3800 - (performance.now() - t0)); return; }
-  if ((location.protocol !== 'https:' && location.hostname !== 'localhost') || navigator.webdriver || !window.ReadableStream) { if (hold) showNotice(); return; }
+  if ((location.protocol !== 'https:' && location.hostname !== 'localhost') || navigator.webdriver || !window.ReadableStream) { if (hold) showNotice(); else setTimeout(splDone, 2900); return; }
   sp.classList.add('chk'); bar.classList.add('on','ind'); line.textContent = 'Update ရှိမရှိ စစ်နေပါသည်';
   updChecked = Date.now();
   const expect = Math.max(200000, document.documentElement.outerHTML.length);
