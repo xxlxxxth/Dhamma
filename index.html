@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261207073751-->
+<!--build:20261207074157-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -2359,7 +2359,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261207073751";
+  const BUILD = "20261207074157";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -2368,17 +2368,73 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const note = quiz ? "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ အခု ဖြေနေတဲ့ ဒီအခန်းရဲ့ မေးခွန်းတွဲကိုသာ အစက ပြန်ဖြေရပါမယ်။ ဖြေပြီးသား အခန်းတွေ၊ မှတ်တမ်းတွေ မပျက်ပါ။" : lesson2 ? "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။ သင်ခန်းစာ ရောက်နေတဲ့နေရာကို မှတ်ထားပေးပါတယ်။" : "ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။";
     bar.innerHTML = "🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(" + note + ")</small>";
   }
+  function updateNow() {
+    const sp = document.getElementById("spl");
+    if (!sp) {
+      location.reload();
+      return;
+    }
+    const ring2 = sp.querySelector(".splr"), arc = ring2.querySelector(".arc"), line = document.getElementById("splu"), m = document.getElementById("splm");
+    if (m) m.hidden = true;
+    sp.className = "chk";
+    sp.style.display = "flex";
+    sp.style.pointerEvents = "auto";
+    sp.removeAttribute("aria-hidden");
+    const C = 2 * Math.PI * 74, setP = (p) => {
+      ring2.classList.remove("spin");
+      arc.style.strokeDasharray = C * p + " " + C;
+    };
+    ring2.classList.add("on");
+    setP(0);
+    line.textContent = "Update လုပ်နေပါသည် … " + my(0) + "%";
+    const expect = Math.max(2e5, document.documentElement.outerHTML.length);
+    const done = () => {
+      setP(1);
+      try {
+        sessionStorage.setItem("dq_updated", "1");
+      } catch (e) {
+      }
+      location.reload();
+    };
+    fetch(location.pathname, { cache: "no-store" }).then(async (r) => {
+      let txt = "", got = 0;
+      if (r.body && r.body.getReader) {
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        for (; ; ) {
+          const ch = await rd.read();
+          if (ch.done) break;
+          got += ch.value.length;
+          txt += dec.decode(ch.value, { stream: true });
+          const p = Math.min(0.99, got / expect);
+          setP(p);
+          line.textContent = "Update လုပ်နေပါသည် … " + my(Math.round(p * 100)) + "%";
+        }
+        txt += dec.decode();
+      } else txt = await r.text();
+      try {
+        const ks = await caches.keys();
+        const k = ks.find((x) => /^dhamma-quiz-/.test(x));
+        if (k) {
+          const c = await caches.open(k);
+          const u = new URL(location.href);
+          u.search = "";
+          u.hash = "";
+          await c.put(u.href, new Response(txt, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+        }
+      } catch (e) {
+      }
+      done();
+    }).catch(done);
+  }
   function checkUpdate() {
-    if (Date.now() - updChecked < 6e4 || location.protocol !== "https:") return;
+    if (Date.now() - updChecked < 6e4 || location.protocol !== "https:" && location.hostname !== "localhost") return;
     updChecked = Date.now();
     fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then((r) => r.text()).then((html) => {
       const m = /<!--build:([^>]+)-->/.exec(html);
       if (!m || m[1] === BUILD) return;
       const safe = app.querySelector(".hero") || document.getElementById("dly");
-      const fresh = () => fetch(location.pathname, { cache: "reload" }).catch(() => {
-      });
       if (safe) {
-        fresh().then(() => location.reload());
+        updateNow();
         return;
       }
       let bar = document.getElementById("updbar");
@@ -2386,7 +2442,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         bar = document.createElement("button");
         bar.id = "updbar";
         updBarText(bar);
-        bar.onclick = () => fresh().then(() => location.reload());
+        bar.onclick = updateNow;
         const tp = document.querySelector(".top");
         if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling);
         else document.body.appendChild(bar);

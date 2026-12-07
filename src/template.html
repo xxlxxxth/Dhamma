@@ -1654,18 +1654,36 @@ function updBarText(bar){
     : 'ပင်မစာမျက်နှာကို ပြန်ရောက်ပါမယ်။';
   bar.innerHTML = '🪷 ပြင်ဆင်ဖြည့်စွက်ချက် အသစ်များ ရယူရန် ဒီနေရာကို နှိပ်ပြီး update လုပ်ပါ။<small>(' + note + ')</small>';
 }
+// download the new version while showing the lotus screen with the ring filling up, then reopen ("Update ပြီးပါပြီ")
+function updateNow(){
+  const sp = document.getElementById('spl'); if (!sp) { location.reload(); return; }
+  const ring = sp.querySelector('.splr'), arc = ring.querySelector('.arc'), line = document.getElementById('splu'), m = document.getElementById('splm');
+  if (m) m.hidden = true;
+  sp.className = 'chk'; sp.style.display = 'flex'; sp.style.pointerEvents = 'auto'; sp.removeAttribute('aria-hidden');
+  const C = 2 * Math.PI * 74, setP = p => { ring.classList.remove('spin'); arc.style.strokeDasharray = (C * p) + ' ' + C; };
+  ring.classList.add('on'); setP(0); line.textContent = 'Update လုပ်နေပါသည် … ' + my(0) + '%';
+  const expect = Math.max(200000, document.documentElement.outerHTML.length);
+  const done = () => { setP(1); try { sessionStorage.setItem('dq_updated', '1'); } catch(e) {} location.reload(); };
+  fetch(location.pathname, { cache: 'no-store' }).then(async r => {
+    let txt = '', got = 0;
+    if (r.body && r.body.getReader) { const rd = r.body.getReader(), dec = new TextDecoder();
+      for (;;) { const ch = await rd.read(); if (ch.done) break; got += ch.value.length; txt += dec.decode(ch.value, { stream: true }); const p = Math.min(.99, got / expect); setP(p); line.textContent = 'Update လုပ်နေပါသည် … ' + my(Math.round(p * 100)) + '%'; }
+      txt += dec.decode();
+    } else txt = await r.text();
+    try { const ks = await caches.keys(); const k = ks.find(x => /^dhamma-quiz-/.test(x)); if (k) { const c = await caches.open(k); const u = new URL(location.href); u.search = ''; u.hash = ''; await c.put(u.href, new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); } } catch(e) {}
+    done();
+  }).catch(done);
+}
 function checkUpdate(){
-  if (Date.now() - updChecked < 60000 || location.protocol !== 'https:') return;
+  if (Date.now() - updChecked < 60000 || (location.protocol !== 'https:' && location.hostname !== 'localhost')) return;
   updChecked = Date.now();
   fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(html => {
     const m = /<!--build:([^>]+)-->/.exec(html);
     if (!m || m[1] === BUILD) return;
     const safe = app.querySelector('.hero') || document.getElementById('dly');   // home or level page: nothing to lose
-    // make sure the saved copy is the new one before reloading (the app now opens from its saved copy)
-    const fresh = () => fetch(location.pathname, { cache: 'reload' }).catch(() => {});
-    if (safe) { fresh().then(() => location.reload()); return; }
+    if (safe) { updateNow(); return; }
     let bar = document.getElementById('updbar');
-    if (!bar) { bar = document.createElement('button'); bar.id = 'updbar'; updBarText(bar); bar.onclick = () => fresh().then(() => location.reload()); const tp = document.querySelector('.top'); if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling); else document.body.appendChild(bar); try { window.scrollTo(0, 0); } catch(e) {} }
+    if (!bar) { bar = document.createElement('button'); bar.id = 'updbar'; updBarText(bar); bar.onclick = updateNow; const tp = document.querySelector('.top'); if (tp && tp.parentNode) tp.parentNode.insertBefore(bar, tp.nextSibling); else document.body.appendChild(bar); try { window.scrollTo(0, 0); } catch(e) {} }
   }).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });

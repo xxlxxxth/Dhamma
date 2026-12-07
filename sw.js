@@ -1,6 +1,6 @@
 // Opening the app: show the saved copy at once and fetch the newest copy in the background (the page notices a new build and updates).
 // Everything else: network first, saved copy when offline.
-const CACHE = 'dhamma-quiz-v102';
+const CACHE = 'dhamma-quiz-v103';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting()));
 });
