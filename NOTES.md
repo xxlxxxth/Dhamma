@@ -204,3 +204,11 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   On tr1 (20 pages) it found 2 real quote errors (p.113 ယုံကြည်ချက်နဲ့မှ; p.36 Nagasena-name quote), fixed after page check.
 - Abhidhamma source decision (user, 9 Dec): the English "Fundamental Abhidhamma Part I" is the main/fullest book; the Burmese
   booklets cover only some topics. Files are no longer on disk (/home/claude/abhi empty) — ask user to re-upload after the exam.
+
+## Diploma lessons (9 Dec 2026) — user feedback: the L3 c3 lesson trial was "really good", add to all chapters
+- L3 c1, c2, c4, c5: 4 lessons each (16 new; L3 now 21 lessons). Built by /home/claude/les/l3.py from facts already
+  page-checked in questions/cards/audited answers; checks = copies of existing book-based questions (wrong options from the book).
+- New badge "သင်ခန်းစာ အသစ်များ" (state 'lsn'): seen.cl = lesson count per chapter; OLD_LES = chapters that had lessons before.
+- Next: B.A lessons (26 chapters) after the exam. Planned features (after exam, user-approved direction): လက္ခဏာ ဇယား (tap-to-reveal),
+  ကွာခြားချက် Vs cards (heading separate from meaning), ဘယ်နှခု? list drill with branch diagram — all in "ကတ် / စမ်းသပ်" tab + inside lessons + as MCQs.
+  Source of topic ideas: an old student's B.A notes (photos 9 Dec) — topics only; every fact from the textbook (some of his similes differ from the book).

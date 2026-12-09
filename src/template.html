@@ -1214,12 +1214,16 @@ function seenGet(){
   return s;
 }
 const studied = (L, C) => store.get('best_'+C.id, null) != null || (C.lessons||[]).some((_,i) => store.get('les_'+C.id+'_'+i, false)) || (s => C.qs.some((_,i) => s[qkey(C,i)]))(srsGet(L));
+const OLD_LES = ['ba1-c1','l3-c3'];
 function chState(L, C){
   const s = seenGet();
   if (!(C.id in s.c)) return 'new';
-  if (s.c[C.id] === C.v) return '';
+  const nl = (C.lessons||[]).length; s.cl = s.cl || {};
+  const pl = (C.id in s.cl) ? s.cl[C.id] : (OLD_LES.indexOf(C.id) >= 0 ? nl : 0);
+  if (s.c[C.id] === C.v) { if (!(C.id in s.cl)) { s.cl[C.id] = nl; store.set('seen', s); } return ''; }
+  if (nl > pl) return 'lsn';
   if (studied(L, C)) return 'fix';
-  s.c[C.id] = C.v; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); return '';   // never studied: nothing to correct
+  s.c[C.id] = C.v; s.cl[C.id] = nl; C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); return '';   // never studied: nothing to correct
 }
 function exState(X){
   const s = seenGet();
@@ -1230,11 +1234,11 @@ function exState(X){
   if (X.qs.some((_,i) => store.get('exm_'+X.id+'_'+i, null))) return 'fix';
   s.x[X.id] = X.v; s.xa[X.id] = na; store.set('seen', s); return '';
 }
-function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.v; if (wasNew) C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); }
+function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.v; s.cl = s.cl || {}; s.cl[C.id] = (C.lessons||[]).length; if (wasNew) C.qs.forEach((Q,i) => s.q[qkey(C,i)] = Q.hs); store.set('seen', s); }
 function exSeen(X){ const s = seenGet(); s.x[X.id] = X.v; s.xa = s.xa || {}; s.xa[X.id] = X.qs.filter(q => !q.pending).length; store.set('seen', s); }
 function qState(C, qi){ const s = seenGet(), h = s.q[qkey(C, qi)]; return h === undefined ? ((C.id in s.c) ? 'new' : '') : (h === C.qs[qi].hs ? '' : 'fix'); }
 function qSeen(C, qi){ const s = seenGet(); s.q[qkey(C, qi)] = C.qs[qi].hs; store.set('seen', s); }
-const uBadge = st => st === 'fix' ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st === 'ans' ? '<span class="ubadge new">🪷 အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : '';
+const uBadge = st => st === 'fix' ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st === 'ans' ? '<span class="ubadge new">🪷 အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : st === 'lsn' ? '<span class="ubadge new">🪷 သင်ခန်းစာ အသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : '';
 const levelUpd = L => L.chapters.filter(C => chState(L, C)).length + (L.exams||[]).filter(X => exState(X)).length;
 function srsRecord(L, C, qi, firstTry){
   const s = srsGet(L), k = qkey(C, qi), t = today();
