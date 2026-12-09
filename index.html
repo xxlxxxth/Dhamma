@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261209171144-->
+<!--build:20261209171558-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -148,7 +148,7 @@ button:disabled{cursor:default}
 .pst{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#3a3a3c;color:#fff;font-family:-apple-system,system-ui,sans-serif;font-size:.9rem;padding:6px 14px;border-radius:9px;outline:3px solid #e0703e;outline-offset:3px}
 .pstar{position:absolute;left:50%;top:44px;transform:translateX(-50%);color:#e0703e;font-size:1.2rem}
 .pstbtn{position:absolute;left:14px;right:14px;bottom:10px;background:var(--acc);color:var(--onacc);border-radius:10px;padding:6px;text-align:center;font-size:.85rem;font-weight:700}
-.stg>*{animation:stgUp .75s cubic-bezier(.2,.8,.3,1) backwards}
+.stg>*{animation:stgUp .75s cubic-bezier(.2,.8,.3,1) backwards}.stg>.fwrap{animation:none}
 @keyframes stgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.stg>*{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr));gap:12px;margin:0 0 8px}
@@ -304,13 +304,20 @@ body.hasinst main{padding-bottom:260px}
 .lroot{background:#E1F5EE;color:#085041;border-radius:10px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:8px}
 .lit{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);line-height:1.8}.lit:first-of-type{border-top:0}
 .lno{flex:none;width:2rem;height:2rem;border-radius:50%;background:#E1F5EE;color:#085041;display:grid;place-items:center;font-weight:700}
+.hook{margin-top:10px;background:var(--accbg);border:1.5px dashed var(--acc);border-radius:12px;padding:8px 12px;font-size:.95rem;line-height:1.9}
+.hook b{color:var(--acc);margin-right:6px}
+.och{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ochip{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:.95rem;line-height:1.7;min-height:44px}
+.ochip.bad{border-color:var(--no);color:var(--no);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.osl{animation:stgUp .4s}
 .ntag{display:inline-block;background:#2f78c4;color:#fff;border-radius:8px;padding:0 8px;font-size:.75rem;margin-inline-start:8px;vertical-align:2px;animation:ubp 2.6s ease-in-out infinite;--pc:rgba(55,138,221,.6)}
 .trtb{display:flex;gap:8px;margin:0 0 10px}.trtb .btn{flex:1;margin:0}
 .trh{margin:18px 0 6px;color:var(--acc)}
 .trow{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;line-height:1.9}
 .trow b{display:block}
 .hide{display:block;width:100%;text-align:start;border:2px dashed var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;margin:6px 0;font:inherit;color:var(--ink);min-height:44px}
-.hide span{visibility:hidden}.hide:before{content:'👆 နှိပ်ပြီး ကြည့်ပါ';position:absolute;color:var(--mut);font-size:.85rem}
+.hide span{visibility:hidden}.hide:before{content:'👆 နှိပ်ပြီး ကြည့်ပါ';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:var(--mut);font-size:.85rem}
 .hide{position:relative}.hide.open span{visibility:visible}.hide.open:before{content:none}.hide.open{border-style:solid;border-color:var(--acc)}
 .trs{display:block;font-size:.9rem;color:var(--mut)}
 .vsc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 14px}
@@ -850,7 +857,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   function bestTag(id, n) {
     const b = store.get("best_" + id, null);
-    return b == null ? "" : '<span class="tag best">အကောင်းဆုံး '.concat(my(b), " / ").concat(my(n), "</span>");
+    return b == null ? "" : '<span class="tag best">အမြင့်ဆုံး ရမှတ် '.concat(my(b), " / ").concat(my(n), "</span>");
   }
   let lvSub = {};
   function level(li) {
@@ -1094,6 +1101,48 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     stagger(app);
   }
   const oqTag = (ls) => (ls.oq || []).length ? '<span class="oqt">မေးခွန်းဟောင်း '.concat(ls.oq.map(esc).join("၊ "), "</span>") : "";
+  const ORD = ["ပထမ", "ဒုတိယ", "တတိယ", "စတုတ္ထ", "ပဉ္စမ", "ဆဋ္ဌမ", "သတ္တမ", "အဋ္ဌမ", "နဝမ", "ဒသမ"];
+  function syl1(x) {
+    const w = String(x).split(/ — | \(|\s/)[0];
+    const m = w.match(/^[က-ဪဿ-၏][ါ-း်-ှ]*/);
+    let r = m ? m[0] : w.slice(0, 1);
+    const rest = w.slice(r.length);
+    if (/^[က-အ][်္]/.test(rest)) r += rest[0] + "်";
+    return r;
+  }
+  function orderView(li, k) {
+    const L = DATA[li], it = L.lists[k], items = it[2], N = items.length;
+    backBtn("စာရင်းသို့", () => listsView(li, k));
+    let pos = 0, miss = 0;
+    const deck = shuffle(items.map((t, i) => i));
+    const nm = (x) => String(x).split(" — ")[0];
+    const ask = () => pos < N ? "".concat(pos < 10 ? ORD[pos] + " " : "", "(နံပါတ် ").concat(my(pos + 1), ") — ဘယ်ဟာလဲ?") : "ပြီးပါပြီ ✓ ".concat(miss ? "— မှားခဲ့တာ " + my(miss) + " ကြိမ်" : "— တစ်ခါမှ မမှားပါ");
+    app.innerHTML = "<h2>".concat(esc(it[0]), '</h2><p class="lead">စာအုပ်ပါ အစဉ်အတိုင်း စီပါ။</p>\n  <p class="q" id="oa">').concat(ask(), '</p><div class="och" id="och">').concat(deck.map((i) => '<button class="ochip" data-o="'.concat(i, '">').concat(esc(nm(items[i])), "</button>")).join(""), '</div><div id="ofb"></div><div id="osl" style="margin-top:12px"></div>');
+    const sl = document.getElementById("osl");
+    const drawSl = () => {
+      sl.innerHTML = items.slice(0, pos).map((t, i) => '<div class="lit osl"><span class="lno">'.concat(my(i + 1), "</span><span>").concat(esc(nm(t)), "</span></div>")).join("");
+    };
+    app.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => {
+      if (+b.dataset.o !== pos) {
+        miss++;
+        b.classList.add("bad");
+        setTimeout(() => b.classList.remove("bad"), 700);
+        return;
+      }
+      b.remove();
+      pos++;
+      drawSl();
+      document.getElementById("oa").textContent = ask();
+      if (pos === N) {
+        const f = document.getElementById("ofb");
+        f.innerHTML = '<span class="pg">('.concat(esc(it[3]), ')</span><button class="btn" id="oag">နောက်တစ်ကြိမ် စီမည်</button><button class="btn alt" id="obk">စာရင်းသို့ ပြန်သွားမည်</button>');
+        document.getElementById("oag").onclick = () => orderView(li, k);
+        document.getElementById("obk").onclick = () => listsView(li, k);
+        showFb(f);
+      }
+    });
+    scrollTo(0, 0);
+  }
   function listsView(li, k) {
     const L = DATA[li], n = L.lists.length;
     k = k || 0;
@@ -1115,7 +1164,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       app.querySelectorAll("[data-n]").forEach((x) => x.disabled = true);
       b.classList.add("right");
-      fb.innerHTML = '<div class="lst"><div class="lroot">'.concat(esc(it[0]), " (").concat(my(cnt), ") ").concat(esc(it[1]), "</div>").concat(it[2].map((x, i) => '<div class="lit"><span class="lno">'.concat(my(i + 1), "</span><span>").concat(esc(x), "</span></div>")).join(""), '<span class="pg">(').concat(esc(it[3]), ")</span></div>\n      ").concat(k + 1 < n ? '<button class="btn" id="nx">နောက်တစ်ခု</button>' : '<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>');
+      fb.innerHTML = '<div class="lst"><div class="lroot">'.concat(esc(it[0]), " (").concat(my(cnt), ") ").concat(esc(it[1]), "</div>").concat(it[2].map((x, i) => '<div class="lit"><span class="lno">'.concat(my(i + 1), "</span><span>").concat(esc(x), "</span></div>")).join(""), '<div class="hook"><b>မှတ်စရာ</b> ').concat(it[2].map((x) => esc(syl1(x))).join(" · "), '</div><span class="pg">(').concat(esc(it[3]), ")</span></div>\n      ").concat(cnt > 2 ? '<button class="btn alt" id="ord">အစဉ်လိုက် စီကြည့်မည်</button>' : "", "\n      ").concat(k + 1 < n ? '<button class="btn" id="nx">နောက်တစ်ခု</button>' : '<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>');
       document.getElementById("nx").onclick = () => {
         if (k + 1 < n) {
           store.set("lst_" + L.id, k + 1);
@@ -1125,6 +1174,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           level(li);
         }
       };
+      const ob = document.getElementById("ord");
+      if (ob) ob.onclick = () => orderView(li, k);
       showFb(fb);
     });
     scrollTo(0, 0);
@@ -1139,7 +1190,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       app.innerHTML = '<h2>ပါဠိ ဝေါဟာရ ကတ်များ</h2>\n    <div class="bar"><span>'.concat(esc(g[3]), "</span><span>ကတ် ").concat(my(pos + 1), " / ").concat(my(deck.length), '</span></div>\n    <div class="track"><i style="width:').concat((pos + 1) / deck.length * 100, '%"></i></div>\n    <div class="why">💭 အဓိပ္ပာယ်ကို စဉ်းစားကြည့်ပါ။ ☝ ကတ်ကို လှန်ပြီး စစ်ပါ။ <b>မမှတ်မိရင်လည်း</b> လှန်ကြည့်ပါ — ဒါလည်း လေ့ကျင့်တာပါပဲ။</div>\n    <div class="fwrap"><button class="flash').concat(hint ? " nudge" : "", '" id="card" aria-label="ကတ်ကို လှန်ရန်">\n      <span class="face front"><span class="t">').concat(esc(g[0]), '</span><span class="s">☝ နှိပ်ပါ</span></span>\n      <span class="face back" aria-hidden="true"><span class="lab">အဓိပ္ပာယ်</span><span class="m">').concat(esc(g[1]), '</span><span class="s">(').concat(esc(g[2]), ')</span></span>\n    </button></div>\n    <div class="row"><button class="btn alt" id="pv" ').concat(pos ? "" : "disabled", '>‹ ရှေ့ကတ်</button><button class="btn" id="nv">').concat(pos < deck.length - 1 ? "နောက်ကတ် ›" : "အစသို့", '</button></div>\n    <button class="btn alt" id="sh">ကတ်များကို ရောမွှေမည်</button>\n    <button class="rep" id="rp">⚑ ဤကတ်မှာ အမှားတွေ့ရင် ပြောပြပေးပါ</button>');
       const card = document.getElementById("card");
       card.onclick = () => {
-        card.classList.remove("nudge");
+        if (card.classList.contains("nudge")) {
+          card.classList.remove("nudge");
+          void card.offsetWidth;
+        }
         const f = card.classList.toggle("flip");
         card.querySelector(".back").setAttribute("aria-hidden", !f);
         card.querySelector(".front").setAttribute("aria-hidden", f);
@@ -2540,7 +2594,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261209171144";
+  const BUILD = "20261209171558";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
