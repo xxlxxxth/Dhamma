@@ -188,3 +188,7 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 ## Progress carry-over (Dec 2026)
 - packState()/importFromURL(): all dq_ keys, deflate+base64url, in '#p=' (iOS x-safari link) or '?p=' (Android intent). Each snapshot id imported once; import only if it has MORE progress (progOf). Lands on install guide.
 - iPhone Home Screen app has its own empty storage. Trick: while the install guide is open in Safari, the address carries '#p=<snapshot>' so the web clip may keep it. UNTESTED on a real iPhone — ask user to test.
+
+## Exam answers (9 Dec 2026)
+- ba1-x1387 (2025 Nov): all 10 answered from book pages; Pali quotes blind-checked (crops in /home/claude/ans/blind, all matched). warn on Q2, Q4, Q5, Q6, Q7, Q10 where the book doesn't state the answer word for word.
+- Still pending: ba1-x1386a, ba1-x1386b, l3-p6 (8).
