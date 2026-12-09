@@ -191,4 +191,6 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 
 ## Exam answers (9 Dec 2026)
 - ba1-x1387 (2025 Nov): all 10 answered from book pages; Pali quotes blind-checked (crops in /home/claude/ans/blind, all matched). warn on Q2, Q4, Q5, Q6, Q7, Q10 where the book doesn't state the answer word for word.
-- Still pending: ba1-x1386a, ba1-x1386b, l3-p6 (8).
+- ba1-x1386b (2024 Dec): all 10 answered (pp. 12–317); Pali quotes blind-checked (blind2), unverified Pali left out.
+- Exam papers that gain answers show a blue "new answers" badge (seen.xa = answered count).
+- Still pending: ba1-x1386a, l3-p6 (8).
