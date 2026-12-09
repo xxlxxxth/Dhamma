@@ -202,3 +202,5 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
   L3 p.97 "ဗလဝ ဝိပဿနာ" not "အနိမိတ္တ"; p.142 "အဋ္ဌမ'မာဒိယန္တိ" sandhi form) — the last two also fixed in existing questions/cards.
 - Friend transcript checker: /home/claude/tools/tcheck.py <zip|out-dir> → lists quotes that don't match transcribed pages.
   On tr1 (20 pages) it found 2 real quote errors (p.113 ယုံကြည်ချက်နဲ့မှ; p.36 Nagasena-name quote), fixed after page check.
+- Abhidhamma source decision (user, 9 Dec): the English "Fundamental Abhidhamma Part I" is the main/fullest book; the Burmese
+  booklets cover only some topics. Files are no longer on disk (/home/claude/abhi empty) — ask user to re-upload after the exam.
