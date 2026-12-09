@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261209123002-->
+<!--build:20261209123341-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -123,7 +123,7 @@ button:disabled{cursor:default}
 .ubadge{display:block;text-align:center;border-radius:12px;padding:6px 12px;margin-top:10px;font-size:.9rem;font-weight:700;line-height:1.7;color:#fff;animation:ubp 2.6s ease-in-out infinite}
 .ubadge.fix{background:#c4501f;--pc:rgba(216,90,48,.6)}.ubadge.new{background:#2f78c4;--pc:rgba(55,138,221,.6)}
 @keyframes ubp{0%,100%{box-shadow:0 0 0 0 var(--pc);transform:scale(1)}50%{box-shadow:0 0 0 9px rgba(0,0,0,0);transform:scale(1.03)}}
-.tile{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:#c4501f;color:#fff;border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:rgba(216,90,48,.6);animation:ubp 2.6s ease-in-out infinite}
+.tile,.ltab{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:#c4501f;color:#fff;border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:rgba(216,90,48,.6);animation:ubp 2.6s ease-in-out infinite}
 .uban{background:var(--accbg);border:2px solid #c4501f;border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
 .qtag{display:inline-block;background:#c4501f;color:#fff;border-radius:10px;padding:0 10px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0}.qtag.new{background:#2f78c4}
 @media (prefers-reduced-motion:reduce){.ubadge,.udot{animation:none}}
@@ -827,12 +827,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const lr = levelReady(L), plan = dailyPlan(li);
     const s0 = srsGet(L), dueN = plan.items.filter((it) => s0[qkey(L.chapters[it.ci], it.qi)]).length;
     const hasEx = (L.exams || []).length > 0, hasTl = L.chapters.length > 1 || (L.glossary || []).length > 0;
-    const LT = [["အခန်းများ", my(L.chapters.length)]];
-    if (hasEx) LT.push(["မေးခွန်းဟောင်း", my(L.exams.length)]);
+    const nCh = L.chapters.filter((C) => chState(L, C)).length, nEx = hasEx ? L.exams.filter((X) => exState(X)).length : 0;
+    const LT = [["အခန်းများ", my(L.chapters.length), nCh]];
+    if (hasEx) LT.push(["မေးခွန်းဟောင်း", my(L.exams.length), nEx]);
     if (hasTl) LT.push(["ကတ် / စမ်းသပ်", my((L.chapters.length > 1 ? 1 : 0) + ((L.glossary || []).length ? 1 : 0))]);
     const paneOf = (k) => k === 0 ? 0 : k === 1 && hasEx ? 1 : 2;
     let tab = Math.min(store.get("ltab_" + L.id, 0), LT.length - 1);
-    app.innerHTML = "<h1>".concat(esc(L.level), '</h1><p class="lead">').concat(esc(L.book), "<br>အသင့်ဖြစ်ပြီး မေးခွန်း ").concat(my(lr.r), " / ").concat(my(lr.t), "</p>\n\n  ").concat(plan.done ? '<button class="card ok" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>မနက်ဖြန် အသစ် ပြန်လာပါမယ်။ ဆက်လုပ်ချင်ရင် နှိပ်ပါ — နောက်ထပ် ၅ ပုဒ်</span></button>' : '<button class="card hl" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း</b><span>မေးခွန်း '.concat(my(plan.items.length), " ပုဒ် · ").concat(dueN ? "ပြန်မေး " + my(dueN) + " · " : "", "အသစ် ").concat(my(plan.items.length - dueN), " · အခန်းအားလုံးမှ</span></button>"), '\n  <div class="ltabs" role="tablist">').concat(LT.map((t, k) => '<button class="ltab'.concat(k === tab ? " on" : "", '" role="tab" aria-selected="').concat(k === tab, '" data-tab="').concat(k, '">').concat(t[0], "<small>").concat(t[1], "</small></button>")).join(""), '</div>\n  <div class="lpane" data-pane="0"').concat(paneOf(tab) === 0 ? "" : " hidden", ">\n  ").concat(L.chapters.some((c) => chState(L, c) === "fix") ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : "", "\n  ").concat(L.chapters.map((c, i) => '<button class="card" data-c="'.concat(i, '"><b>').concat(esc(c.title), "</b><span>").concat(esc(c.sub), '</span><span class="tag">').concat(esc(c.pages), " · မေးခွန်း ").concat(my(c.qs.length), " ခု</span>").concat(c.lessons ? '<span class="tag best">သင်ခန်းစာ '.concat(my(c.lessons.filter((_, i2) => store.get("les_" + c.id + "_" + i2, false)).length), " / ").concat(my(c.lessons.length), "</span>") : "").concat(bestTag(c.id, c.qs.length), '<span class="rb"><i style="width:').concat(readyOf(L, c) / c.qs.length * 100, '%"></i></span><span class="rbt">အသင့် ').concat(my(readyOf(L, c)), " / ").concat(my(c.qs.length), "</span>").concat(uBadge(chState(L, c)), "</button>")).join(""), '\n  <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>\n  </div>\n  ').concat(hasEx ? '<div class="lpane" data-pane="1"'.concat(paneOf(tab) === 1 ? "" : " hidden", ">") : "", "\n  ").concat((L.exams || []).length ? L.exams.map((x, i) => '<button class="card" data-x="'.concat(i, '"><b>').concat(esc(x.title), "</b><span>").concat(esc(x.sub), '</span><span class="tag">မေးခွန်း ').concat(my(x.qs.length), " ပုဒ် · အဖြေပါ ").concat(my(x.qs.filter((q) => !q.pending).length), " ပုဒ်</span>").concat(uBadge(exState(x)), "</button>")).join("") : "", "\n  ").concat(hasEx ? "</div>" : "", "\n  ").concat(hasTl ? '<div class="lpane" data-pane="2"'.concat(paneOf(tab) === 2 ? "" : " hidden", ">") : "", "\n  ").concat(L.chapters.length > 1 ? '<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>' : "", "\n  ").concat((L.glossary || []).length ? '<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် '.concat(my(L.glossary.length), " ခု</span></button>") : "", "\n  ").concat(hasTl ? "</div>" : "");
+    app.innerHTML = "<h1>".concat(esc(L.level), '</h1><p class="lead">').concat(esc(L.book), "<br>အသင့်ဖြစ်ပြီး မေးခွန်း ").concat(my(lr.r), " / ").concat(my(lr.t), "</p>\n\n  ").concat(plan.done ? '<button class="card ok" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>မနက်ဖြန် အသစ် ပြန်လာပါမယ်။ ဆက်လုပ်ချင်ရင် နှိပ်ပါ — နောက်ထပ် ၅ ပုဒ်</span></button>' : '<button class="card hl" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း</b><span>မေးခွန်း '.concat(my(plan.items.length), " ပုဒ် · ").concat(dueN ? "ပြန်မေး " + my(dueN) + " · " : "", "အသစ် ").concat(my(plan.items.length - dueN), " · အခန်းအားလုံးမှ</span></button>"), '\n  <div class="ltabs" role="tablist">').concat(LT.map((t, k) => '<button class="ltab'.concat(k === tab ? " on" : "", '" role="tab" aria-selected="').concat(k === tab, '" data-tab="').concat(k, '">').concat(t[0], "<small>").concat(t[1], "</small>").concat(t[2] ? '<span class="udot">'.concat(my(t[2]), "</span>") : "", "</button>")).join(""), '</div>\n  <div class="lpane" data-pane="0"').concat(paneOf(tab) === 0 ? "" : " hidden", ">\n  ").concat(L.chapters.some((c) => chState(L, c) === "fix") ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : "", "\n  ").concat(L.chapters.map((c, i) => '<button class="card" data-c="'.concat(i, '"><b>').concat(esc(c.title), "</b><span>").concat(esc(c.sub), '</span><span class="tag">').concat(esc(c.pages), " · မေးခွန်း ").concat(my(c.qs.length), " ခု</span>").concat(c.lessons ? '<span class="tag best">သင်ခန်းစာ '.concat(my(c.lessons.filter((_, i2) => store.get("les_" + c.id + "_" + i2, false)).length), " / ").concat(my(c.lessons.length), "</span>") : "").concat(bestTag(c.id, c.qs.length), '<span class="rb"><i style="width:').concat(readyOf(L, c) / c.qs.length * 100, '%"></i></span><span class="rbt">အသင့် ').concat(my(readyOf(L, c)), " / ").concat(my(c.qs.length), "</span>").concat(uBadge(chState(L, c)), "</button>")).join(""), '\n  <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>\n  </div>\n  ').concat(hasEx ? '<div class="lpane" data-pane="1"'.concat(paneOf(tab) === 1 ? "" : " hidden", ">") : "", "\n  ").concat((L.exams || []).length ? L.exams.map((x, i) => '<button class="card" data-x="'.concat(i, '"><b>').concat(esc(x.title), "</b><span>").concat(esc(x.sub), '</span><span class="tag">မေးခွန်း ').concat(my(x.qs.length), " ပုဒ် · အဖြေပါ ").concat(my(x.qs.filter((q) => !q.pending).length), " ပုဒ်</span>").concat(uBadge(exState(x)), "</button>")).join("") : "", "\n  ").concat(hasEx ? "</div>" : "", "\n  ").concat(hasTl ? '<div class="lpane" data-pane="2"'.concat(paneOf(tab) === 2 ? "" : " hidden", ">") : "", "\n  ").concat(L.chapters.length > 1 ? '<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>' : "", "\n  ").concat((L.glossary || []).length ? '<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် '.concat(my(L.glossary.length), " ခု</span></button>") : "", "\n  ").concat(hasTl ? "</div>" : "");
     bindAskCd();
     document.getElementById("dly").onclick = () => startDaily(li, plan.done);
     const mx = document.getElementById("mix");
@@ -1638,9 +1639,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function exState(X) {
     const s = seenGet();
     if (!(X.id in s.x)) return "new";
-    if (s.x[X.id] === X.v) return "";
+    const na = X.qs.filter((q) => !q.pending).length;
+    s.xa = s.xa || {};
+    if (s.x[X.id] === X.v) {
+      if (!(X.id in s.xa)) {
+        s.xa[X.id] = na;
+        store.set("seen", s);
+      }
+      return "";
+    }
+    if (na > (s.xa[X.id] || 0)) return "ans";
     if (X.qs.some((_, i) => store.get("exm_" + X.id + "_" + i, null))) return "fix";
     s.x[X.id] = X.v;
+    s.xa[X.id] = na;
     store.set("seen", s);
     return "";
   }
@@ -1653,6 +1664,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   function exSeen(X) {
     const s = seenGet();
     s.x[X.id] = X.v;
+    s.xa = s.xa || {};
+    s.xa[X.id] = X.qs.filter((q) => !q.pending).length;
     store.set("seen", s);
   }
   function qState(C, qi) {
@@ -1664,7 +1677,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     s.q[qkey(C, qi)] = C.qs[qi].hs;
     store.set("seen", s);
   }
-  const uBadge = (st2) => st2 === "fix" ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st2 === "new" ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : "";
+  const uBadge = (st2) => st2 === "fix" ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st2 === "new" ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st2 === "ans" ? '<span class="ubadge new">🪷 အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : "";
   const levelUpd = (L) => L.chapters.filter((C) => chState(L, C)).length + (L.exams || []).filter((X) => exState(X)).length;
   function srsRecord(L, C, qi, firstTry) {
     const s = srsGet(L), k = qkey(C, qi), t = today();
@@ -2397,7 +2410,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261209123002";
+  const BUILD = "20261209123341";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
