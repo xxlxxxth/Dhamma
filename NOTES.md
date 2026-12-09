@@ -195,3 +195,10 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Exam papers that gain answers show a blue "new answers" badge (seen.xa = answered count).
 - ba1-x1386a (2024 Jun): all 10 answered (pp. 1–366). B.A Part 1 old papers now COMPLETE (40/40).
 - l3-p6: Q2,4–10 answered 9 Dec from book pages + verified data items; warn where the unofficial question goes beyond the book. ALL old papers now answered.
+
+## Independent audit + transcript check (9 Dec 2026)
+- 4 fresh agents re-read the book pages for all 38 new exam answers (/home/claude/audit/*.out.json): 5 issues, all fixed
+  (wheat not barley p.94; Q9 quote wording p.299; circle "with a stick" p.240; x1387 Q10 commentators' answer not in book → reworded + warn;
+  L3 p.97 "ဗလဝ ဝိပဿနာ" not "အနိမိတ္တ"; p.142 "အဋ္ဌမ'မာဒိယန္တိ" sandhi form) — the last two also fixed in existing questions/cards.
+- Friend transcript checker: /home/claude/tools/tcheck.py <zip|out-dir> → lists quotes that don't match transcribed pages.
+  On tr1 (20 pages) it found 2 real quote errors (p.113 ယုံကြည်ချက်နဲ့မှ; p.36 Nagasena-name quote), fixed after page check.
