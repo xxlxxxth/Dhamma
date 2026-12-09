@@ -20,6 +20,28 @@ for L in data:
         c['v'] = _h([[q['hs'] for q in c['qs']], c.get('lessons')], 8)
     for x in L.get('exams', []):
         x['v'] = _h(x.get('qs'), 8)
+# --- old-question year tags on lessons (official papers only; a card page that an old answer also cites)
+_MM = str.maketrans('၀၁၂၃၄၅၆၇၈၉', '0123456789')
+def _pages(sx):
+    out = set()
+    for a, b in _re.findall(r'(\d+)(?:\s*[–-]\s*(\d+))?', str(sx).translate(_MM)):
+        a = int(a); b = int(b) if b else a
+        if 0 <= b - a < 40: out |= set(range(a, b + 1))
+    return out
+for L in data:
+    ex = []
+    for x in L.get('exams', []):
+        m = _re.search(r'([၀-၉]{4})', x.get('title', ''))
+        if not m or 'လေ့ကျင့်' in x.get('title', ''): continue
+        for q in x['qs']:
+            if not q.get('pending'): ex.append((m.group(1), _pages(q.get('pg', ''))))
+    for c in L['chapters']:
+        for ls in c.get('lessons', []):
+            cp = set()
+            for t, pg in ls['cards']: cp |= _pages(pg)
+            ys = sorted({y for y, ep in ex if cp & ep})
+            if ys: ls['oq'] = ys
+            else: ls.pop('oq', None)
 import time
 build_id = time.strftime('%Y%m%d%H%M%S')
 html = (root / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', json.dumps(data, ensure_ascii=False)).replace('/*BUILD*/', build_id)

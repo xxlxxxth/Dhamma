@@ -288,6 +288,14 @@ body.hasinst main{padding-bottom:260px}
 .sh{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}
 .ph .sh{width:14px;height:14px}
 .tk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.oqt{display:inline-block;background:#EEEDFE;color:#3C3489;border-radius:8px;padding:0 10px;font-size:.8rem;font-weight:700;margin:4px 0}
+.lrow .oqt{display:table;margin-top:4px}
+.lrem{background:#FAEEDA;color:#633806;border-radius:12px;padding:8px 12px;font-size:.9rem;line-height:1.8;margin:6px 0 14px}
+.lnb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnb .opt{justify-content:center;font-size:1.15rem}
+.lst{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.lroot{background:#E1F5EE;color:#085041;border-radius:10px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:8px}
+.lit{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);line-height:1.8}.lit:first-of-type{border-top:0}
+.lno{flex:none;width:2rem;height:2rem;border-radius:50%;background:#E1F5EE;color:#085041;display:grid;place-items:center;font-weight:700}
 .ntag{display:inline-block;background:#2f78c4;color:#fff;border-radius:8px;padding:0 8px;font-size:.75rem;margin-inline-start:8px;vertical-align:2px;animation:ubp 2.6s ease-in-out infinite;--pc:rgba(55,138,221,.6)}
 .trtb{display:flex;gap:8px;margin:0 0 10px}.trtb .btn{flex:1;margin:0}
 .trh{margin:18px 0 6px;color:var(--acc)}
@@ -636,11 +644,11 @@ function level(li){
   curView = () => level(li);
   const lr = levelReady(L), plan = dailyPlan(li);
   const s0 = srsGet(L), dueN = plan.items.filter(it => s0[qkey(L.chapters[it.ci], it.qi)]).length;
-  const hasEx = (L.exams||[]).length > 0, hasTl = L.chapters.length > 1 || (L.glossary||[]).length > 0 || (L.traits||[]).length > 0 || (L.vs||[]).length > 0;
+  const hasEx = (L.exams||[]).length > 0, hasTl = L.chapters.length > 1 || (L.glossary||[]).length > 0 || (L.traits||[]).length > 0 || (L.vs||[]).length > 0 || (L.lists||[]).length > 0;
   const nCh = L.chapters.filter(C => chState(L, C)).length, nEx = hasEx ? L.exams.filter(X => exState(X)).length : 0;
   const LT = [['အခန်းများ', my(L.chapters.length), nCh]];
   if (hasEx) LT.push(['မေးခွန်းဟောင်း', my(L.exams.length), nEx]);
-  if (hasTl) LT.push(['ကတ် / စမ်းသပ်', my((L.chapters.length > 1 ? 1 : 0) + ((L.glossary||[]).length ? 1 : 0) + ((L.traits||[]).length ? 1 : 0) + ((L.vs||[]).length ? 1 : 0))]);
+  if (hasTl) LT.push(['ကတ် / စမ်းသပ်', my((L.chapters.length > 1 ? 1 : 0) + ((L.glossary||[]).length ? 1 : 0) + ((L.traits||[]).length ? 1 : 0) + ((L.vs||[]).length ? 1 : 0) + ((L.lists||[]).length ? 1 : 0))]);
   const paneOf = k => k === 0 ? 0 : (k === 1 && hasEx ? 1 : 2);
   let tab = Math.min(store.get('ltab_' + L.id, 0), LT.length - 1);
   app.innerHTML = `<h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}<br>အသင့်ဖြစ်ပြီး မေးခွန်း ${my(lr.r)} / ${my(lr.t)}</p>
@@ -660,10 +668,12 @@ function level(li){
   ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
   ${(L.glossary||[]).length?`<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် ${my(L.glossary.length)} ခု</span></button>`:''}
   ${(L.traits||[]).length?`<button class="card" id="trt"><b>လက္ခဏာ ဇယား${newTag('trt')}</b><span>တရားတစ်ခုချင်းရဲ့ လက္ခဏာ၊ ဥပမာ။ အဓိပ္ပာယ်ကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ။</span><span class="tag">${my(L.traits.length)} ခု</span></button>`:''}
+  ${(L.lists||[]).length?`<button class="card" id="lsb"><b>ဘယ်နှခု? (စာရင်းများ)${newTag('ls')}</b><span>အရေအတွက်ကို အရင် ရွေးပါ။ မှန်ရင် စာရင်း အပြည့်အစုံ ပေါ်ပါမယ်။</span><span class="tag">${my(L.lists.length)} ခု</span></button>`:''}
   ${(L.vs||[]).length?`<button class="card" id="vsb"><b>ကွာခြားချက်များ${newTag('vs')}</b><span>တူသလို ထင်ရတဲ့ အရာ နှစ်ခုကို ဘေးချင်းယှဉ် ကြည့်ပါ။</span><span class="tag">${my(L.vs.length)} ခု</span></button>`:''}
   ${hasTl?'</div>':''}`;
   bindAskCd();
   const trt = document.getElementById('trt'); if (trt) trt.onclick = () => { store.set('nt_trt', 1); traitsView(li); };
+  const lsb = document.getElementById('lsb'); if (lsb) lsb.onclick = () => { store.set('nt_ls', 1); listsView(li, store.get('lst_'+L.id, 0) % L.lists.length); };
   const vsb = document.getElementById('vsb'); if (vsb) vsb.onclick = () => { store.set('nt_vs', 1); vsView(li); };
   document.getElementById('dly').onclick = () => startDaily(li, plan.done);
   const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
@@ -823,6 +833,28 @@ function vsView(li){
   app.innerHTML = `<h1>ကွာခြားချက်များ</h1><p class="lead">တူသလို ထင်ရပေမယ့် မတူတဲ့ အရာ နှစ်ခုကို ဘေးချင်းယှဉ်ပြထားပါတယ်။</p>
   ${L.vs.map(v=>`<div class="vsc"><p class="vst">${esc(v[0])}</p><div class="vsg"><div class="vsb"><div class="vsh">${esc(v[1])}</div><div class="vsx">${esc(v[2])}</div></div><div class="vsb"><div class="vsh">${esc(v[3])}</div><div class="vsx">${esc(v[4])}</div></div></div><span class="pg">(${esc(v[5])})</span></div>`).join('')}`;
   scrollTo(0,0); stagger(app);
+}
+const oqTag = ls => (ls.oq||[]).length ? `<span class="oqt">မေးခွန်းဟောင်း ${ls.oq.map(esc).join('၊ ')}</span>` : '';
+function listsView(li, k){
+  const L = DATA[li], n = L.lists.length; k = k || 0;
+  const it = L.lists[k], cnt = it[2].length;
+  backBtn('အခန်းများသို့', ()=>level(li));
+  const opts = [cnt]; [cnt-1, cnt+1, cnt+2, cnt-2, cnt+3].forEach(x => { if (x >= 2 && opts.length < 4 && opts.indexOf(x) < 0) opts.push(x); });
+  opts.sort((a,b)=>a-b);
+  app.innerHTML = `<div class="bar"><span>ဘယ်နှခု?</span><span>${my(k+1)} / ${my(n)}</span></div>
+  <p class="q">${esc(it[0])} — ဘယ်နှ${esc(it[1])} ရှိသလဲ။</p>
+  <div class="lnb">${opts.map(o=>`<button class="opt" data-n="${o}"><span>${my(o)} ${esc(it[1])}</span></button>`).join('')}</div>
+  <div id="fb"></div>`;
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+    const fb = document.getElementById('fb');
+    if (+b.dataset.n !== cnt) { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = '<div class="msg no">မမှန်သေးပါ — ထပ်စမ်းကြည့်ပါ</div>'; return; }
+    app.querySelectorAll('[data-n]').forEach(x => x.disabled = true); b.classList.add('right');
+    fb.innerHTML = `<div class="lst"><div class="lroot">${esc(it[0])} (${my(cnt)}) ${esc(it[1])}</div>${it[2].map((x,i)=>`<div class="lit"><span class="lno">${my(i+1)}</span><span>${esc(x)}</span></div>`).join('')}<span class="pg">(${esc(it[3])})</span></div>
+      ${k+1<n?`<button class="btn" id="nx">နောက်တစ်ခု</button>`:`<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>`}`;
+    document.getElementById('nx').onclick = () => { if (k+1<n) { store.set('lst_'+L.id, k+1); listsView(li, k+1); } else { store.set('lst_'+L.id, 0); level(li); } };
+    showFb(fb);
+  });
+  scrollTo(0,0);
 }
 function flash(li){
   const L = DATA[li];
@@ -1102,7 +1134,7 @@ function chapter(li, ci){
   app.innerHTML = `<h1>${esc(C.title)}</h1><p class="lead">${esc(C.sub)} · ${esc(C.pages)}</p>
   <div class="ltabs" role="tablist"><button class="ltab${ct===0?' on':''}" data-ct="0" role="tab">သင်ခန်းစာ<small>${my(nd)} / ${my(C.lessons.length)}</small></button><button class="ltab${ct===1?' on':''}" data-ct="1" role="tab">စာမေးပွဲ<small>မေးခွန်း ${my(C.qs.length)} ပုဒ်</small></button></div>
   <div data-cpane="0"${ct===0?'':' hidden'}><p class="lead small">အစကနေ လေ့လာရန်</p>
-  ${C.lessons.map((ls,i)=>{ const dn = store.get('les_'+C.id+'_'+i,false); return `<button class="lrow ${dn?'dn':''}" data-i="${i}"><span class="no">${dn?'✓':my(i+1)}</span><span><b>${esc(ls.t)}</b><small>${esc(ls.pages)}</small></span></button>`; }).join('')}
+  ${C.lessons.map((ls,i)=>{ const dn = store.get('les_'+C.id+'_'+i,false); return `<button class="lrow ${dn?'dn':''}" data-i="${i}"><span class="no">${dn?'✓':my(i+1)}</span><span><b>${esc(ls.t)}</b><small>${esc(ls.pages)}</small>${oqTag(ls)}</span></button>`; }).join('')}
   </div>
   <div data-cpane="1"${ct===1?'':' hidden'}><p class="lead small">လေ့လာပြီးသူများ စမ်းသပ်ရန်</p>
   <button class="btn" id="qz">မေးခွန်း ${my(C.qs.length)} ပုဒ် ဖြေမည်</button>${bestTag(C.id,C.qs.length)}</div>`;
@@ -1126,7 +1158,7 @@ function lesson(li, ci, i){
   const draw = () => {
     const p = phases[ph];
     if (p === 'read') {
-      app.innerHTML = head() + `<h2>${esc(LS.t)}</h2>${LS.cards.map(c=>`<div class="lcard">${esc(c[0])}<span class="pg">(${esc(c[1])})</span></div>`).join('')}<button class="btn" id="nx">နားလည်ပြီ — စစ်ကြည့်မည် ›</button>`;
+      app.innerHTML = head() + `<h2>${esc(LS.t)}</h2>${oqTag(LS)}<p class="lrem">သင်ခန်းစာသည် အနှစ်ချုပ်သာ ဖြစ်ပါတယ်။ စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုလည်း ဖတ်ပါ။</p>${LS.cards.map(c=>`<div class="lcard">${esc(c[0])}<span class="pg">(${esc(c[1])})</span></div>`).join('')}<button class="btn" id="nx">နားလည်ပြီ — စစ်ကြည့်မည် ›</button>`;
       document.getElementById('nx').onclick = next;
     } else if (p[0] === 'c') {
       const Q = LS.checks[+p.slice(1)], ord = shuffle(Q.o.map((_,k)=>k));
