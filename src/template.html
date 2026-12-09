@@ -288,6 +288,22 @@ body.hasinst main{padding-bottom:260px}
 .sh{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}
 .ph .sh{width:14px;height:14px}
 .tk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.ntag{display:inline-block;background:#2f78c4;color:#fff;border-radius:8px;padding:0 8px;font-size:.75rem;margin-inline-start:8px;vertical-align:2px;animation:ubp 2.6s ease-in-out infinite;--pc:rgba(55,138,221,.6)}
+.trtb{display:flex;gap:8px;margin:0 0 10px}.trtb .btn{flex:1;margin:0}
+.trh{margin:18px 0 6px;color:var(--acc)}
+.trow{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;line-height:1.9}
+.trow b{display:block}
+.hide{display:block;width:100%;text-align:start;border:2px dashed var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;margin:6px 0;font:inherit;color:var(--ink);min-height:44px}
+.hide span{visibility:hidden}.hide:before{content:'👆 နှိပ်ပြီး ကြည့်ပါ';position:absolute;color:var(--mut);font-size:.85rem}
+.hide{position:relative}.hide.open span{visibility:visible}.hide.open:before{content:none}.hide.open{border-style:solid;border-color:var(--acc)}
+.trs{display:block;font-size:.9rem;color:var(--mut)}
+.vsc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 14px}
+.vst{margin:0 0 8px;font-weight:700}
+.vsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vsb{border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.vsh{background:var(--accbg);color:var(--acc);font-weight:700;text-align:center;padding:6px 8px;line-height:1.7;border-bottom:2px solid var(--line)}
+.vsx{padding:8px 10px;font-size:.92rem;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.ntag{animation:none}}
 .lcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;font-size:1.02rem;line-height:2}
 .lcard .pg{display:block}
 .steps{display:flex;gap:6px;margin:4px 0 16px}.steps i{flex:1;height:8px;border-radius:5px;background:var(--line)}.steps i.on{background:var(--acc)}
@@ -620,11 +636,11 @@ function level(li){
   curView = () => level(li);
   const lr = levelReady(L), plan = dailyPlan(li);
   const s0 = srsGet(L), dueN = plan.items.filter(it => s0[qkey(L.chapters[it.ci], it.qi)]).length;
-  const hasEx = (L.exams||[]).length > 0, hasTl = L.chapters.length > 1 || (L.glossary||[]).length > 0;
+  const hasEx = (L.exams||[]).length > 0, hasTl = L.chapters.length > 1 || (L.glossary||[]).length > 0 || (L.traits||[]).length > 0 || (L.vs||[]).length > 0;
   const nCh = L.chapters.filter(C => chState(L, C)).length, nEx = hasEx ? L.exams.filter(X => exState(X)).length : 0;
   const LT = [['အခန်းများ', my(L.chapters.length), nCh]];
   if (hasEx) LT.push(['မေးခွန်းဟောင်း', my(L.exams.length), nEx]);
-  if (hasTl) LT.push(['ကတ် / စမ်းသပ်', my((L.chapters.length > 1 ? 1 : 0) + ((L.glossary||[]).length ? 1 : 0))]);
+  if (hasTl) LT.push(['ကတ် / စမ်းသပ်', my((L.chapters.length > 1 ? 1 : 0) + ((L.glossary||[]).length ? 1 : 0) + ((L.traits||[]).length ? 1 : 0) + ((L.vs||[]).length ? 1 : 0))]);
   const paneOf = k => k === 0 ? 0 : (k === 1 && hasEx ? 1 : 2);
   let tab = Math.min(store.get('ltab_' + L.id, 0), LT.length - 1);
   app.innerHTML = `<h1>${esc(L.level)}</h1><p class="lead">${esc(L.book)}<br>အသင့်ဖြစ်ပြီး မေးခွန်း ${my(lr.r)} / ${my(lr.t)}</p>
@@ -643,8 +659,12 @@ function level(li){
   ${hasTl?`<div class="lpane" data-pane="2"${paneOf(tab)===2?'':' hidden'}>`:''}
   ${L.chapters.length>1?`<button class="card hl" id="mix"><b>အခန်းများ ရောနှော စမ်းသပ်မည်</b><span>အခန်းတွေကို ရွေးပြီး မေးခွန်းအရေအတွက် သတ်မှတ်၍ ဖြေပါ။ ပြီးရင် အခန်းအလိုက် အမှားများကို ပြန်ကြည့်နိုင်ပါတယ်။</span></button>`:''}
   ${(L.glossary||[]).length?`<button class="card" id="fc"><b>ပါဠိ ဝေါဟာရ ကတ်များ</b><span>ဝေါဟာရကို ကြည့်ပြီး အဓိပ္ပာယ်ကို စဉ်းစားပါ။ ကတ်ကို နှိပ်ရင် အဖြေ ပေါ်ပါမယ်။</span><span class="tag">ကတ် ${my(L.glossary.length)} ခု</span></button>`:''}
+  ${(L.traits||[]).length?`<button class="card" id="trt"><b>လက္ခဏာ ဇယား${newTag('trt')}</b><span>တရားတစ်ခုချင်းရဲ့ လက္ခဏာ၊ ဥပမာ။ အဓိပ္ပာယ်ကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ။</span><span class="tag">${my(L.traits.length)} ခု</span></button>`:''}
+  ${(L.vs||[]).length?`<button class="card" id="vsb"><b>ကွာခြားချက်များ${newTag('vs')}</b><span>တူသလို ထင်ရတဲ့ အရာ နှစ်ခုကို ဘေးချင်းယှဉ် ကြည့်ပါ။</span><span class="tag">${my(L.vs.length)} ခု</span></button>`:''}
   ${hasTl?'</div>':''}`;
   bindAskCd();
+  const trt = document.getElementById('trt'); if (trt) trt.onclick = () => { store.set('nt_trt', 1); traitsView(li); };
+  const vsb = document.getElementById('vsb'); if (vsb) vsb.onclick = () => { store.set('nt_vs', 1); vsView(li); };
   document.getElementById('dly').onclick = () => startDaily(li, plan.done);
   const mx = document.getElementById('mix'); if (mx) mx.onclick = () => mixSetup(li);
   const fc = document.getElementById('fc'); if (fc) fc.onclick = () => flash(li);
@@ -782,6 +802,28 @@ function result(){
   scrollTo(0,0);
 }
 
+const newTag = k => store.get('nt_'+k, 0) ? '' : '<span class="ntag">အသစ်</span>';
+function traitsView(li){
+  const L = DATA[li];
+  backBtn('အခန်းများသို့', ()=>level(li));
+  let prev = '';
+  app.innerHTML = `<h1>လက္ခဏာ ဇယား</h1><p class="lead">အဓိပ္ပာယ်ကို မကြည့်ခင် ကိုယ့်ဘာသာ အရင် စဉ်းစားပါ။ ဖုံးထားတဲ့ နေရာကို နှိပ်ရင် ပေါ်ပါမယ်။</p>
+  <div class="trtb"><button class="btn alt" id="tall">အားလုံး ဖွင့်မည်</button><button class="btn alt" id="tnone">အားလုံး ဖုံးမည်</button></div>
+  ${L.traits.map((t,i)=>{ const h = t[0] !== prev ? `<h3 class="trh">${esc(t[0])}</h3>` : ''; prev = t[0];
+    return `${h}<div class="trow"><b>${esc(t[1])}</b><button class="hide" data-h="${i}"><span>${esc(t[2])}</span></button>${t[3]?`<span class="trs">ဥပမာ — ${esc(t[3])}</span>`:''}<span class="pg">(${esc(t[4])})</span></div>`; }).join('')}`;
+  const all = on => app.querySelectorAll('.hide').forEach(b => b.classList.toggle('open', on));
+  app.querySelectorAll('.hide').forEach(b => b.onclick = () => b.classList.toggle('open'));
+  document.getElementById('tall').onclick = () => all(true);
+  document.getElementById('tnone').onclick = () => all(false);
+  scrollTo(0,0); stagger(app);
+}
+function vsView(li){
+  const L = DATA[li];
+  backBtn('အခန်းများသို့', ()=>level(li));
+  app.innerHTML = `<h1>ကွာခြားချက်များ</h1><p class="lead">တူသလို ထင်ရပေမယ့် မတူတဲ့ အရာ နှစ်ခုကို ဘေးချင်းယှဉ်ပြထားပါတယ်။</p>
+  ${L.vs.map(v=>`<div class="vsc"><p class="vst">${esc(v[0])}</p><div class="vsg"><div class="vsb"><div class="vsh">${esc(v[1])}</div><div class="vsx">${esc(v[2])}</div></div><div class="vsb"><div class="vsh">${esc(v[3])}</div><div class="vsx">${esc(v[4])}</div></div></div><span class="pg">(${esc(v[5])})</span></div>`).join('')}`;
+  scrollTo(0,0); stagger(app);
+}
 function flash(li){
   const L = DATA[li];
   let deck = L.glossary.map((g,i)=>i), pos = 0;
