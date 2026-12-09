@@ -194,4 +194,4 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - ba1-x1386b (2024 Dec): all 10 answered (pp. 12–317); Pali quotes blind-checked (blind2), unverified Pali left out.
 - Exam papers that gain answers show a blue "new answers" badge (seen.xa = answered count).
 - ba1-x1386a (2024 Jun): all 10 answered (pp. 1–366). B.A Part 1 old papers now COMPLETE (40/40).
-- Still pending: l3-p6 (8).
+- l3-p6: Q2,4–10 answered 9 Dec from book pages + verified data items; warn where the unofficial question goes beyond the book. ALL old papers now answered.
