@@ -212,3 +212,15 @@ Read scanned pages four to an image (pdftoppm -r 115, 2×2 grid) — still legib
 - Next: B.A lessons (26 chapters) after the exam. Planned features (after exam, user-approved direction): လက္ခဏာ ဇယား (tap-to-reveal),
   ကွာခြားချက် Vs cards (heading separate from meaning), ဘယ်နှခု? list drill with branch diagram — all in "ကတ် / စမ်းသပ်" tab + inside lessons + as MCQs.
   Source of topic ideas: an old student's B.A notes (photos 9 Dec) — topics only; every fact from the textbook (some of his similes differ from the book).
+
+## STANDING RULE — recheck every time, without being asked (user, 9 Dec 2026)
+After producing any content, run an independent recheck straight away (a different method or a fresh agent that did not see
+the drafting), fix what it finds on the printed page, and only then call it done. Where it applies:
+1. Exam question text (new papers): blind transcription by a fresh agent + code diff vs my transcription.
+2. Exam model answers: fresh agents re-read the cited book pages and check every fact, quote and page number (as in /home/claude/audit).
+3. Quotes (Pali or Burmese in quote marks): exact-match check vs page (tcheck.py on friend transcripts, or zoomed 200-dpi crop).
+4. New MCQs and lesson cards / checks: fresh agent checks correct option + page; wrong options must come from the book.
+5. Lists / Vs cards / traits: item count, order and spelling vs page.
+6. Page numbers (book page vs PDF page offsets) on everything.
+7. App changes: t21.py + Playwright screenshot before every push.
+Report findings + fixes to the user in one line each.
