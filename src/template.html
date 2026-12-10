@@ -1049,7 +1049,7 @@ function listsView(li, k){
     if (+b.dataset.n !== cnt) { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = '<div class="msg no">မမှန်သေးပါ — ထပ်စမ်းကြည့်ပါ</div>'; return; }
     app.querySelectorAll('[data-n]').forEach(x => x.disabled = true); b.classList.add('right');
     const dn = store.get('lsd_'+L.id, []); if (dn.indexOf(k) < 0) { dn.push(k); store.set('lsd_'+L.id, dn); }
-    fb.innerHTML = `<div class="lst"><div class="lroot">${esc(it[0])} (${my(cnt)}) ${esc(it[1])}</div>${it[2].map((x,i)=>`<div class="lit"><span class="lno">${my(i+1)}</span><span>${esc(x)}</span></div>`).join('')}<div class="hook"><b>မှတ်စရာ</b> ${it[2].map(x=>esc(syl1(x))).join(' · ')}</div><span class="pg">(${esc(it[3])})</span></div>
+    fb.innerHTML = `<div class="lst"><div class="lroot">${esc(it[0])} (${my(cnt)}) ${esc(it[1])}</div>${it[2].map((x,i)=>`<div class="lit"><span class="lno">${my(i+1)}</span><span>${esc(x)}</span></div>`).join('')}<div class="hook"><b>မှတ်စရာ</b> ${esc((L.hooks||{})[it[0]] || it[2].map(x=>syl1(x)).join(' · '))}</div><span class="pg">(${esc(it[3])})</span></div>
       ${it[4]==='seq'?`<button class="btn alt" id="ord">အစဉ်လိုက် စီကြည့်မည်</button>`:''}
       ${k+1<n?`<button class="btn" id="nx">နောက်တစ်ခု</button>`:`<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>`}`;
     document.getElementById('nx').onclick = () => { if (k+1<n) { store.set('lst_'+L.id, k+1); listsView(li, k+1); } else { listTopics(li); } };
