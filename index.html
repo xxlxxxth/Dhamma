@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210045802-->
+<!--build:20261210054659-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -55,6 +55,11 @@ html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulatio
 .lhint{color:var(--acc);font-size:.85rem;margin-top:6px;transition:opacity .4s}
 .wis{display:none;text-align:start;background:var(--accbg);border-radius:14px;padding:12px 14px;margin:14px 0 0;line-height:1.9;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
 .wis.on{opacity:1;transform:none}
+.wis .wwd{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(3px);transition:opacity .45s,transform .45s,filter .45s}
+.wis.on .wwd{opacity:1;transform:none;filter:none}
+.wis .src.wwd{display:block}
+.lite .wis .wwd,html.lite .wis .wwd{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.wis .wwd{opacity:1;transform:none;filter:none;transition:none}}
 .wis p{margin:0}
 .wis .src{display:block;color:var(--soft);font-size:.8rem;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.lotusb.lh .ring{animation:none;opacity:.8}}
@@ -792,17 +797,23 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       box.classList.remove("on");
       const show2 = () => {
         const w = nextW();
-        box.innerHTML = "<p>".concat(esc(w[0]), '</p><span class="src">— ').concat(w[1] ? esc(w[1]) + " · " : "").concat(WISSRC[w[2]], " · စာမျက်နှာ ").concat(my(w[3]), "</span>");
+        const ws = w[0].split(/\s+/), dl = Math.min(0.12, 2.2 / ws.length);
+        box.innerHTML = "<p>".concat(ws.map((x, i) => '<span class="wwd" style="transition-delay:'.concat((0.1 + i * dl).toFixed(2), 's">').concat(esc(x), "</span>")).join(" "), '</p><span class="src wwd" style="transition-delay:').concat((0.25 + ws.length * dl).toFixed(2), 's">— ').concat(w[1] ? esc(w[1]) + " · " : "").concat(WISSRC[w[2]], " · စာမျက်နှာ ").concat(my(w[3]), "</span>");
         box.style.display = "block";
         void box.offsetWidth;
         box.classList.add("on");
-        busy = false;
       };
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
         show2();
+        busy = false;
         return;
       }
-      anim(0, 1, 350, () => anim(1, 0, 1400, show2));
+      anim(0, 1, 350, () => {
+        anim(1, 0, 1400, () => {
+          busy = false;
+        });
+        setTimeout(show2, 500);
+      });
     };
   }
   const HICO = { "book2": '<path d="M19 4v16h-12a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12z"/><path d="M19 16h-12a2 2 0 0 0-2 2"/><path d="M9 8h6"/>', "paper": '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1M9 13h6M9 17h6"/>', "listnum": '<path d="M11 6h9M11 12h9M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .6-.5 1-1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/>', "lr": '<path d="M21 17h-18M6 10l-3-3l3-3M3 7h18M18 20l3-3l-3-3"/>', "leaf": '<path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12v-2h-4c-9 0-12 4-12 9c0 1 0 3 2 5h3z"/>', "cards": '<rect x="4" y="6" width="11" height="15" rx="2" transform="rotate(-12 9.5 13.5)"/><path d="M15 4h2a2 2 0 0 1 2 2v12"/>', "shuffle": '<path d="M18 4l3 3l-3 3M18 20l3-3l-3-3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a5 5 0 0 0-3 1M9 16a5 5 0 0 1-3 1h-3"/>', "school": '<path d="M22 9l-10-4l-10 4l10 4l10-4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/>', "cert": '<circle cx="15" cy="15" r="3"/><path d="M13 17.5v4.5l2-1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-1 1.7"/><path d="M6 9h12M6 12h3M6 15h2"/>', "book": '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/>', "phone": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2M12 17v.01"/>', "share": '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/>', "sun": '<circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/>' };
@@ -2779,7 +2790,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210045802";
+  const BUILD = "20261210054659";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
