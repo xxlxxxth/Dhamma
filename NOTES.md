@@ -230,3 +230,4 @@ Report findings + fixes to the user in one line each.
 - 10 Dec: animations/transitions only where most phones handle them; LITE flag (reduced motion / ≤2 GB RAM / ≤2 cores) turns them off.
 - data.json is now the source for lists (les/lists.py is outdated: do NOT rerun it).
 - B.A page offset: book p.131 = PDF 139 (offset +8 already from p.131; r.py's +9 is right only up to p.130).
+- B.A r.py offset also wrong near p.490 (off by 2). Always trust the printed header.
