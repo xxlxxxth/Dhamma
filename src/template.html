@@ -550,7 +550,7 @@ function navSet(fn, label){
   try {
     const key = fn ? (label || '') + '|' + String(fn) : '';
     const depth = (history.state && history.state.dq) || 0;
-    if (!fn) { navStack = []; if (depth > 0 && !navPop) { navSkip++; history.go(-depth); } return; }
+    if (!fn) { navStack = []; if (depth > 0) { if (!navPop) { navSkip++; history.go(-depth); } else setTimeout(() => { const d = (history.state && history.state.dq) || 0; if (d > 0 && !navFn) { navSkip++; history.go(-d); } }, 450); } return; }
     if (navPop) { navStack[Math.max(0, depth - 1)] = key; navStack.length = Math.max(1, depth); return; }
     if (navStack[depth - 1] === key) return;          // same screen drawn again
     history.pushState({ dq: depth + 1 }, ''); navStack[depth] = key; navStack.length = depth + 1;
@@ -816,6 +816,7 @@ function mixSetup(li){
   draw(); scrollTo(0,0);
 }
 
+function stBack(){ const L = DATA[st.li], ci = st.bestId ? L.chapters.findIndex(c => c.id === st.bestId) : -1; if (ci >= 0 && L.chapters[ci].lessons) chapter(st.li, ci); else level(st.li); }
 function begin(li, items, title, bestId){
   st = { li, title, bestId, items: shuffle(items).map(it => ({...it, order: shuffle([0,1,2,3]), wrong: [] })), pos: 0 };
   show();
@@ -825,7 +826,7 @@ function cur(){ const it = st.items[st.pos]; return { it, C: DATA[st.li].chapter
 
 function show(){
   const cc = cur(), it = cc.it, C = cc.C, Q = cc.Q, n = st.items.length;
-  backBtn('ထွက်မည်', ()=>level(st.li));
+  backBtn('ထွက်မည်', stBack);
   app.innerHTML = `<div class="bar"><span>${esc(st.title)}${st.bestId?'':' · '+esc(C.title)}</span><span>မေးခွန်း ${my(st.pos+1)} / ${my(n)}</span></div>
   <div class="track"><i style="width:${st.pos/n*100}%"></i></div>
   ${(q => q === 'fix' ? '<span class="qtag">ပြင်ဆင်ထား</span>' : q === 'new' ? '<span class="qtag new">မေးခွန်းအသစ်</span>' : '')(qState(C, it.qi))}${Q.k==='think'?'<span class="tk">ဆက်စပ်စဉ်းစား</span>':''}<p class="q">${esc(Q.p)}</p>
@@ -889,7 +890,7 @@ function result(){
       : `<div class="allok">ဤအခန်းမှ မေးခွန်းအားလုံး ပထမအကြိမ်တည်းနဲ့ မှန်ပါတယ်။</div>`}
     </div>`;
   }).join('');
-  backBtn('အခန်းများသို့', ()=>level(st.li));
+  backBtn('အခန်းများသို့', stBack);
   app.innerHTML = `<h2>${esc(st.title)} — ပြီးဆုံးပါပြီ</h2>
   <div class="score"><div>ပထမအကြိမ်တည်းနဲ့ မှန်တာ</div><div class="big">${my(first)} / ${my(n)}</div><div>(${my(pct)} ရာခိုင်နှုန်း)</div>
   <div>${first===n?'အားလုံး မှန်ပါတယ်။ သာဓု ... သာဓု ... သာဓု':'အောက်မှာ အခန်းအလိုက် အမှားများကို ပြန်လည်လေ့လာနိုင်ပါတယ်။'}</div></div>

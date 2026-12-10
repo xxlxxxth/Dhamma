@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210043916-->
+<!--build:20261210044639-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -644,9 +644,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const depth = history.state && history.state.dq || 0;
       if (!fn) {
         navStack = [];
-        if (depth > 0 && !navPop) {
-          navSkip++;
-          history.go(-depth);
+        if (depth > 0) {
+          if (!navPop) {
+            navSkip++;
+            history.go(-depth);
+          } else setTimeout(() => {
+            const d = history.state && history.state.dq || 0;
+            if (d > 0 && !navFn) {
+              navSkip++;
+              history.go(-d);
+            }
+          }, 450);
         }
         return;
       }
@@ -1151,6 +1159,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     draw();
     scrollTo(0, 0);
   }
+  function stBack() {
+    const L = DATA[st.li], ci = st.bestId ? L.chapters.findIndex((c) => c.id === st.bestId) : -1;
+    if (ci >= 0 && L.chapters[ci].lessons) chapter(st.li, ci);
+    else level(st.li);
+  }
   function begin(li, items, title, bestId) {
     st = { li, title, bestId, items: shuffle(items).map((it) => __spreadProps(__spreadValues({}, it), { order: shuffle([0, 1, 2, 3]), wrong: [] })), pos: 0 };
     show();
@@ -1161,7 +1174,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   function show() {
     const cc = cur(), it = cc.it, C = cc.C, Q = cc.Q, n = st.items.length;
-    backBtn("ထွက်မည်", () => level(st.li));
+    backBtn("ထွက်မည်", stBack);
     app.innerHTML = '<div class="bar"><span>'.concat(esc(st.title)).concat(st.bestId ? "" : " · " + esc(C.title), "</span><span>မေးခွန်း ").concat(my(st.pos + 1), " / ").concat(my(n), '</span></div>\n  <div class="track"><i style="width:').concat(st.pos / n * 100, '%"></i></div>\n  ').concat(/* @__PURE__ */ ((q) => q === "fix" ? '<span class="qtag">ပြင်ဆင်ထား</span>' : q === "new" ? '<span class="qtag new">မေးခွန်းအသစ်</span>' : "")(qState(C, it.qi))).concat(Q.k === "think" ? '<span class="tk">ဆက်စပ်စဉ်းစား</span>' : "", '<p class="q">').concat(esc(Q.p), "</p>\n  <div>").concat(it.order.map((oi, k) => '<button class="opt" data-o="'.concat(oi, '"><span class="k">').concat(KEYS[k], "</span><span>").concat(esc(Q.o[oi]), "</span></button>")).join(""), '</div>\n  <div id="fb"></div>');
     app.querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.o, b));
     scrollTo(0, 0);
@@ -1244,7 +1257,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return '<div class="miss"><p>'.concat(esc(Q.p), '</p>\n      <div class="y">✗ သင်ရွေးခဲ့သည် — ').concat(i.wrong.map((w) => esc(Q.o[w])).join("၊ "), '</div>\n      <div class="r">✓ အဖြေမှန် — ').concat(esc(Q.o[Q.a]), '</div>\n      <div class="e">').concat(esc(Q.e), ' <span class="pg">(').concat(esc(Q.pg), ")</span></div></div>");
       }).join("") : '<div class="allok">ဤအခန်းမှ မေးခွန်းအားလုံး ပထမအကြိမ်တည်းနဲ့ မှန်ပါတယ်။</div>', "\n    </div>");
     }).join("");
-    backBtn("အခန်းများသို့", () => level(st.li));
+    backBtn("အခန်းများသို့", stBack);
     app.innerHTML = "<h2>".concat(esc(st.title), ' — ပြီးဆုံးပါပြီ</h2>\n  <div class="score"><div>ပထမအကြိမ်တည်းနဲ့ မှန်တာ</div><div class="big">').concat(my(first), " / ").concat(my(n), "</div><div>(").concat(my(pct), " ရာခိုင်နှုန်း)</div>\n  <div>").concat(first === n ? "အားလုံး မှန်ပါတယ်။ သာဓု ... သာဓု ... သာဓု" : "အောက်မှာ အခန်းအလိုက် အမှားများကို ပြန်လည်လေ့လာနိုင်ပါတယ်။", "</div></div>\n  ").concat((() => {
       const lb = ENC[L.id] || [];
       const PERFECT = [["ပထမအကြိမ်မှာပဲ အားလုံး မှန်ပါတယ်။ ကိုယ်ထင်ထားတာထက် ပိုသိနေပါပြီ။ ဆက်လေ့လာပါ 🙂", ""], ENC.gen[0]].concat(lb.filter((x) => /၃၀၄|၂၀၀/.test(x[1])));
@@ -2811,7 +2824,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210043916";
+  const BUILD = "20261210044639";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
