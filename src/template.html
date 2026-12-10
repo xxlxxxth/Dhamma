@@ -350,7 +350,9 @@ body.hasinst main{padding-bottom:260px}
 .ltop.dn .lq{background:var(--okbg);color:var(--ok)}
 .vtt{font-weight:700;line-height:1.8}
 .vfl{transition:transform .65s cubic-bezier(.35,.6,.25,1),height .38s cubic-bezier(.3,.7,.3,1)!important}
-.vcard{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.vcard.lift{transform:scale(1.035)}
+.vcard{transition:transform .35s cubic-bezier(.3,1.4,.5,1);position:relative}.vcard.open{z-index:2}
+.vcard.fadeb .vfl{transition:height .4s cubic-bezier(.3,.7,.3,1)!important}.vcard.fadeb .vtt{animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.vcard.lift{transform:scale(1.035)}
 .vcard{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 12px;font:inherit;color:var(--ink);perspective:1000px;text-align:start}
 .vfl{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.35,.6,.25,1),min-height .35s}
 .vfl>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px}
@@ -934,7 +936,7 @@ function vsView(li){
     <span class="vfa"><span class="vtt">${esc(v[0])}</span></span>
     <span class="vfb"><span class="vsg"><span class="vsb"><span class="vsh">${esc(v[1])}</span><span class="vsx">${esc(v[2])}</span></span><span class="vsb"><span class="vsh">${esc(v[3])}</span><span class="vsx">${esc(v[4])}</span></span></span><span class="pg">(${esc(v[5])})</span></span>
   </span></button>`).join('')}`;
-  const CM = (/[?&]card=([ab0])/.exec(location.search) || [])[1] || 'a', smooth = !LITE && CM !== '0';
+  const CM = (/[?&]card=(b1|b2|a|b|0)/.exec(location.search) || [])[1] || 'b1', smooth = !LITE && CM !== '0', CB = CM[0];
   app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
     const fl = b.querySelector('.vfl');
     if (b.dataset.busy) return;
@@ -942,19 +944,26 @@ function vsView(li){
       b.setAttribute('aria-expanded','false');
       if (!smooth) { b.classList.remove('flip'); setTimeout(() => b.classList.remove('open'), 650); return; }
       b.dataset.busy = 1; const h1 = fl.offsetHeight; b.classList.remove('open'); const h0 = fl.offsetHeight; b.classList.add('open');
-      fl.style.height = h1 + 'px'; if (CM === 'b') b.classList.add('lift');
-      b.classList.remove('flip');
-      setTimeout(() => { fl.style.height = h0 + 'px'; b.classList.remove('lift'); }, CM === 'a' ? 600 : 150);
-      setTimeout(() => { b.classList.remove('open'); fl.style.height = ''; delete b.dataset.busy; }, CM === 'a' ? 1000 : 750);
+      fl.style.height = h1 + 'px';
+      if (CM === 'b2') {   // no flip back: the open card fades to its title while it shrinks
+        b.classList.add('fadeb'); void fl.offsetWidth; b.classList.remove('flip'); void fl.offsetWidth;
+        requestAnimationFrame(() => { fl.style.height = h0 + 'px'; });
+        setTimeout(() => { b.classList.remove('open', 'fadeb'); fl.style.height = ''; delete b.dataset.busy; }, 450);
+        return;
+      }
+      if (CB === 'b') b.classList.add('lift');
+      b.classList.remove('flip');   // flip back first, shrink only after the flip has finished
+      setTimeout(() => { b.classList.remove('lift'); fl.style.height = h0 + 'px'; }, 620);
+      setTimeout(() => { b.classList.remove('open'); fl.style.height = ''; delete b.dataset.busy; }, 1020);
       return;
     }
     b.setAttribute('aria-expanded','true');
     if (!smooth) { b.classList.add('open'); void b.offsetWidth; requestAnimationFrame(() => b.classList.add('flip')); return; }
     b.dataset.busy = 1; const h0 = fl.offsetHeight; b.classList.add('open'); const h1 = fl.offsetHeight;
     fl.style.height = h0 + 'px'; void fl.offsetWidth; fl.style.height = h1 + 'px';
-    if (CM === 'b') { b.classList.add('lift'); b.classList.add('flip'); setTimeout(() => b.classList.remove('lift'), 600); }
+    if (CB === 'b') { b.classList.add('lift'); b.classList.add('flip'); setTimeout(() => b.classList.remove('lift'), 600); }
     else setTimeout(() => b.classList.add('flip'), 380);
-    setTimeout(() => { fl.style.height = ''; delete b.dataset.busy; }, CM === 'a' ? 1050 : 750);
+    setTimeout(() => { fl.style.height = ''; delete b.dataset.busy; }, CB === 'a' ? 1050 : 750);
     if (!store.get('nt_vs',0)) store.set('nt_vs',1);
   });
   scrollTo(0,0); stagger(app);
