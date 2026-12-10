@@ -535,28 +535,40 @@ document.getElementById('mlight').onclick = () => { applyTheme('light'); tip(doc
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { requestAnimationFrame(fitTop); navSet(label ? fn : null); topl.innerHTML = label ? `<button class="back" id="bk" aria-label="${label}"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+const backBtn = (label, fn) => { requestAnimationFrame(fitTop); navSet(label ? fn : null, label); topl.innerHTML = label ? `<button class="back" id="bk" aria-label="${label}"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>` : ''; if (label) document.getElementById('bk').onclick = () => goBack(true); };
 
 // --- system back (Android back button / gesture, iOS Safari edge swipe) + own edge swipe for home-screen app
 const LITE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2); } catch(e) { return false; } })();
 if (LITE) document.documentElement.classList.add('lite');
 const INTRO = (() => { try { const m = /[?&]intro=([ab0])/.exec(location.search); return m ? (m[1] === '0' ? '' : m[1]) : 'b'; } catch(e) { return 'b'; } })();
 if (INTRO) document.documentElement.classList.add('fly', 'i' + INTRO);
-let navFn = null, navSkip = false;
-function navSet(fn){
+let navFn = null, navSkip = 0, navPop = false, navOwnAnim = false, navStack = [];
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// one history entry per screen, so the phone's own back (and iPhone Safari's swipe preview) shows the real previous screen
+function navSet(fn, label){
   navFn = fn;
   try {
-    const st = history.state && history.state.dq;
-    if (fn && !st) history.pushState({ dq: 1 }, '');
-    else if (!fn && st) { navSkip = true; history.back(); }
+    const key = fn ? (label || '') + '|' + String(fn) : '';
+    const depth = (history.state && history.state.dq) || 0;
+    if (!fn) { navStack = []; if (depth > 0 && !navPop) { navSkip++; history.go(-depth); } return; }
+    if (navPop) { navStack[Math.max(0, depth - 1)] = key; navStack.length = Math.max(1, depth); return; }
+    if (navStack[depth - 1] === key) return;          // same screen drawn again
+    history.pushState({ dq: depth + 1 }, ''); navStack[depth] = key; navStack.length = depth + 1;
   } catch(e) {}
 }
+function slideIn(){ if (LITE) return; app.classList.remove('slin'); void app.offsetWidth; app.classList.add('slin'); setTimeout(() => app.classList.remove('slin'), 400); }
 function goBack(anim){
-  const f = navFn; if (!f) return;
-  if (anim && !LITE) { app.classList.remove('slin'); void app.offsetWidth; app.classList.add('slin'); setTimeout(() => app.classList.remove('slin'), 400); }
-  f();
+  if (!navFn) return;
+  const depth = (history.state && history.state.dq) || 0;
+  if (depth > 0) { navOwnAnim = !!anim; history.back(); return; }   // popstate does the work
+  const f = navFn; if (anim) slideIn(); f();
 }
-addEventListener('popstate', () => { if (navSkip) { navSkip = false; return; } if (navFn) goBack(true); });
+addEventListener('popstate', () => {
+  if (navSkip) { navSkip--; return; }
+  const f = navFn; if (!f) return;
+  const anim = navOwnAnim || !IOS; navOwnAnim = false;      // iPhone Safari's own swipe already animates
+  navPop = true; try { if (anim) slideIn(); f(); } finally { navPop = false; }
+});
 (function(){
   const iosSA = navigator.standalone === true;
   if (!iosSA || LITE) return;
