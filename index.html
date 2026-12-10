@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210083922-->
+<!--build:20261210084332-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -875,7 +875,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const Lg = groups[d], n = daysLeft(Lg[0]);
       if (n <= 1) return countdownHTML(Lg);
       const x = dayToDate(examDay(Lg[0]));
-      return '<div class="cdrow"><span>စာမေးပွဲ ('.concat(my(x.d), " ").concat(MONTHS[x.m], ")<small>").concat(Lg.map((L) => '<span class="cdl">'.concat(esc(L.level), "</span>")).join(""), "</small></span><b>").concat(my(n), " ရက်လို</b></div>");
+      return '<div class="cdrow"><span>စာမေးပွဲ ('.concat(MONTHS[x.m], " ").concat(my(x.d), ")<small>").concat(Lg.map((L) => '<span class="cdl">'.concat(esc(L.level), "</span>")).join(""), "</small></span><b>").concat(my(n), " ရက်လို</b></div>");
     }).join("");
   }
   const doneCh = (L) => L.chapters.filter((c) => store.get("best_" + c.id, null) != null).length;
@@ -2881,7 +2881,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210083922";
+  const BUILD = "20261210084332";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
