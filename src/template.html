@@ -99,6 +99,7 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 #so .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 #so .chip{border:1.5px solid var(--acc);color:var(--acc);background:none;border-radius:18px;padding:4px 14px;font:inherit;font-size:.95rem;min-height:40px}
 #so .chip.on{background:var(--acc);color:var(--onacc)}
+#so .sfl{margin:4px 0 4px;color:var(--soft);font-size:.8rem}
 #so .sdid{background:var(--accbg);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.92rem;line-height:1.8}
 #so .sr{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;font:inherit;color:var(--ink);line-height:1.8}
 #so .sr .srk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 8px;font-size:.78rem;font-weight:700}
@@ -2087,7 +2088,7 @@ function openSearch(rs, restored){
   if (soOpen) return; if (!SIDX) SIDX = buildIdx();
   rs = rs && rs.q !== undefined ? rs : null;
   if (!store.get('nt_srch', 0)) { store.set('nt_srch', 1); const t = document.querySelector('#srch .ntg'); if (t) t.remove(); }
-  soOpen = true; soRest = !!restored; let lv = rs ? rs.lv : -1, last = '';
+  soOpen = true; soRest = !!restored; const lastLi = DATA.findIndex(x => x.id === store.get('lastL', null)); let lv = rs ? rs.lv : lastLi, kd = rs ? rs.kd || '' : '', last = '';
   if (!restored) { soOrigin = curView; srCtx = null; }
   const so = document.createElement('div'); so.id = 'so'; so.setAttribute('role', 'dialog'); so.setAttribute('aria-label', 'ရှာဖွေရန်');
   so.innerHTML = `<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>
@@ -2099,21 +2100,28 @@ function openSearch(rs, restored){
   const run = () => { const q = inp.value; last = q; const r = sFind(q); const hasQ = !!q.trim(); so.querySelector('.shint').style.display = hasQ ? 'none' : ''; so.querySelector('#soc').style.display = hasQ ? 'none' : '';
     if (!q.trim()) { out.innerHTML = ''; return; }
     const cnt = [0, 0]; r.res.forEach(x => cnt[x.d.li]++);
-    const list = r.res.filter(x => lv < 0 || x.d.li === lv).slice(0, 60);
+    if (lv >= 0 && !cnt[lv]) lv = -1;
+    const inLv = r.res.filter(x => lv < 0 || x.d.li === lv), kc = {};
+    inLv.forEach(x => { kc[x.d.kind] = (kc[x.d.kind] || 0) + 1; });
+    if (kd && !kc[kd]) kd = '';
+    const KO = ['သင်ခန်းစာ', 'မေးခွန်းဟောင်း', 'မေးခွန်း', 'စာရင်း', 'ကွာခြားချက်', 'လက္ခဏာ', 'ပါဠိ ကတ်'];
+    const list = inLv.filter(x => !kd || x.d.kind === kd).slice(0, 60);
     let did = '';
     if (r.how >= 2 && list.length) { const w = sMark(list[0].d.full, r.q, list[0].hit).word; if (w && w !== r.q) did = `<div class="sdid">"<b>${esc(q.trim())}</b>" ကို <b>${esc(w)}</b> လို့ ယူဆပြီး ရှာထားပါတယ်</div>`; }
     out.innerHTML = !r.res.length ? '<p class="shint">မတွေ့ပါ — စကားလုံး တိုတို (ဥပမာ ၂–၃ လုံး) နဲ့ ထပ်ရှာကြည့်ပါ။</p>'
-      : `<div class="chips">${[['အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>${did}`
+      : `<p class="sfl">အတန်း</p><div class="chips">${[['အတန်း အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>`
+        + `<p class="sfl">ဘယ်မှာ ပါသလဲ</p><div class="chips">${[['နေရာ အားလုံး', '', inLv.length]].concat(KO.filter(k => kc[k]).map(k => [k, k, kc[k]])).map(c => `<button class="chip${kd === c[1] ? ' on' : ''}" data-kd="${esc(c[1])}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>${did}`
         + list.map((x, i) => { const inA = !x.inT && (x.d.kind === 'မေးခွန်းဟောင်း' || x.d.kind === 'မေးခွန်း'); const m = sMark(inA ? x.d.text : x.d.full, r.q, x.hit);
           return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span>${inA ? `<span class="srk sra">${x.d.kind === 'မေးခွန်း' ? 'ရွေးစရာ/ရှင်းလင်းချက်ထဲတွင် ပါသည်' : 'အဖြေထဲတွင် ပါသည်'}</span>` : ''}<span class="srt">${esc(x.d.title.length > 90 ? x.d.title.slice(0, 90) + '…' : x.d.title)}</span>${inA && x.d.kind === 'မေးခွန်းဟောင်း' ? '<span class="srx">အဖြေကို မေးခွန်းဟောင်း စာမျက်နှာမှာ ဖွင့်ကြည့်ပါ</span>' : `<span class="srx">${m.html}</span>`}<span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
     out.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; run(); });
+    out.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kd = b.dataset.kd; run(); });
     out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i];
-      srCtx = { q: inp.value, lv: lv, top: so.scrollTop };
+      srCtx = { q: inp.value, lv: lv, kd: kd, top: so.scrollTop };
       so.remove(); soOpen = false; document.body.style.overflow = '';
       x.d.open(!x.inT, r.q); });
   };
   let tm = 0; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 180); };
-  const bindSug = () => { so.querySelectorAll('#soc [data-w]').forEach(b => b.onclick = () => { inp.value = b.dataset.w; lv = -1; run(); });
+  const bindSug = () => { so.querySelectorAll('#soc [data-w]').forEach(b => b.onclick = () => { inp.value = b.dataset.w; kd = ''; run(); });
     const o = so.querySelector('#soo'); if (o) o.onclick = () => { const id = store.get('lastL', null), li = DATA.findIndex(x => x.id === id); const j = 1 - li; so.querySelector('#soc').innerHTML = `<p class="shint" style="margin:2px 0 6px"><b>${esc(DATA[j].level)}</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">${sugFor(j).map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`; bindSug(); }; };
   bindSug();
   so.querySelector('#sox').onclick = () => closeSearch(true);
