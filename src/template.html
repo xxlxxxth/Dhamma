@@ -89,6 +89,23 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 .cic .hic{display:block;margin:0!important}
 .tile .cic,.act .cic,.lbt .cic{display:grid;place-items:center;line-height:0;padding:0}
 .act .cic{margin:0}
+.mode button{display:none}.top .mode button.on{display:block;background:none;color:var(--acc);min-width:48px}
+.srch{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);display:grid;place-items:center}
+#so{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 80px}
+#so .soh{display:flex;gap:8px;align-items:center;position:sticky;top:0;background:var(--bg);padding:max(10px, env(safe-area-inset-top)) 0 8px;z-index:2}
+#so .sox{flex:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.7rem;line-height:1}
+#so input{flex:1 1 auto;width:auto;min-width:0;max-width:none;margin:0;height:52px;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;padding:0 14px}
+#so .shint{color:var(--soft);font-size:.85rem;line-height:1.8;margin:4px 0 10px}
+#so .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#so .chip{border:1.5px solid var(--acc);color:var(--acc);background:none;border-radius:18px;padding:4px 14px;font:inherit;font-size:.95rem;min-height:40px}
+#so .chip.on{background:var(--acc);color:var(--onacc)}
+#so .sdid{background:var(--accbg);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.92rem;line-height:1.8}
+#so .sr{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;font:inherit;color:var(--ink);line-height:1.8}
+#so .sr .srk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 8px;font-size:.78rem;font-weight:700}
+#so .sr .srt{display:block;font-weight:700;margin-top:2px}
+#so .sr .srx{display:block;font-size:.9rem;color:var(--soft);border:0;padding:0;background:none}
+#so .sr .srw{display:block;font-size:.78rem;color:var(--soft);margin-top:2px}
+#so mark{background:var(--acc);color:var(--onacc);border-radius:4px;padding:0 2px}
 .brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
 .brand.on{opacity:1;transform:none;pointer-events:auto}
 .brand span{overflow:hidden;text-overflow:ellipsis}
@@ -482,7 +499,7 @@ body.hasinst main{padding-bottom:260px}
 <script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);}catch(e){}try{var t=localStorage.getItem('dq_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);var sp=document.getElementById('spl');sp.style.display='flex';var day=new Date().toDateString();if(!navigator.webdriver&&localStorage.getItem('dq_notice')!==day){sp.className='hold';sp.removeAttribute('aria-hidden');document.getElementById('splok').onclick=function(){try{localStorage.setItem('dq_notice',day);}catch(e){}if(window.__splFin){sp.className='';window.__splFin(sp);}else sp.className='bye';};}}catch(e){}})();</script>
 <main>
 <div class="top"><i id="sprog" aria-hidden="true"></i><span id="topl"></span>
-<div class="tools"><button id="cdt" class="cdt" aria-label="စာမေးပွဲ ကျန်ရက် ပြ/ဖျောက်" aria-pressed="false"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></button><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true" aria-label="အမှောင်"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"/></svg></button><button id="mlight" aria-pressed="false" aria-label="အလင်း"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button></div>
+<div class="tools"><button id="cdt" class="cdt" aria-label="စာမေးပွဲ ကျန်ရက် ပြ/ဖျောက်" aria-pressed="false"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></button><button id="srch" class="srch" aria-label="ရှာဖွေရန်"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true" aria-label="အမှောင်"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"/></svg></button><button id="mlight" aria-pressed="false" aria-label="အလင်း"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button></div>
 <div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M21 21l-6-6"/></svg></button><button id="zp" aria-label="စာလုံးကြီး"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6M21 21l-6-6"/></svg></button></div></div></div>
 <div id="app"><p class="note" style="text-align:center;padding:40px 0">ဖွင့်နေပါသည်…</p></div>
 </main>
@@ -541,8 +558,8 @@ const applyTheme = th => {
   d.classList.toggle('on', th === 'dark'); l.classList.toggle('on', th === 'light');
   d.setAttribute('aria-pressed', th === 'dark'); l.setAttribute('aria-pressed', th === 'light');
 };
-document.getElementById('mdark').onclick = () => { applyTheme('dark'); tip(document.getElementById('mdark'), 'အမှောင်', 'a-turn'); };
-document.getElementById('mlight').onclick = () => { applyTheme('light'); tip(document.getElementById('mlight'), 'အလင်း', 'a-turn'); };
+document.getElementById('mdark').onclick = () => { applyTheme('light'); tip(document.getElementById('mlight'), 'အလင်း', 'a-turn'); };
+document.getElementById('mlight').onclick = () => { applyTheme('dark'); tip(document.getElementById('mdark'), 'အမှောင်', 'a-turn'); };
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
@@ -553,7 +570,7 @@ const LITE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)'
 if (LITE) document.documentElement.classList.add('lite');
 const INTRO = (() => { try { const m = /[?&]intro=([ab0])/.exec(location.search); return m ? (m[1] === '0' ? '' : m[1]) : 'b'; } catch(e) { return 'b'; } })();
 if (INTRO) document.documentElement.classList.add('fly', 'i' + INTRO);
-let navFn = null, navSkip = 0, navPop = false, navOwnAnim = false, navStack = [];
+let navAfter = null, navFn = null, navSkip = 0, navPop = false, navOwnAnim = false, navStack = [];
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // one history entry per screen, so the phone's own back (and iPhone Safari's swipe preview) shows the real previous screen
 function navSet(fn, label){
@@ -575,7 +592,8 @@ function goBack(anim){
   const f = navFn; if (anim) slideIn(); f();
 }
 addEventListener('popstate', () => {
-  if (navSkip) { navSkip--; return; }
+  if (navSkip) { navSkip--; if (!navSkip && navAfter) { const g = navAfter; navAfter = null; setTimeout(g, 0); } return; }
+  if (soOpen) { closeSearch(false); return; }
   const f = navFn; if (!f) return;
   const anim = navOwnAnim || !IOS; navOwnAnim = false;      // iPhone Safari's own swipe already animates
   navPop = true; try { if (anim) slideIn(); f(); } finally { navPop = false; }
@@ -1955,6 +1973,118 @@ function checkUpdate(){
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
 window.addEventListener('pageshow', e => { if (e.persisted) checkUpdate(); });
+// ---------- smart search: forgiving Burmese matching (missing stacks/vowels/tones, ် vs ္, many Zawgyi words)
+const ZGC = {'ၠ':'က','ၡ':'ခ','ၢ':'ဂ','ၣ':'ဃ','ၥ':'စ','ၦ':'ဆ','ၧ':'ဆ','ၨ':'ဇ','ၩ':'ဈ','ၪ':'ည','ၫ':'ည','ၬ':'ဋ','ၭ':'ဌ','ၮ':'ဍ','ၯ':'ဍ','ၰ':'ဏ','ၱ':'တ','ၲ':'တ','ၳ':'ထ','ၴ':'ထ','ၵ':'ဒ','ၶ':'ဓ','ၷ':'န','ၸ':'ပ','ၹ':'ဖ','ၺ':'ဗ','ၻ':'ဘ','ၼ':'မ','ႅ':'လ','ႆ':'ဿ','႐':'ရ','႑':'ဏ','႒':'ဋ','႖':'တ','႗':'ဋ'};
+function skel(t){ const out = [], pos = []; t = String(t || '');
+  for (let i = 0; i < t.length; i++) { let c = t[i];
+    if (ZGC[c]) c = ZGC[c];
+    if (c === 'ဉ') c = 'ည';
+    const k = c.charCodeAt(0);
+    const keep = (k >= 0x1000 && k <= 0x102A) || k === 0x103F || (k >= 0x1040 && k <= 0x1049) || /[a-z0-9]/i.test(c);
+    if (!keep) continue;
+    const lc = c.toLowerCase();
+    if (out.length && out[out.length - 1] === lc && k >= 0x1000 && k <= 0x1021) { pos[pos.length - 1] = i; continue; }   // doubled letter (တ္တ / တ်တ) = one
+    out.push(lc); pos.push(i);
+  }
+  return { s: out.join(''), p: pos };
+}
+const isZg = t => /[ၠ-႗]/.test(t) || /(^|[^က-အ္ျ-ှ])ေ[က-အ]/.test(t) || /္(?![က-အ])/.test(t);
+function zgFix(t){ let o = ''; t = String(t);
+  for (let i = 0; i < t.length; i++) { let c = t[i];
+    if (/[ေျၾ-ႄ]/.test(c)) { let pre = ''; while (i < t.length && /[ေျၾ-ႄ]/.test(t[i])) { pre += t[i]; i++; }
+      if (i < t.length) { o += t[i] + (pre.indexOf('ေ') >= 0 ? 'ေ' : ''); continue; } o += pre; break; }
+    if (c === '္') c = '်'; else if (c === '်') c = 'ျ';
+    o += ZGC[c] || c; }
+  return o; }
+function loose(t){ let r = ''; t = String(t || '');
+  for (let i = 0; i < t.length; i++) { let c = t[i]; if (ZGC[c]) c = ZGC[c];
+    if (/[့္်း​-‍\s]/.test(c)) continue;
+    c = c === 'ါ' ? 'ာ' : c === 'ီ' ? 'ိ' : c === 'ူ' ? 'ု' : c === 'ဉ' ? 'ည' : c;
+    if (r && r[r.length - 1] === c && /[က-အ]/.test(c)) continue; r += c; }
+  return r; }
+function lev(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+const nrm = t => String(t || '').normalize('NFC').replace(/[​-‍﻿]/g, '');
+let SIDX = null;
+function buildIdx(){
+  const D = [];
+  const add = (li, kind, title, text, open, where) => { const full = nrm(title + ' ' + text); D.push({ li, kind, title: nrm(title), text: nrm(text), full, sk: skel(full), open, where }); };
+  DATA.forEach((L, li) => {
+    L.chapters.forEach((C, ci) => {
+      (C.lessons || []).forEach((ls, i) => add(li, 'သင်ခန်းစာ', ls.t, ls.cards.map(c => c[0]).join(' '), () => lesson(li, ci, i), C.title + ' · ' + ls.pages));
+      C.qs.forEach((q, qi) => add(li, 'မေးခွန်း', q.p, (q.o || []).join(' ') + ' ' + (q.e || ''), () => begin(li, [{ ci: ci, qi: qi }], 'ရှာဖွေမှု', null), C.title + ' · ' + (q.pg || '')));
+    });
+    (L.exams || []).forEach((X, xi) => X.qs.forEach((q, qi) => add(li, 'မေးခွန်းဟောင်း', q.q, (q.a || []).join(' '), () => { exam(li, xi); setTimeout(() => { const e = app.querySelectorAll('.xq')[qi]; if (e) { e.scrollIntoView({ block: 'start' }); scrollBy(0, -80); const b = e.querySelector('[data-s]'); if (b) b.click(); } }, 150); }, X.title + ' · မေးခွန်း ' + my(qi + 1))));
+    (L.lists || []).forEach((it, k) => add(li, 'စာရင်း', it[0], it[2].join(' '), () => listsView(li, k), it[3]));
+    (L.vs || []).forEach((v, i) => add(li, 'ကွာခြားချက်', v[0], [v[1], v[2], v[3], v[4]].join(' '), () => { vsView(li); setTimeout(() => { const b = app.querySelector('[data-v="' + i + '"]'); if (b) { b.scrollIntoView({ block: 'center' }); b.click(); } }, 200); }, v[5]));
+    (L.traits || []).forEach(r => add(li, 'လက္ခဏာ', r[0], r.slice(1, 4).join(' '), () => traitsView(li), 'စာမျက်နှာ ' + r[4]));
+    (L.glossary || []).forEach(g => add(li, 'ပါဠိ ကတ်', g[0], g[1], () => flash(li), g[2]));
+  });
+  return D;
+}
+const SKIND = { 'သင်ခန်းစာ': 0, 'ကွာခြားချက်': 1, 'စာရင်း': 1, 'လက္ခဏာ': 2, 'ပါဠိ ကတ်': 2, 'မေးခွန်းဟောင်း': 3, 'မေးခွန်း': 4 };
+function sFind(q){
+  q = nrm(q).trim(); if (isZg(q)) q = zgFix(q); const qs = skel(q).s; if (!q || qs.length < 2 && q.length < 2) return { res: [], how: 0, q };
+  const qn = q.replace(/\s+/g, '');
+  let res = [];
+  SIDX.forEach(d => { const fn = d.full.replace(/\s+/g, '');
+    if (fn.indexOf(qn) >= 0) res.push({ d, sc: 3, hit: 'x' });
+    else if (qs.length >= 2 && d.sk.s.indexOf(qs) >= 0) res.push({ d, sc: 2, hit: qs });
+  });
+  let how = res.some(r => r.sc === 3) ? 1 : res.length ? 2 : 0;
+  if (!res.length && qs.length >= 3) {   // one letter more/less/different
+    const vs = new Set(); for (let i = 0; i < qs.length; i++) vs.add(qs.slice(0, i) + qs.slice(i + 1));
+    SIDX.forEach(d => { for (const v of vs) if (v.length >= 2 && d.sk.s.indexOf(v) >= 0) { res.push({ d, sc: 1, hit: v }); break; } });
+    how = res.length ? 3 : 0;
+  }
+  if (how >= 2) { const ql = loose(q); res.forEach(r => { if (r.sc < 3) { const m = sMark(r.d.full, q, r.hit); r.dist = lev(ql, loose(m.word)); } else r.dist = 0; });
+    const best = Math.min(...res.map(r => r.dist)); res = res.filter(r => r.dist <= best + 1); }
+  res.sort((a, b) => b.sc - a.sc || (a.dist || 0) - (b.dist || 0) || (b.d.title.indexOf(q) >= 0) - (a.d.title.indexOf(q) >= 0) || SKIND[a.d.kind] - SKIND[b.d.kind]);
+  return { res, how, q };
+}
+function sMark(text, q, hit){
+  const t = String(text); let a = -1, b = -1;
+  if (hit === 'x') { a = t.indexOf(q); if (a >= 0) b = a + q.length; }
+  else { const sk = skel(t), i = sk.s.indexOf(hit); if (i >= 0) { a = sk.p[i]; b = sk.p[i + hit.length - 1] + 1; while (b < t.length && /[ါ-ှ့း်]/.test(t[b])) b++; } }
+  if (a < 0) return { html: esc(t.length > 90 ? t.slice(0, 90) + '…' : t), word: '' };
+  const s0 = Math.max(0, a - 30), s1 = Math.min(t.length, b + 50);
+  return { html: (s0 ? '…' : '') + esc(t.slice(s0, a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>' + esc(t.slice(b, s1)) + (s1 < t.length ? '…' : ''), word: t.slice(a, b) };
+}
+const STOP = ['မေတ္တာ','နိဗ္ဗာန်','သောတာပန်','ရတနသုတ်','ဝိပဿနာ','နီဝရဏ','သစ္စာ','ရဟန္တာ','ပညာ','သတိ','ဈာန်','ကံ'];
+let soOpen = false;
+function openSearch(){
+  if (soOpen) return; if (!SIDX) SIDX = buildIdx();
+  soOpen = true; let lv = -1, last = '';
+  const so = document.createElement('div'); so.id = 'so'; so.setAttribute('role', 'dialog'); so.setAttribute('aria-label', 'ရှာဖွေရန်');
+  so.innerHTML = `<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>
+  <p class="shint">မှားရိုက်လည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်ရင် ကီးဘုတ်က 🎤 ကို နှိပ်ပြီး ပြောလည်း ရပါတယ်။ အောက်က ခေါင်းစဉ်ကိုလည်း နှိပ်နိုင်ပါတယ်။</p>
+  <div class="chips" id="soc">${STOP.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div id="sor"></div>`;
+  document.body.appendChild(so); document.body.style.overflow = 'hidden';
+  try { const d = (history.state && history.state.dq) || 0; history.pushState({ dq: d + 1, so: 1 }, ''); } catch(e) {}
+  const inp = so.querySelector('#soi'), out = so.querySelector('#sor');
+  const run = () => { const q = inp.value; last = q; const r = sFind(q); const hasQ = !!q.trim(); so.querySelector('.shint').style.display = hasQ ? 'none' : ''; so.querySelector('#soc').style.display = hasQ ? 'none' : '';
+    if (!q.trim()) { out.innerHTML = ''; return; }
+    const cnt = [0, 0]; r.res.forEach(x => cnt[x.d.li]++);
+    const list = r.res.filter(x => lv < 0 || x.d.li === lv).slice(0, 60);
+    let did = '';
+    if (r.how >= 2 && list.length) { const w = sMark(list[0].d.full, r.q, list[0].hit).word; if (w && w !== r.q) did = `<div class="sdid">"<b>${esc(q.trim())}</b>" ကို <b>${esc(w)}</b> လို့ ယူဆပြီး ရှာထားပါတယ်</div>`; }
+    out.innerHTML = !r.res.length ? '<p class="shint">မတွေ့ပါ — စကားလုံး တိုတို (ဥပမာ ၂–၃ လုံး) နဲ့ ထပ်ရှာကြည့်ပါ။</p>'
+      : `<div class="chips">${[['အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>${did}`
+        + list.map((x, i) => { const m = sMark(x.d.full, r.q, x.hit); return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span><span class="srt">${esc(x.d.title.length > 80 ? x.d.title.slice(0, 80) + '…' : x.d.title)}</span><span class="srx">${m.html}</span><span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
+    out.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; run(); });
+    out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; closeSearch(true, x.d.open); });
+  };
+  let tm = 0; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 180); };
+  so.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { inp.value = b.dataset.w; lv = -1; run(); });
+  so.querySelector('#sox').onclick = () => closeSearch(true);
+  setTimeout(() => inp.focus(), 50);
+}
+function closeSearch(popHist, then){
+  const so = document.getElementById('so'); if (!so) return; so.remove(); soOpen = false; document.body.style.overflow = '';
+  if (popHist && history.state && history.state.so) { navSkip++; navAfter = then || null; history.back(); }
+  else if (then) setTimeout(then, 0);
+}
+document.getElementById('srch').onclick = openSearch;
 // ---- intro preview flags (?intro=a header / ?intro=b hero) — lotus blooms, then flies into place
 window.__splFin = sp => splFinish(sp);
 function splFinish(sp){
