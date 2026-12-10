@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210072117-->
+<!--build:20261210073231-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -349,11 +349,12 @@ body.hasinst main{padding-bottom:260px}
 .ltop .lq{flex:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
 .ltop.dn .lq{background:var(--okbg);color:var(--ok)}
 .vtt{font-weight:700;line-height:1.8}
+.vfl{grid-template-rows:minmax(0,1fr)}.vfl.grow{overflow:hidden;transform:none}
 .vfl{transition:transform .65s cubic-bezier(.35,.6,.25,1),height .38s cubic-bezier(.3,.7,.3,1)!important}
 .vcard{transition:transform .35s cubic-bezier(.3,1.4,.5,1);position:relative}.vcard.open{z-index:2}
 .vcard.fadeb .vfl{transition:height .4s cubic-bezier(.3,.7,.3,1)!important}.vcard.fadeb .vtt{animation:fadeIn .4s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}.vcard.lift{transform:scale(1.035)}
-.vcard{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 12px;font:inherit;color:var(--ink);perspective:1000px;text-align:start}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.vcard.lift{transform:none}
+.vcard{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 12px;font:inherit;color:var(--ink);perspective:3200px;text-align:start}
 .vfl{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.35,.6,.25,1),min-height .35s}
 .vfl>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px}
 .vfa{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);padding:14px 12px;min-height:64px;font-weight:700;text-align:center;line-height:1.8}
@@ -1266,7 +1267,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     backBtn("အခန်းများသို့", () => level(li));
     curView = () => vsView(li);
     app.innerHTML = '<h1>ကွာခြားချက်များ</h1><p class="lead">ကွာခြားချက်ကို ကြည့်ရန် နှိပ်ကြည့်ပါ။</p>\n  '.concat(L.vs.map((v, i) => '<button class="vcard" data-v="'.concat(i, '" aria-expanded="false"><span class="vfl">\n    <span class="vfa"><span class="vtt">').concat(esc(v[0]), '</span></span>\n    <span class="vfb"><span class="vsg"><span class="vsb"><span class="vsh">').concat(esc(v[1]), '</span><span class="vsx">').concat(esc(v[2]), '</span></span><span class="vsb"><span class="vsh">').concat(esc(v[3]), '</span><span class="vsx">').concat(esc(v[4]), '</span></span></span><span class="pg">(').concat(esc(v[5]), ")</span></span>\n  </span></button>")).join(""));
-    const CM = (/[?&]card=(b1|b2|a|b|0)/.exec(location.search) || [])[1] || "b1", smooth = !LITE && CM !== "0", CB = CM[0];
+    const smooth = !LITE && !/[?&]card=0/.test(location.search);
+    const resize = (fl, from, to, done) => {
+      fl.style.height = from + "px";
+      fl.classList.add("grow");
+      void fl.offsetWidth;
+      fl.style.height = to + "px";
+      setTimeout(() => {
+        fl.classList.remove("grow");
+        done && done();
+      }, 400);
+    };
     app.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => {
       const fl = b.querySelector(".vfl");
       if (b.dataset.busy) return;
@@ -1278,37 +1289,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           return;
         }
         b.dataset.busy = 1;
-        const h12 = fl.offsetHeight;
-        b.classList.remove("open");
-        const h02 = fl.offsetHeight;
-        b.classList.add("open");
-        fl.style.height = h12 + "px";
-        if (CM === "b2") {
-          b.classList.add("fadeb");
-          void fl.offsetWidth;
-          b.classList.remove("flip");
-          void fl.offsetWidth;
-          requestAnimationFrame(() => {
-            fl.style.height = h02 + "px";
-          });
-          setTimeout(() => {
-            b.classList.remove("open", "fadeb");
-            fl.style.height = "";
-            delete b.dataset.busy;
-          }, 450);
-          return;
-        }
-        if (CB === "b") b.classList.add("lift");
+        b.classList.add("lift");
         b.classList.remove("flip");
         setTimeout(() => {
           b.classList.remove("lift");
-          fl.style.height = h02 + "px";
-        }, 620);
-        setTimeout(() => {
+          const h12 = fl.offsetHeight;
           b.classList.remove("open");
-          fl.style.height = "";
-          delete b.dataset.busy;
-        }, 1020);
+          const h02 = fl.offsetHeight;
+          resize(fl, h12, h02, () => {
+            fl.style.height = "";
+            delete b.dataset.busy;
+          });
+        }, 650);
         return;
       }
       b.setAttribute("aria-expanded", "true");
@@ -1322,18 +1314,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const h0 = fl.offsetHeight;
       b.classList.add("open");
       const h1 = fl.offsetHeight;
-      fl.style.height = h0 + "px";
-      void fl.offsetWidth;
-      fl.style.height = h1 + "px";
-      if (CB === "b") {
-        b.classList.add("lift");
-        b.classList.add("flip");
-        setTimeout(() => b.classList.remove("lift"), 600);
-      } else setTimeout(() => b.classList.add("flip"), 380);
-      setTimeout(() => {
-        fl.style.height = "";
-        delete b.dataset.busy;
-      }, CB === "a" ? 1050 : 750);
+      b.classList.remove("open");
+      resize(fl, h0, h1, () => {
+        b.classList.add("open");
+        void fl.offsetWidth;
+        b.classList.add("lift", "flip");
+        setTimeout(() => {
+          b.classList.remove("lift");
+          fl.style.height = "";
+          delete b.dataset.busy;
+        }, 680);
+      });
       if (!store.get("nt_vs", 0)) store.set("nt_vs", 1);
     });
     scrollTo(0, 0);
@@ -2850,7 +2841,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210072117";
+  const BUILD = "20261210073231";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
