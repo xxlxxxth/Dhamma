@@ -2093,7 +2093,7 @@ function openSearch(rs, restored){
   soOpen = true; soRest = !!restored; const lastLi = DATA.findIndex(x => x.id === store.get('lastL', null)); let lv = rs ? rs.lv : lastLi, kd = rs ? rs.kd || '' : '', last = '';
   if (!restored) { soOrigin = curView; srCtx = null; }
   const so = document.createElement('div'); so.id = 'so'; so.setAttribute('role', 'dialog'); so.setAttribute('aria-label', 'ရှာဖွေရန်');
-  so.innerHTML = `<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>
+  so.innerHTML = `<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="ရှာရန်" aria-label="ရှာမည့် စကားလုံး"></div>
   <p class="shint">စာလုံးပေါင်း အနည်းငယ်လွဲနေလည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်တဲ့ စကားလုံးတွေကို အောက်မှာ နှိပ်ရုံပါပဲ။</p>
   <div id="soc">${sugHTML()}</div><div id="sor"></div>`;
   document.body.appendChild(so); document.body.style.overflow = 'hidden';
