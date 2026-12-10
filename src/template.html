@@ -120,7 +120,7 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 #scue span{transition:opacity .3s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 #so .sr .srk.sra{background:var(--okbg);color:var(--ok);margin-inline-start:6px}
-.xq.sfound{border-color:var(--acc)}
+.xq.sfound,.lcard.sfound,.trow.sfound{border-color:var(--acc)!important;box-shadow:0 0 0 2px var(--acc)}
 .sahint{background:var(--accbg);border:1.5px dashed var(--acc);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.9rem;line-height:1.8}
 .srch .ntg{position:absolute;top:-10px;right:-8px;background:var(--ok);color:var(--onok);font-size:.68rem;font-weight:700;border-radius:10px;padding:1px 7px;white-space:nowrap}
 .srch{position:relative}
@@ -1052,9 +1052,9 @@ function listsView(li, k){
   });
   scrollTo(0,0);
 }
-function flash(li){
+function flash(li, start){
   const L = DATA[li];
-  let deck = L.glossary.map((g,i)=>i), pos = 0;
+  let deck = L.glossary.map((g,i)=>i), pos = start > 0 && start < deck.length ? start : 0;
   backBtn('အခန်းများသို့', ()=>level(li));
   const draw = () => {
     const g = L.glossary[deck[pos]];
@@ -2021,17 +2021,19 @@ function buildIdx(){
   const add = (li, kind, title, text, open, where) => { const full = nrm(title + ' ' + text); D.push({ li, kind, title: nrm(title), text: nrm(text), full, sk: skel(full), open, where }); };
   DATA.forEach((L, li) => {
     L.chapters.forEach((C, ci) => {
-      (C.lessons || []).forEach((ls, i) => add(li, 'သင်ခန်းစာ', ls.t, ls.cards.map(c => c[0]).join(' '), () => lesson(li, ci, i), C.title + ' · ' + ls.pages));
+      (C.lessons || []).forEach((ls, i) => add(li, 'သင်ခန်းစာ', ls.t, ls.cards.map(c => c[0]).join(' '), (inA, q, hit) => { lesson(li, ci, i); if (inA) sGoto('.lcard', q, hit); }, C.title + ' · ' + ls.pages));
       C.qs.forEach((q, qi) => add(li, 'မေးခွန်း', q.p, (q.o || []).join(' ') + ' ' + (q.e || ''), () => begin(li, [{ ci: ci, qi: qi }], 'ရှာဖွေမှု', null), C.title + ' · ' + (q.pg || '')));
     });
     (L.exams || []).forEach((X, xi) => X.qs.forEach((q, qi) => add(li, 'မေးခွန်းဟောင်း', q.q, (q.a || []).join(' '), inA => { exam(li, xi); setTimeout(() => { const e = app.querySelectorAll('.xq')[qi]; if (e) { e.classList.add('sfound'); if (inA) { const b = e.querySelector('[data-s]'); if (b) b.insertAdjacentHTML('beforebegin', '<div class="sahint">ရှာထားတဲ့ စကားလုံးက ဒီမေးခွန်းရဲ့ အဖြေထဲမှာ ပါပါတယ်။ မေးခွန်းကို အရင်ဖတ်ပြီး "အဖြေ ကြည့်မည်" ကို နှိပ်ပါ။</div>'); } e.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, 150); }, X.title + ' · မေးခွန်း ' + my(qi + 1))));
     (L.lists || []).forEach((it, k) => add(li, 'စာရင်း', it[0], it[2].join(' '), () => listsView(li, k), it[3]));
     (L.vs || []).forEach((v, i) => add(li, 'ကွာခြားချက်', v[0], [v[1], v[2], v[3], v[4]].join(' '), () => { vsView(li); setTimeout(() => { const b = app.querySelector('[data-v="' + i + '"]'); if (b) { b.scrollIntoView({ block: 'center' }); b.click(); } }, 200); }, v[5]));
-    (L.traits || []).forEach(r => add(li, 'လက္ခဏာ', r[0], r.slice(1, 4).join(' '), () => traitsView(li), 'စာမျက်နှာ ' + r[4]));
-    (L.glossary || []).forEach(g => add(li, 'ပါဠိ ကတ်', g[0], g[1], () => flash(li), g[2]));
+    (L.traits || []).forEach((r, ti) => add(li, 'လက္ခဏာ', r[0] + ' — ' + r[1], r.slice(2, 4).join(' '), () => { traitsView(li); setTimeout(() => { const e = app.querySelectorAll('.trow')[ti]; if (e) { e.classList.add('sfound'); e.scrollIntoView({ block: 'center' }); } }, 200); }, 'စာမျက်နှာ ' + r[4]));
+    (L.glossary || []).forEach((g, gi) => add(li, 'ပါဠိ ကတ်', g[0], g[1], () => flash(li, gi), g[2]));
   });
   return D;
 }
+function sGoto(sel, q, hit){ setTimeout(() => { const els = [...app.querySelectorAll(sel)]; const e = els.find(x => { const t = nrm(x.textContent); return hit === 'x' ? t.replace(/\s+/g, '').indexOf(q.replace(/\s+/g, '')) >= 0 : skel(t).s.indexOf(hit) >= 0; }); if (e) { e.classList.add('sfound'); e.scrollIntoView({ block: 'center' }); } }, 200); }
+const INWHERE = { 'မေးခွန်းဟောင်း': 'အဖြေထဲတွင် ပါသည်', 'မေးခွန်း': 'အဖြေ/ရှင်းလင်းချက်ထဲတွင် ပါသည်', 'ပါဠိ ကတ်': 'အဓိပ္ပာယ်ထဲတွင် ပါသည်', 'သင်ခန်းစာ': 'သင်ခန်းစာ အကြောင်းအရာထဲတွင် ပါသည်', 'စာရင်း': 'စာရင်းထဲတွင် ပါသည်', 'ကွာခြားချက်': 'ကွာခြားချက် အသေးစိတ်ထဲတွင် ပါသည်', 'လက္ခဏာ': 'အဓိပ္ပာယ်/ဥပမာထဲတွင် ပါသည်' };
 const SKIND = { 'သင်ခန်းစာ': 0, 'ကွာခြားချက်': 1, 'စာရင်း': 1, 'လက္ခဏာ': 2, 'ပါဠိ ကတ်': 2, 'မေးခွန်းဟောင်း': 3, 'မေးခွန်း': 4 };
 function sFind(q){
   q = nrm(q).trim(); if (isZg(q)) q = zgFix(q); const qs = skel(q).s; if (!q || qs.length < 2 && q.length < 2) return { res: [], how: 0, q };
@@ -2109,16 +2111,16 @@ function openSearch(rs, restored){
     let did = '';
     if (r.how >= 2 && list.length) { const w = sMark(list[0].d.full, r.q, list[0].hit).word; if (w && w !== r.q) did = `<div class="sdid">"<b>${esc(q.trim())}</b>" ကို <b>${esc(w)}</b> လို့ ယူဆပြီး ရှာထားပါတယ်</div>`; }
     out.innerHTML = !r.res.length ? '<p class="shint">မတွေ့ပါ — စကားလုံး တိုတို (ဥပမာ ၂–၃ လုံး) နဲ့ ထပ်ရှာကြည့်ပါ။</p>'
-      : `<p class="sfl">အတန်း</p><div class="chips">${[['အတန်း အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>`
-        + `<p class="sfl">ဘယ်မှာ ပါသလဲ</p><div class="chips">${[['နေရာ အားလုံး', '', inLv.length]].concat(KO.filter(k => kc[k]).map(k => [k, k, kc[k]])).map(c => `<button class="chip${kd === c[1] ? ' on' : ''}" data-kd="${esc(c[1])}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>${did}`
-        + list.map((x, i) => { const inA = !x.inT && (x.d.kind === 'မေးခွန်းဟောင်း' || x.d.kind === 'မေးခွန်း'); const m = sMark(inA ? x.d.text : x.d.full, r.q, x.hit);
-          return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span>${inA ? `<span class="srk sra">${x.d.kind === 'မေးခွန်း' ? 'ရွေးစရာ/ရှင်းလင်းချက်ထဲတွင် ပါသည်' : 'အဖြေထဲတွင် ပါသည်'}</span>` : ''}<span class="srt">${esc(x.d.title.length > 90 ? x.d.title.slice(0, 90) + '…' : x.d.title)}</span>${inA && x.d.kind === 'မေးခွန်းဟောင်း' ? '<span class="srx">အဖြေကို မေးခွန်းဟောင်း စာမျက်နှာမှာ ဖွင့်ကြည့်ပါ</span>' : `<span class="srx">${m.html}</span>`}<span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
+      : `<p class="sfl">အတန်း</p><div class="chips">${[['အတန်း အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} · ${my(c[2])}</button>`).join('')}</div>`
+        + `<p class="sfl">ဘယ်မှာ ပါသလဲ</p><div class="chips">${[['နေရာ အားလုံး', '', inLv.length]].concat(KO.filter(k => kc[k]).map(k => [k, k, kc[k]])).map(c => `<button class="chip${kd === c[1] ? ' on' : ''}" data-kd="${esc(c[1])}">${esc(c[0])} · ${my(c[2])}</button>`).join('')}</div>${did}`
+        + list.map((x, i) => { const inA = !x.inT; const m = sMark(inA ? x.d.text : x.d.full, r.q, x.hit);
+          return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span>${inA ? `<span class="srk sra">${INWHERE[x.d.kind] || 'အကြောင်းအရာထဲတွင် ပါသည်'}</span>` : ''}<span class="srt">${esc(x.d.title.length > 90 ? x.d.title.slice(0, 90) + '…' : x.d.title)}</span>${inA && x.d.kind === 'မေးခွန်းဟောင်း' ? '<span class="srx">အဖြေကို မေးခွန်းဟောင်း စာမျက်နှာမှာ ဖွင့်ကြည့်ပါ</span>' : `<span class="srx">${m.html}</span>`}<span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
     out.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; run(); });
     out.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kd = b.dataset.kd; run(); });
     out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i];
       srCtx = { q: inp.value, lv: lv, kd: kd, top: so.scrollTop };
       so.remove(); soOpen = false; document.body.style.overflow = '';
-      x.d.open(!x.inT, r.q); });
+      x.d.open(!x.inT, r.q, x.hit); });
   };
   let tm = 0; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 180); };
   const bindSug = () => { so.querySelectorAll('#soc [data-w]').forEach(b => b.onclick = () => { inp.value = b.dataset.w; kd = ''; run(); });
