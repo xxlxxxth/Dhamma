@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210035708-->
+<!--build:20261210040606-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -73,6 +73,16 @@ html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulatio
 .back .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 
 .back .lbl{transition:opacity .3s}
+#sprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;border-radius:2px;pointer-events:none}
+.top{position:-webkit-sticky;position:sticky}
+html.fly #spl:not(.bye){animation:none}
+html.fly #spl b{white-space:nowrap}
+html.fly .stg>*{animation-name:stgUpB}
+@keyframes stgUpB{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;white-space:normal;width:5.2em;text-align:start}
+.cic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accbg);border:1.5px solid var(--acc);color:var(--acc);flex:none;margin:0 auto 4px}
+.cic .hic{display:block}
+.act .cic{margin:0}
 .brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
 .brand.on{opacity:1;transform:none;pointer-events:auto}
 .brand span{overflow:hidden;text-overflow:ellipsis}
@@ -458,7 +468,7 @@ body.hasinst main{padding-bottom:260px}
 <div id="spl" aria-hidden="true"><div class="splw"><svg width="120" height="120" viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" rx="26" fill="#7A1F12"/><g fill="#F2C14E"><g class="pa o1"><path d="M55 80 C38 82 24 74 18 62 C32 60 46 68 55 80 Z" opacity=".65"/></g><g class="pa o2"><path d="M55 80 C72 82 86 74 92 62 C78 60 64 68 55 80 Z" opacity=".65"/></g><g class="pa o3"><path d="M55 78 C40 74 30 60 30 46 C42 50 52 62 55 78 Z" opacity=".85"/></g><g class="pa o4"><path d="M55 78 C70 74 80 60 80 46 C68 50 58 62 55 78 Z" opacity=".85"/></g><path class="pa oc" d="M55 28 C66 42 66 62 55 78 C44 62 44 42 55 28 Z"/><rect x="30" y="84" width="50" height="4" rx="2"/></g></svg></div><b>ဓမ္မ လေ့ကျင့်ခန်း</b><div id="splst"><div id="splu"></div><div class="splbar"><i></i></div></div><div id="splm" hidden><p>ဤ App သည် စတင်ပြုလုပ်ဆဲ ဖြစ်၍ အဖြေရွေးရ လွယ်နေသော မေးခွန်းအချို့နှင့် မပြည့်စုံသေးသော အခန်း၊ အတန်းများ ရှိနေပါသေးသည်။ အချိန်နှင့်အမျှ ပိုမိုကောင်းမွန်အောင် ပြုပြင်ဖြည့်စွက်ပေးနေပါသည်။</p><button class="btn" id="splok">စတင်မည်</button></div></div>
 <script>(function(){try{var t=localStorage.getItem('dq_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);var sp=document.getElementById('spl');sp.style.display='flex';var day=new Date().toDateString();if(!navigator.webdriver&&localStorage.getItem('dq_notice')!==day){sp.className='hold';sp.removeAttribute('aria-hidden');document.getElementById('splok').onclick=function(){try{localStorage.setItem('dq_notice',day);}catch(e){}sp.className='bye';};}}catch(e){}})();</script>
 <main>
-<div class="top"><span id="topl"></span>
+<div class="top"><i id="sprog" aria-hidden="true"></i><span id="topl"></span>
 <div class="tools"><button id="cdt" class="cdt" aria-label="စာမေးပွဲ ကျန်ရက် ပြ/ဖျောက်" aria-pressed="false"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></button><div class="mode" role="group" aria-label="အရောင်"><button id="mdark" aria-pressed="true" aria-label="အမှောင်"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"/></svg></button><button id="mlight" aria-pressed="false" aria-label="အလင်း"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button></div>
 <div class="zoom" aria-label="စာလုံးအရွယ်"><button id="zm" aria-label="စာလုံးသေး"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M21 21l-6-6"/></svg></button><button id="zp" aria-label="စာလုံးကြီး"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6M21 21l-6-6"/></svg></button></div></div></div>
 <div id="app"><p class="note" style="text-align:center;padding:40px 0">ဖွင့်နေပါသည်…</p></div>
@@ -614,6 +624,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
   })();
   if (LITE) document.documentElement.classList.add("lite");
+  const INTRO = (() => {
+    try {
+      const m = /[?&]intro=([ab])/.exec(location.search);
+      if (m) {
+        sessionStorage.setItem("dq_intro", m[1]);
+        return m[1];
+      }
+      return sessionStorage.getItem("dq_intro") || "";
+    } catch (e) {
+      return "";
+    }
+  })();
+  if (INTRO) document.documentElement.classList.add("fly", "i" + INTRO);
   let navFn = null, navSkip = false;
   function navSet(fn) {
     navFn = fn;
@@ -772,7 +795,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       anim(0, 1, 350, () => anim(1, 0, 1400, show2));
     };
   }
-  const HICO = { "book": '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/>', "phone": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2M12 17v.01"/>', "share": '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/>', "sun": '<circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/>' };
+  const HICO = { "book2": '<path d="M19 4v16h-12a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12z"/><path d="M19 16h-12a2 2 0 0 0-2 2"/><path d="M9 8h6"/>', "paper": '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1M9 13h6M9 17h6"/>', "listnum": '<path d="M11 6h9M11 12h9M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .6-.5 1-1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/>', "lr": '<path d="M21 17h-18M6 10l-3-3l3-3M3 7h18M18 20l3-3l-3-3"/>', "leaf": '<path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12v-2h-4c-9 0-12 4-12 9c0 1 0 3 2 5h3z"/>', "cards": '<rect x="4" y="6" width="11" height="15" rx="2" transform="rotate(-12 9.5 13.5)"/><path d="M15 4h2a2 2 0 0 1 2 2v12"/>', "shuffle": '<path d="M18 4l3 3l-3 3M18 20l3-3l-3-3"/><path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/><path d="M21 7h-5a5 5 0 0 0-3 1M9 16a5 5 0 0 1-3 1h-3"/>', "school": '<path d="M22 9l-10-4l-10 4l10 4l10-4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/>', "cert": '<circle cx="15" cy="15" r="3"/><path d="M13 17.5v4.5l2-1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-1 1.7"/><path d="M6 9h12M6 12h3M6 15h2"/>', "book": '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13M12 6v13M21 6v13"/>', "phone": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2M12 17v.01"/>', "share": '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/>', "sun": '<circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/>' };
+  const cic = (k, w) => '<span class="cic">'.concat(hic(k, w || 24), "</span>");
   const hic = (k, w) => '<svg class="hic" width="'.concat(w || 28, '" height="').concat(w || 28, '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').concat(HICO[k], "</svg>");
   function cdRowHTML() {
     if (!cdOn()) return "";
@@ -835,6 +859,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     requestAnimationFrame(st2);
   }
   function scrollCues() {
+    {
+      const sg = document.getElementById("sprog");
+      if (sg) {
+        const mx = document.documentElement.scrollHeight - innerHeight;
+        sg.style.transform = "scaleX(" + (mx > 40 ? Math.min(1, Math.max(0, scrollY / mx)) : 0) + ")";
+      }
+    }
     let cue = document.getElementById("scue"), up = document.getElementById("stop");
     if (!cue) {
       cue = document.createElement("div");
@@ -866,7 +897,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (cmp && !bk.classList.contains("ico") && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add("ico");
     }
     const br = document.getElementById("brand"), hero = app.querySelector(".hero");
-    if (br) {
+    if (br && INTRO === "a") br.classList.add("on");
+    else if (br) {
       const tb = tp ? tp.getBoundingClientRect().bottom : 60;
       br.classList.toggle("on", !!hero && hero.getBoundingClientRect().bottom < tb + 10);
     }
@@ -930,8 +962,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     app.innerHTML = '<div class="hero">'.concat(lotusBtnHTML(), '<h1>ဓမ္မ လေ့ကျင့်ခန်း</h1><div class="sub">သုတဓမ္မ စာမေးပွဲ ကြိုတင်လေ့ကျင့်ရန်</div>').concat(lotusHintHTML(), '<div class="wis" id="wis" role="status"></div></div>\n  ').concat(plan ? plan.done ? '<button class="card ok" id="hdly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>'.concat(esc(DATA[li0].level), " · ဆက်လုပ်ချင်ရင် နှိပ်ပါ</span></button>") : '<button class="btn hdly" id="hdly">'.concat(hic("sun", 24), "<span>ယနေ့ လေ့ကျင့်ခန်း စမည်<small>").concat(esc(DATA[li0].level), " · မေးခွန်း ").concat(my(plan.items.length), " ပုဒ်</small></span></button>") : "", "\n  ").concat(showRes ? '<button class="card hl" id="res"><b>ဆက်လေ့လာမည် ›</b><span>'.concat(esc(resL.level), " · ").concat(esc(resC.title), " · သင်ခန်းစာ ").concat(my(r.i + 1), " — ").concat(esc(resC.lessons[r.i].t), "</span></button>") : "", "\n  ").concat(clipAskHTML()).concat(askCdHTML()).concat(cdRowHTML(), '\n  <div class="lvpanel"><div class="hsec">လေ့လာလိုသည့် အတန်းရွေးပါ</div>\n  <div class="tiles">').concat(DATA.map((l, i) => {
       const t = l.chapters.length, d = doneCh(l), n = l.chapters.reduce((s, c) => s + c.qs.length, 0);
       const u = levelUpd(l);
-      return '<button class="tile" data-l="'.concat(i, '">').concat(u ? '<span class="udot">ပြင်ဆင်/အသစ် ' + my(u) + "</span>" : "").concat(hic("book", 30), "<b>").concat(esc(l.level), "</b><span>မေးခွန်း ").concat(my(n), ' ခု</span><span class="bar"><i style="width:').concat(Math.round(d * 100 / t), '%"></i></span><span>အခန်း ').concat(my(d), " / ").concat(my(t), " လေ့ကျင့်ပြီး</span></button>");
-    }).join(""), '</div></div>\n  <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>\n  ').concat(weekHTML(), '\n  <button class="act" id="hlp">').concat(hic("phone"), '<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>\n  <button class="act" id="shapp">').concat(hic("share"), '<span><b>မိတ်ဆွေတွေထံ မျှဝေမည်</b><small>စာမေးပွဲ ဖြေမယ့် မိတ်ဆွေတွေကိုလည်း Messenger / Viber နဲ့ ပို့ပေးပါ။</small></span></button>\n  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>');
+      return '<button class="tile" data-l="'.concat(i, '">').concat(u ? '<span class="udot">ပြင်ဆင်/အသစ် ' + my(u) + "</span>" : "").concat(cic(i ? "cert" : "school", 26), "<b>").concat(esc(l.level), "</b><span>မေးခွန်း ").concat(my(n), ' ခု</span><span class="bar"><i style="width:').concat(Math.round(d * 100 / t), '%"></i></span><span>အခန်း ').concat(my(d), " / ").concat(my(t), " လေ့ကျင့်ပြီး</span></button>");
+    }).join(""), '</div></div>\n  <p class="lead small">မှားရင် မှန်တဲ့အထိ ထပ်ရွေးလို့ရပါတယ်။ ဖြေတိုင်း မေးခွန်းနဲ့ အဖြေ အစီအစဉ် ပြောင်းပါတယ်။</p>\n  ').concat(weekHTML(), '\n  <button class="act" id="hlp">').concat(cic("phone"), '<span><b>ဖုန်းမှာ App လို ထည့်မည်</b><small>Home screen မှာ ထည့်ထားရင် တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်နိုင်ပါတယ်။</small></span></button>\n  <button class="act" id="shapp">').concat(cic("share"), '<span><b>မိတ်ဆွေတွေထံ မျှဝေမည်</b><small>စာမေးပွဲ ဖြေမယ့် မိတ်ဆွေတွေကိုလည်း Messenger / Viber နဲ့ ပို့ပေးပါ။</small></span></button>\n  <p class="note">မေးခွန်းတိုင်းကို ပြဋ္ဌာန်းစာအုပ်နှင့် တိုက်ဆိုင်စစ်ဆေးထားပြီး စာမျက်နှာ ဖော်ပြထားပါတယ်။<br>စာမေးပွဲအတွက် ပြဋ္ဌာန်းစာအုပ်ကိုသာ အဓိက အားထားပါ။</p>');
     app.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => level(+b.dataset.l));
     bindAskCd();
     bindClipAsk();
@@ -975,16 +1007,16 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const s0 = srsGet(L), dueN = plan.items.filter((it) => s0[qkey(L.chapters[it.ci], it.qi)]).length;
     const hasEx = (L.exams || []).length > 0;
     const nCh = L.chapters.filter((C) => chState(L, C)).length, nEx = hasEx ? L.exams.filter((X) => exState(X)).length : 0;
-    const B = (id, ic, t, sm, extra, wide) => '<button class="lbt'.concat(wide ? " lw" : "", '" ').concat(id, '><i aria-hidden="true">').concat(ic, "</i><b>").concat(t, "</b><small>").concat(sm, "</small>").concat(extra || "", "</button>");
+    const B = (id, ic, t, sm, extra, wide) => '<button class="lbt'.concat(wide ? " lw" : "", '" ').concat(id, ">").concat(ic, "<b>").concat(t, "</b><small>").concat(sm, "</small>").concat(extra || "", "</button>");
     const dot = (n) => n ? '<span class="udot">'.concat(my(n), "</span>") : "";
     const nt = (k) => store.get("nt_" + k, 0) ? "" : '<span class="ntg">အသစ်</span>';
-    const btns = [B('data-sub="ch"', "📖", "အခန်းများ", "".concat(my(L.chapters.length), " ခန်း · သင်ခန်းစာ + မေးခွန်း"), dot(nCh), true)];
-    if (hasEx) btns.push(B('data-sub="ex"', "📜", "မေးခွန်းဟောင်း", "".concat(my(L.exams.length), " စောင်"), dot(nEx)));
-    if ((L.lists || []).length) btns.push(B('id="lsb"', "🔢", "ဘယ်နှခု?", "စာရင်း ".concat(my(L.lists.length), " ခု"), nt("ls")));
-    if ((L.vs || []).length) btns.push(B('id="vsb"', "⚖️", "ကွာခြားချက်", "".concat(my(L.vs.length), " ခု"), nt("vs")));
-    if ((L.traits || []).length) btns.push(B('id="trt"', "🌿", "လက္ခဏာ ဇယား", "".concat(my(L.traits.length), " ခု"), nt("trt")));
-    if ((L.glossary || []).length) btns.push(B('id="fc"', "🃏", "ပါဠိ ကတ်", "ကတ် ".concat(my(L.glossary.length), " ခု")));
-    if (L.chapters.length > 1) btns.push(B('id="mix"', "🔀", "ရောနှော စမ်းသပ်", "အခန်းစုံ ရွေးဖြေ"));
+    const btns = [B('data-sub="ch"', cic("book2", 26), "အခန်းများ", "".concat(my(L.chapters.length), " ခန်း · သင်ခန်းစာ + မေးခွန်း"), dot(nCh), true)];
+    if (hasEx) btns.push(B('data-sub="ex"', cic("paper", 26), "မေးခွန်းဟောင်း", "".concat(my(L.exams.length), " စောင်"), dot(nEx)));
+    if ((L.lists || []).length) btns.push(B('id="lsb"', cic("listnum", 26), "ဘယ်နှခု?", "စာရင်း ".concat(my(L.lists.length), " ခု"), nt("ls")));
+    if ((L.vs || []).length) btns.push(B('id="vsb"', cic("lr", 26), "ကွာခြားချက်", "".concat(my(L.vs.length), " ခု"), nt("vs")));
+    if ((L.traits || []).length) btns.push(B('id="trt"', cic("leaf", 26), "လက္ခဏာ ဇယား", "".concat(my(L.traits.length), " ခု"), nt("trt")));
+    if ((L.glossary || []).length) btns.push(B('id="fc"', cic("cards", 26), "ပါဠိ ကတ်", "ကတ် ".concat(my(L.glossary.length), " ခု")));
+    if (L.chapters.length > 1) btns.push(B('id="mix"', cic("shuffle", 26), "ရောနှော စမ်းသပ်", "အခန်းစုံ ရွေးဖြေ"));
     if (btns.length % 2 === 0) btns[btns.length - 1] = btns[btns.length - 1].replace('class="lbt"', 'class="lbt lw"');
     app.innerHTML = "<h1>".concat(esc(L.level), '</h1><p class="lead">').concat(esc(L.book), "<br>အသင့်ဖြစ်ပြီး မေးခွန်း ").concat(my(lr.r), " / ").concat(my(lr.t), "</p>\n  ").concat(plan.done ? '<button class="card ok" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း ပြီးပါပြီ ✓</b><span>မနက်ဖြန် အသစ် ပြန်လာပါမယ်။ ဆက်လုပ်ချင်ရင် နှိပ်ပါ — နောက်ထပ် ၅ ပုဒ်</span></button>' : '<button class="card hl" id="dly"><b>☀ ယနေ့ လေ့ကျင့်ခန်း</b><span>မေးခွန်း '.concat(my(plan.items.length), " ပုဒ် · ").concat(dueN ? "ပြန်မေး " + my(dueN) + " · " : "", "အသစ် ").concat(my(plan.items.length - dueN), " · အခန်းအားလုံးမှ</span></button>"), '\n  <div class="lgrid">').concat(btns.join(""), "</div>");
     bindAskCd();
@@ -2729,7 +2761,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210035708";
+  const BUILD = "20261210040606";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -2832,6 +2864,48 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) checkUpdate();
   });
+  function splFinish(sp) {
+    if (!INTRO || LITE) {
+      sp.classList.add("bye");
+      splDone();
+      return;
+    }
+    const lo = sp.querySelector(".splw svg"), nm = sp.querySelector("b");
+    let tl, tn;
+    if (INTRO === "a") {
+      const br = document.getElementById("brand");
+      if (br) br.classList.add("on");
+      tl = br && br.querySelector("svg");
+      tn = br && br.querySelector("span");
+    } else {
+      tl = app.querySelector(".hero svg");
+      tn = app.querySelector(".hero h1");
+    }
+    if (!lo || !tl) {
+      sp.classList.add("bye");
+      splDone();
+      return;
+    }
+    [tl, tn].forEach((e) => e && (e.style.visibility = "hidden"));
+    const mv = (src, dst) => {
+      if (!src || !dst) return;
+      const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+      const sc = b.height / a.height;
+      src.style.transformOrigin = "0 0";
+      src.style.transition = "transform .85s cubic-bezier(.6,0,.2,1)";
+      src.style.transform = "translate(".concat(b.left - a.left, "px,").concat(b.top - a.top, "px) scale(").concat(sc, ")");
+    };
+    sp.style.transition = "background-color .7s ease .25s";
+    sp.style.backgroundColor = "transparent";
+    sp.querySelectorAll("#splst,#splm").forEach((e) => e.style.opacity = 0);
+    mv(lo, tl);
+    mv(nm, tn);
+    splDone();
+    setTimeout(() => {
+      [tl, tn].forEach((e) => e && (e.style.visibility = ""));
+      sp.style.display = "none";
+    }, 900);
+  }
   (function splashUpdate() {
     const sp = document.getElementById("spl");
     if (!sp) return;
@@ -2858,8 +2932,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (hold) showNotice();
         else {
           sp.classList.remove("splchk");
-          sp.classList.add("bye");
-          splDone();
+          splFinish(sp);
         }
       }, Math.max(0, delay || 0));
     };
@@ -2879,7 +2952,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     if (location.protocol !== "https:" && location.hostname !== "localhost" || navigator.webdriver || !window.ReadableStream) {
       if (hold) showNotice();
-      else setTimeout(splDone, 2900);
+      else setTimeout(() => {
+        if (INTRO) splFinish(sp);
+        else splDone();
+      }, 2900);
       return;
     }
     sp.classList.add("splchk");
