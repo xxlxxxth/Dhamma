@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210042351-->
+<!--build:20261210042855-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -149,6 +149,7 @@ button:disabled{cursor:default}
 #app.slin{animation:slin .35s cubic-bezier(.2,.8,.3,1)}
 @keyframes slin{from{transform:translateX(-28%);opacity:.3}to{transform:none;opacity:1}}
 .lite *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+.tile .udot,.ltab .udot,.lbt .udot,.udot{color:var(--onacc)!important;font-weight:700;white-space:nowrap}
 .tile,.ltab,.lbt{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:var(--acc);color:var(--onacc);border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:var(--acc);animation:ubp 2.6s ease-in-out infinite}
 .uban{background:var(--accbg);border:2px solid var(--acc);border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
 .qtag{display:inline-block;background:#c4501f;color:#fff;border-radius:10px;padding:0 10px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0}.qtag.new{background:#2f78c4}
@@ -1065,7 +1066,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       level(li);
     });
     curView = () => levelList(li, k);
-    if (k === "ch") app.innerHTML = "<h2>အခန်းများ</h2>\n  ".concat(L.chapters.some((c) => chState(L, c) === "fix") ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : "", "\n  ").concat(L.chapters.map((c, i) => '<button class="card" data-c="'.concat(i, '"><b>').concat(esc(c.title), "</b><span>").concat(esc(c.sub), '</span><span class="tag">').concat(esc(c.pages), " · မေးခွန်း ").concat(my(c.qs.length), " ခု</span>").concat(c.lessons ? '<span class="tag best">သင်ခန်းစာ '.concat(my(c.lessons.filter((_, i2) => store.get("les_" + c.id + "_" + i2, false)).length), " / ").concat(my(c.lessons.length), "</span>") : "").concat(bestTag(c.id, c.qs.length), '<span class="rb"><i style="width:').concat(readyOf(L, c) / c.qs.length * 100, '%"></i></span><span class="rbt">အသင့် ').concat(my(readyOf(L, c)), " / ").concat(my(c.qs.length), "</span>").concat(uBadge(chState(L, c)), "</button>")).join(""), "\n");
+    if (k === "ch") app.innerHTML = "<h2>အခန်းများ</h2>\n  ".concat(L.chapters.some((c) => chState(L, c) === "fix") ? '<p class="uban">သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : "", "\n  ").concat(L.chapters.map((c, i) => '<button class="card" data-c="'.concat(i, '"><b>').concat(esc(c.title), "</b><span>").concat(esc(c.sub), '</span><span class="tag">').concat(esc(c.pages), " · မေးခွန်း ").concat(my(c.qs.length), " ခု</span>").concat(c.lessons ? '<span class="tag best">သင်ခန်းစာ '.concat(my(c.lessons.filter((_, i2) => store.get("les_" + c.id + "_" + i2, false)).length), " / ").concat(my(c.lessons.length), "</span>") : "").concat(bestTag(c.id, c.qs.length), '<span class="rb"><i style="width:').concat(readyOf(L, c) / c.qs.length * 100, '%"></i></span><span class="rbt">အသင့် ').concat(my(readyOf(L, c)), " / ").concat(my(c.qs.length), "</span>").concat(uBadge(chState(L, c)), "</button>")).join(""), "\n");
     else app.innerHTML = "<h2>မေးခွန်းဟောင်း</h2>\n  ".concat(L.exams.map((x, i) => '<button class="card" data-x="'.concat(i, '"><b>').concat(esc(x.title), "</b><span>").concat(esc(x.sub), '</span><span class="tag">မေးခွန်း ').concat(my(x.qs.length), " ပုဒ် · အဖြေပါ ").concat(my(x.qs.filter((q) => !q.pending).length), " ပုဒ်</span>").concat(uBadge(exState(x)), "</button>")).join(""));
     app.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => {
       const ci = +b.dataset.c, c = L.chapters[ci];
@@ -2044,7 +2045,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     s.q[qkey(C, qi)] = C.qs[qi].hs;
     store.set("seen", s);
   }
-  const uBadge = (st2) => st2 === "fix" ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st2 === "new" ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st2 === "ans" ? '<span class="ubadge new">🪷 အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : st2 === "lsn" ? '<span class="ubadge new">🪷 သင်ခန်းစာ အသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : "";
+  const uBadge = (st2) => st2 === "fix" ? '<span class="ubadge fix">ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st2 === "new" ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st2 === "ans" ? '<span class="ubadge new">အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : st2 === "lsn" ? '<span class="ubadge new">သင်ခန်းစာ အသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : "";
   const levelUpd = (L) => L.chapters.filter((C) => chState(L, C)).length + (L.exams || []).filter((X) => exState(X)).length;
   function srsRecord(L, C, qi, firstTry) {
     const s = srsGet(L), k = qkey(C, qi), t = today();
@@ -2777,7 +2778,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210042351";
+  const BUILD = "20261210042855";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");

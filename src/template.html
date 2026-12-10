@@ -149,6 +149,7 @@ button:disabled{cursor:default}
 #app.slin{animation:slin .35s cubic-bezier(.2,.8,.3,1)}
 @keyframes slin{from{transform:translateX(-28%);opacity:.3}to{transform:none;opacity:1}}
 .lite *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+.tile .udot,.ltab .udot,.lbt .udot,.udot{color:var(--onacc)!important;font-weight:700;white-space:nowrap}
 .tile,.ltab,.lbt{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:var(--acc);color:var(--onacc);border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:var(--acc);animation:ubp 2.6s ease-in-out infinite}
 .uban{background:var(--accbg);border:2px solid var(--acc);border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
 .qtag{display:inline-block;background:#c4501f;color:#fff;border-radius:10px;padding:0 10px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0}.qtag.new{background:#2f78c4}
@@ -763,7 +764,7 @@ function levelList(li, k){
   backBtn(esc(L.level), () => { lvSub[L.id] = null; level(li); });
   curView = () => levelList(li, k);
   if (k === 'ch') app.innerHTML = `<h2>အခန်းများ</h2>
-  ${L.chapters.some(c => chState(L,c) === 'fix') ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : ''}
+  ${L.chapters.some(c => chState(L,c) === 'fix') ? '<p class="uban">သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : ''}
   ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}<span class="rb"><i style="width:${readyOf(L,c)/c.qs.length*100}%"></i></span><span class="rbt">အသင့် ${my(readyOf(L,c))} / ${my(c.qs.length)}</span>${uBadge(chState(L,c))}</button>`).join('')}
 `;
   else app.innerHTML = `<h2>မေးခွန်းဟောင်း</h2>
@@ -1447,7 +1448,7 @@ function chSeen(C){ const s = seenGet(), wasNew = !(C.id in s.c); s.c[C.id] = C.
 function exSeen(X){ const s = seenGet(); s.x[X.id] = X.v; s.xa = s.xa || {}; s.xa[X.id] = X.qs.filter(q => !q.pending).length; store.set('seen', s); }
 function qState(C, qi){ const s = seenGet(), h = s.q[qkey(C, qi)]; return h === undefined ? ((C.id in s.c) ? 'new' : '') : (h === C.qs[qi].hs ? '' : 'fix'); }
 function qSeen(C, qi){ const s = seenGet(); s.q[qkey(C, qi)] = C.qs[qi].hs; store.set('seen', s); }
-const uBadge = st => st === 'fix' ? '<span class="ubadge fix">🪷 ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st === 'ans' ? '<span class="ubadge new">🪷 အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : st === 'lsn' ? '<span class="ubadge new">🪷 သင်ခန်းစာ အသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : '';
+const uBadge = st => st === 'fix' ? '<span class="ubadge fix">ပြင်ဆင်ချက် ရှိပါတယ် — ပြန်ကြည့်ပေးပါ</span>' : st === 'new' ? '<span class="ubadge new">အသစ် — ဖွင့်ကြည့်ပါ</span>' : st === 'ans' ? '<span class="ubadge new">အဖြေအသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : st === 'lsn' ? '<span class="ubadge new">သင်ခန်းစာ အသစ်များ ထည့်ပြီးပါပြီ — ဖွင့်ကြည့်ပါ</span>' : '';
 const levelUpd = L => L.chapters.filter(C => chState(L, C)).length + (L.exams||[]).filter(X => exState(X)).length;
 function srsRecord(L, C, qi, firstTry){
   const s = srsGet(L), k = qkey(C, qi), t = today();
