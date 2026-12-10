@@ -100,6 +100,12 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 #so .chip{border:1.5px solid var(--acc);color:var(--acc);background:none;border-radius:18px;padding:4px 14px;font:inherit;font-size:.95rem;min-height:40px}
 #so .chip.on{background:var(--acc);color:var(--onacc)}
 #so .sfl{margin:4px 0 4px;color:var(--soft);font-size:.8rem}
+#so .sfrow{display:flex;gap:8px;margin:2px 0 4px}
+#so .sfd{flex:1;min-width:0;position:relative;display:block}
+#so .sfdl{display:block;color:var(--soft);font-size:.72rem;margin:0 0 2px 4px}
+#so .sfd select{width:100%;-webkit-appearance:none;appearance:none;background:var(--card);color:var(--acc);border:1.5px solid var(--acc);border-radius:12px;font:inherit;font-size:.84rem;font-weight:700;padding:8px 22px 8px 8px;min-height:44px;text-overflow:ellipsis}
+#so .sfd::after{content:"▾";position:absolute;right:7px;bottom:11px;color:var(--acc);pointer-events:none}
+#so .scnt{color:var(--soft);font-size:.82rem;margin:4px 0 8px}
 #so .sdid{background:var(--accbg);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.92rem;line-height:1.8}
 #so .sr{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;font:inherit;color:var(--ink);line-height:1.8}
 #so .sr .srk{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:0 8px;font-size:.78rem;font-weight:700}
@@ -2084,6 +2090,7 @@ function sugHTML(){
   const one = i => `<p class="shint" style="margin:2px 0 6px"><b>${esc(DATA[i].level)}</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">${sugFor(i).map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
   return li >= 0 ? one(li) + `<button class="chip" id="soo" style="margin-bottom:12px">${esc(DATA[1 - li] ? DATA[1 - li].level : '')} စကားလုံးများ ›</button>` : DATA.map((_, i) => one(i)).join('');
 }
+const SHORTLV = i => String(DATA[i].level).replace(/\s*Part\s*/,' ').replace(/\s*Level\s*/,' ').replace(/\s+/g,' ');
 let soOpen = false, soRest = false, soOrigin = null, srCtx = null;
 // search sits in history: result → back (button or swipe) returns to the results; closing search returns to where you started
 function openSearch(rs, restored){
@@ -2111,12 +2118,14 @@ function openSearch(rs, restored){
     let did = '';
     if (r.how >= 2 && list.length) { const w = sMark(list[0].d.full, r.q, list[0].hit).word; if (w && w !== r.q) did = `<div class="sdid">"<b>${esc(q.trim())}</b>" ကို <b>${esc(w)}</b> လို့ ယူဆပြီး ရှာထားပါတယ်</div>`; }
     out.innerHTML = !r.res.length ? '<p class="shint">မတွေ့ပါ — စကားလုံး တိုတို (ဥပမာ ၂–၃ လုံး) နဲ့ ထပ်ရှာကြည့်ပါ။</p>'
-      : `<p class="sfl">အတန်း</p><div class="chips">${[['အတန်း အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} · ${my(c[2])}</button>`).join('')}</div>`
-        + `<p class="sfl">ဘယ်မှာ ပါသလဲ</p><div class="chips">${[['နေရာ အားလုံး', '', inLv.length]].concat(KO.filter(k => kc[k]).map(k => [k, k, kc[k]])).map(c => `<button class="chip${kd === c[1] ? ' on' : ''}" data-kd="${esc(c[1])}">${esc(c[0])} · ${my(c[2])}</button>`).join('')}</div>${did}`
+      : `<div class="sfrow"><label class="sfd"><span class="sfdl">အတန်း</span><select id="sflv" aria-label="အတန်း">${[['အားလုံး', -1, r.res.length], [SHORTLV(0), 0, cnt[0]], [DATA[1] ? SHORTLV(1) : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<option value="${c[1]}"${lv === c[1] ? ' selected' : ''}>${esc(c[0])} · ${my(c[2])}</option>`).join('')}</select></label>`
+        + `<label class="sfd"><span class="sfdl">ဘယ်မှာ ပါသလဲ</span><select id="sfkd" aria-label="ဘယ်မှာ ပါသလဲ">${[['အားလုံး', '', inLv.length]].concat(KO.filter(k => kc[k]).map(k => [k, k, kc[k]])).map(c => `<option value="${esc(c[1])}"${kd === c[1] ? ' selected' : ''}>${esc(c[0])} · ${my(c[2])}</option>`).join('')}</select></label></div>`
+        + `<p class="scnt">ရလဒ် ${my(list.length)} ခု${list.length >= 60 ? ' (အရင်ဆုံး ၆၀)' : ''}</p>${did}`
         + list.map((x, i) => { const inA = !x.inT; const m = sMark(inA ? x.d.text : x.d.full, r.q, x.hit);
           return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span>${inA ? `<span class="srk sra">${INWHERE[x.d.kind] || 'အကြောင်းအရာထဲတွင် ပါသည်'}</span>` : ''}<span class="srt">${esc(x.d.title.length > 90 ? x.d.title.slice(0, 90) + '…' : x.d.title)}</span>${inA && x.d.kind === 'မေးခွန်းဟောင်း' ? '<span class="srx">အဖြေကို မေးခွန်းဟောင်း စာမျက်နှာမှာ ဖွင့်ကြည့်ပါ</span>' : `<span class="srx">${m.html}</span>`}<span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
-    out.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; run(); });
-    out.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { kd = b.dataset.kd; run(); });
+    const sl = out.querySelector('#sflv'), sk = out.querySelector('#sfkd');
+    if (sl) sl.onchange = () => { lv = +sl.value; run(); };
+    if (sk) sk.onchange = () => { kd = sk.value; run(); };
     out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i];
       srCtx = { q: inp.value, lv: lv, kd: kd, top: so.scrollTop };
       so.remove(); soOpen = false; document.body.style.overflow = '';
