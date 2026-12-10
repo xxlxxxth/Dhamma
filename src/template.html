@@ -118,6 +118,9 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 #scue svg{display:block;margin:0 auto;animation:bob 1.6s ease-in-out infinite}
 #scue span{transition:opacity .3s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#srb{position:fixed;left:14px;bottom:16px;z-index:13;background:var(--card);color:var(--acc);border:2px solid var(--acc);border-radius:26px;padding:10px 16px;font:inherit;font-weight:700;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+#srb.on{opacity:1;transform:none}
+body.hasinst #srb{bottom:90px}
 #stop{position:fixed;right:14px;bottom:16px;z-index:13;display:flex;align-items:center;gap:6px;background:var(--acc);color:var(--onacc);border:0;border-radius:26px;padding:10px 18px;font-weight:700;font-size:.9rem;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;pointer-events:none}
 #app{padding-bottom:96px}
 #stop.on{opacity:1;transform:none;pointer-events:auto}
@@ -563,7 +566,7 @@ document.getElementById('mlight').onclick = () => { applyTheme('dark'); tip(docu
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { requestAnimationFrame(fitTop); navSet(label ? fn : null, label); topl.innerHTML = label ? `<button class="back" id="bk" aria-label="${label}"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>` : ''; if (label) document.getElementById('bk').onclick = () => goBack(true); };
+const backBtn = (label, fn) => { requestAnimationFrame(fitTop); setTimeout(srPillCheck, 80); navSet(label ? fn : null, label); topl.innerHTML = label ? `<button class="back" id="bk" aria-label="${label}"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>` : ''; if (label) document.getElementById('bk').onclick = () => goBack(true); };
 
 // --- system back (Android back button / gesture, iOS Safari edge swipe) + own edge swipe for home-screen app
 const LITE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2); } catch(e) { return false; } })();
@@ -591,7 +594,7 @@ function goBack(anim){
   if (depth > 0) { navOwnAnim = !!anim; history.back(); return; }   // popstate does the work
   const f = navFn; if (anim) slideIn(); f();
 }
-addEventListener('popstate', () => {
+addEventListener('popstate', () => { setTimeout(srPillCheck, 80);
   if (navSkip) { navSkip--; if (!navSkip && navAfter) { const g = navAfter; navAfter = null; setTimeout(g, 0); } return; }
   if (soOpen) { closeSearch(false); return; }
   const f = navFn; if (!f) return;
@@ -2072,10 +2075,12 @@ function sugHTML(){
   const one = i => `<p class="shint" style="margin:2px 0 6px"><b>${esc(DATA[i].level)}</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">${sugFor(i).map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
   return li >= 0 ? one(li) + `<button class="chip" id="soo" style="margin-bottom:12px">${esc(DATA[1 - li] ? DATA[1 - li].level : '')} စကားလုံးများ ›</button>` : DATA.map((_, i) => one(i)).join('');
 }
-let soOpen = false;
-function openSearch(){
-  if (soOpen) return; if (!SIDX) SIDX = buildIdx();
-  soOpen = true; let lv = -1, last = '';
+let soOpen = false, soFrom = null;
+function openSearch(rs){
+  if (soOpen) return; if (!SIDX) SIDX = buildIdx(); srPillOff();
+  rs = rs && rs.q !== undefined ? rs : null;
+  soFrom = rs;
+  soOpen = true; let lv = rs ? rs.lv : -1, last = '';
   const so = document.createElement('div'); so.id = 'so'; so.setAttribute('role', 'dialog'); so.setAttribute('aria-label', 'ရှာဖွေရန်');
   so.innerHTML = `<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>
   <p class="shint">စာလုံးပေါင်း အနည်းငယ်လွဲနေလည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်တဲ့ စကားလုံးတွေကို အောက်မှာ နှိပ်ရုံပါပဲ။</p>
@@ -2093,17 +2098,30 @@ function openSearch(){
       : `<div class="chips">${[['အားလုံး', -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : '', 1, cnt[1]]].filter(c => c[0] && c[2]).map(c => `<button class="chip${lv === c[1] ? ' on' : ''}" data-lv="${c[1]}">${esc(c[0])} ${my(c[2])}</button>`).join('')}</div>${did}`
         + list.map((x, i) => { const m = sMark(x.d.full, r.q, x.hit); return `<button class="sr" data-i="${i}"><span class="srk">${esc(x.d.kind)}</span><span class="srt">${esc(x.d.title.length > 80 ? x.d.title.slice(0, 80) + '…' : x.d.title)}</span><span class="srx">${m.html}</span><span class="srw">${esc(DATA[x.d.li].level)} · ${esc(x.d.where || '')}</span></button>`; }).join('');
     out.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lv = +b.dataset.lv; run(); });
-    out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; closeSearch(true, x.d.open); });
+    out.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; const ret = { q: inp.value, lv: lv, top: so.scrollTop }; closeSearch(true, () => { x.d.open(); setTimeout(() => srPill(ret), 60); }); });
   };
   let tm = 0; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 180); };
   const bindSug = () => { so.querySelectorAll('#soc [data-w]').forEach(b => b.onclick = () => { inp.value = b.dataset.w; lv = -1; run(); });
     const o = so.querySelector('#soo'); if (o) o.onclick = () => { const id = store.get('lastL', null), li = DATA.findIndex(x => x.id === id); const j = 1 - li; so.querySelector('#soc').innerHTML = `<p class="shint" style="margin:2px 0 6px"><b>${esc(DATA[j].level)}</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">${sugFor(j).map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`; bindSug(); }; };
   bindSug();
   so.querySelector('#sox').onclick = () => closeSearch(true);
-  setTimeout(() => inp.focus(), 50);
+  if (rs) { inp.value = rs.q; run(); requestAnimationFrame(() => { so.scrollTop = rs.top || 0; }); }
+  else setTimeout(() => inp.focus(), 50);
 }
+// "back to search results" button on a screen opened from search (stays on that screen and its own sub-screens)
+let srRet = null;
+function srPill(ret){
+  srRet = ret; srRet.depth = (history.state && history.state.dq) || 0;
+  let b = document.getElementById('srb');
+  if (!b) { b = document.createElement('button'); b.id = 'srb'; document.body.appendChild(b); }
+  b.innerHTML = '‹ ရှာဖွေမှု ရလဒ်များသို့'; b.onclick = () => { const r = srRet; openSearch(r); };
+  requestAnimationFrame(() => b.classList.add('on'));
+}
+function srPillOff(){ srRet = null; const b = document.getElementById('srb'); if (b) b.remove(); }
+function srPillCheck(){ if (!srRet) return; const d = (history.state && history.state.dq) || 0; if (d < srRet.depth || !navFn) srPillOff(); }
 function closeSearch(popHist, then){
   const so = document.getElementById('so'); if (!so) return; so.remove(); soOpen = false; document.body.style.overflow = '';
+  if (!then && soFrom) { const r = soFrom; then = () => srPill(r); } soFrom = null;
   if (popHist && history.state && history.state.so) { navSkip++; navAfter = then || null; history.back(); }
   else if (then) setTimeout(then, 0);
 }
