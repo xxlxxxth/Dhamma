@@ -81,7 +81,7 @@ html.fly .stg>*{animation-name:stgUpB}
 @keyframes stgUpB{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;white-space:normal;width:5.2em;text-align:start}
 .cic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accbg);border:1.5px solid var(--acc);color:var(--acc);flex:none;margin:0 auto 4px}
-.cic .hic{display:block}
+.cic .hic{display:block;margin:0!important}
 .act .cic{margin:0}
 .brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
 .brand.on{opacity:1;transform:none;pointer-events:auto}
@@ -538,7 +538,7 @@ const backBtn = (label, fn) => { requestAnimationFrame(fitTop); navSet(label ? f
 // --- system back (Android back button / gesture, iOS Safari edge swipe) + own edge swipe for home-screen app
 const LITE = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2); } catch(e) { return false; } })();
 if (LITE) document.documentElement.classList.add('lite');
-const INTRO = (() => { try { const m = /[?&]intro=([ab])/.exec(location.search); if (m) { sessionStorage.setItem('dq_intro', m[1]); return m[1]; } return sessionStorage.getItem('dq_intro') || ''; } catch(e) { return ''; } })();
+const INTRO = (() => { try { const m = /[?&]intro=([ab0])/.exec(location.search); return m ? (m[1] === '0' ? '' : m[1]) : 'b'; } catch(e) { return 'b'; } })();
 if (INTRO) document.documentElement.classList.add('fly', 'i' + INTRO);
 let navFn = null, navSkip = false;
 function navSet(fn){
@@ -566,10 +566,16 @@ addEventListener('popstate', () => { if (navSkip) { navSkip = false; return; } i
     else { app.style.transform = ''; app.style.opacity = ''; } });
 })();
 // small lotus beside the back button: hide it when the top bar would otherwise wrap onto two rows (big text sizes)
-function fitTop(){ const tp = document.querySelector('.top'); if (!tp) return; tp.classList.remove('tight'); const lg = topl.querySelector('.tlogo'); if (lg) lg.style.display = '';
+function fitBack(){ const bk = document.getElementById('bk'); if (!bk) return; const l = bk.querySelector('.lbl'); if (!l) return;
+  l.textContent = 'နောက်သို့'; l.style.fontSize = ''; bk.classList.remove('ico');
+  const over = () => l.scrollWidth > l.clientWidth + 1;
+  if (over()) l.style.fontSize = '.82em';
+  if (over()) { l.style.fontSize = ''; l.textContent = 'နောက်'; }
+  if (over()) l.style.fontSize = '.82em'; }
+function fitTop(){ const tp = document.querySelector('.top'); if (!tp) return; requestAnimationFrame(fitBack); tp.classList.remove('tight'); const lg = topl.querySelector('.tlogo'); if (lg) lg.style.display = '';
   const wraps = () => { const kids = [...tp.children].filter(x => x.offsetParent); return kids.length > 1 && kids.some(x => x.offsetTop > kids[0].offsetTop + 10); };
   if (lg && wraps()) lg.style.display = 'none';
-  if (topl.querySelector('#bk') && wraps()) { tp.classList.add('tight'); const bk = topl.querySelector('#bk'); if (bk && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add('ico'); } }
+  if (topl.querySelector('#bk') && wraps()) { tp.classList.add('tight'); const bk = topl.querySelector('#bk'); if (bk && tp.scrollWidth > tp.clientWidth + 1) fitBack(); } }
 addEventListener('resize', () => requestAnimationFrame(fitTop));
 const WIS = [["\"န ဟိ သတိ ဝိရဟိတာ ပညာ နာမ အတ္ထိ\" သတိမပါတဲ့ ပညာဆိုတာ မရှိဘူးတဲ့။ သတိရှိမှ ပညာဆိုတာဖြစ်တယ်။", "", "ba", 126], ["လူတွေရဲ့သန္တာန်မှာ ကုသိုလ်တရားတွေကို ဝီရိယနဲ့ ထောက်ပံ့ပေးထားမယ်ဆိုရင် ကုသိုလ်တရားတွေဟာ လျော့မသွားနိုင်ပါဘူး။", "အရှင်နာဂသေန", "ba", 115], ["သမာဟိတော ယထာဘူတံ ဇာနာတိ ပဿတိ - သမာဓိရှိတဲ့ပုဂ္ဂိုလ်ဟာ အမှန်အကန်ကို နားလည်၏။", "မြတ်စွာဘုရား", "ba", 134], ["စိတ်ကိုစုစည်းလို့မရရင် စိတ်ရဲ့စွမ်းအားတွေဟာလည်း လျော့ကျသွားတယ်။", "", "ba", 135], ["ပညာ မဟာရာဇ ဥပ္ပဇ္ဇမာနာ အဝိဇ္ဇန္ဓကာရံ ဝိဓမေတိ - လူတွေရဲ့အသိစိတ်ထဲမှာ အသိပညာဆိုတာ ဖြစ်လာပြီဆိုရင် မသိဘူးဆိုတဲ့ အမှောင်ဟာ ပျောက်သွားတယ်။", "အရှင်နာဂသေန", "ba", 137], ["ရုပ်ခန္ဓာကိုယ် နာချင်နာပါစေ၊ စိတ်မနာပါစေနဲ့။", "မြတ်စွာဘုရား", "ba", 183], ["မေးခွန်းထုတ်ပြီး အဖြေရှာခြင်းဟာ ပညာရဖို့အတွက် ဖြစ်တယ်။", "", "ba", 293], ["အဲဒီတော့ လျင်မြန်မှုဆိုတာ အလေ့အကျင့်နဲ့သက်ဆိုင်တယ်။", "", "ba", 304], ["သီလပရိဓောတာ ပညာ – ပညာကို သီလနဲ့ ဆေးကြောရတယ်၊ ပညာပရိဓောတံ သီလံ – သီလကို ပညာနဲ့ဆေးကြောရတယ်။", "", "l3", 3], ["ဘယ်လိုစကားမျိုး ပြောရတုန်းဆိုလို့ရှိရင် ယာ သာ ဝါစာ နေလာ – ကိုယ်ပြောလိုက်တဲ့ စကားတစ်ခုဟာ အပြစ်ကင်းရမယ်။", "", "l3", 5], ["အတ္တာ ဟိ အတ္တနော နာထော – မိမိသည်သာလျှင် မိမိရဲ့ကိုးကွယ်ရာဖြစ်သည်", "ဗုဒ္ဓမြတ်စွာ", "l3", 36], ["အကာလိကော – ဆိုင်းစရာ မလိုဘူး၊ အခုကျင့် အခုသိတယ်", "", "l3", 40], ["ဗြာဟ္မဏပဲဖြစ်ဖြစ်၊ ခတ္တိယပဲဖြစ်ဖြစ်၊ ဝေဿပဲဖြစ်ဖြစ်၊ သုဒ္ဒပဲဖြစ်ဖြစ် ကောင်းတာလုပ်ရင် ကောင်းတယ်။ မကောင်းတာလုပ်ရင် မကောင်းဘူး။ ကုသိုလ်လုပ်ရင် လူတော်လူကောင်း၊ အကုသိုလ်လုပ်ရင် လူဆိုးလူမိုက်", "", "l3", 46], ["အတိတ္တော လောကော – လောကသားတွေဟာ ဘယ်တော့မှ တင်းတိမ်သွားတာမရှိဘူး", "ဗုဒ္ဓမြတ်စွာ", "l3", 68], ["အမှတ်တမဲ့ မနေရဘူးတဲ့။ အပ္ပမာဒ ဆိုတဲ့ သတိတရားနဲ့ ထာဝရသတိ ရှိနေမယ်၊ သတိကပ်နေမယ်ဆိုလို့ရှိရင် ဘယ်နေရာမှာပဲဖြစ်ဖြစ် ဝိပဿနာအာရုံတွေက ပေါ်နေတာတဲ့။", "", "l3", 200]];
 const WISSRC = { ba: 'B.A Part (1) · မိလိန္ဒပဉှာ', l3: 'Diploma Level (3)' };
@@ -662,7 +668,7 @@ function scrollCues(){
   const tp = document.querySelector('.top'); if (tp) tp.classList.toggle('tsh', y > 4);
   const bk = document.getElementById('bk');
   if (tp) { const was = tp.classList.contains('cmp'), cmp = !!bk && (was ? y > 8 : y > 80); if (tp.classList.contains('cmp') !== cmp) { tp.classList.toggle('cmp', cmp); if (bk) bk.classList.remove('ico'); if (!cmp) requestAnimationFrame(fitTop); }
-    if (cmp && !bk.classList.contains('ico') && tp.scrollWidth > tp.clientWidth + 1) bk.classList.add('ico'); }
+    if (cmp) fitBack(); }
   const br = document.getElementById('brand'), hero = app.querySelector('.hero');
   if (br && INTRO === 'a') br.classList.add('on'); else if (br) { const tb = tp ? tp.getBoundingClientRect().bottom : 60; br.classList.toggle('on', !!hero && hero.getBoundingClientRect().bottom < tb + 10); }
 }
@@ -929,7 +935,7 @@ function syl1(x){
   const m = w.match(/^[က-ဪဿ-၏][ါ-း်-ှ]*/);
   let r = m ? m[0] : w.slice(0,1);
   const rest = w.slice(r.length);
-  if (/^[က-အ][်္]/.test(rest)) r += rest[0] + '်';
+  if (/^[က-အ][်္]/.test(rest)) { r += rest[0] + '်'; if (/^[့း]/.test(rest.slice(2))) r += rest[2]; }
   return r;
 }
 function orderView(li, k){
@@ -977,7 +983,7 @@ function listsView(li, k){
     app.querySelectorAll('[data-n]').forEach(x => x.disabled = true); b.classList.add('right');
     const dn = store.get('lsd_'+L.id, []); if (dn.indexOf(k) < 0) { dn.push(k); store.set('lsd_'+L.id, dn); }
     fb.innerHTML = `<div class="lst"><div class="lroot">${esc(it[0])} (${my(cnt)}) ${esc(it[1])}</div>${it[2].map((x,i)=>`<div class="lit"><span class="lno">${my(i+1)}</span><span>${esc(x)}</span></div>`).join('')}<div class="hook"><b>မှတ်စရာ</b> ${it[2].map(x=>esc(syl1(x))).join(' · ')}</div><span class="pg">(${esc(it[3])})</span></div>
-      ${cnt>2?`<button class="btn alt" id="ord">အစဉ်လိုက် စီကြည့်မည်</button>`:''}
+      ${it[4]==='seq'?`<button class="btn alt" id="ord">အစဉ်လိုက် စီကြည့်မည်</button>`:''}
       ${k+1<n?`<button class="btn" id="nx">နောက်တစ်ခု</button>`:`<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>`}`;
     document.getElementById('nx').onclick = () => { if (k+1<n) { store.set('lst_'+L.id, k+1); listsView(li, k+1); } else { listTopics(li); } };
     const ob = document.getElementById('ord'); if (ob) ob.onclick = () => orderView(li, k);
@@ -1925,9 +1931,11 @@ function splFinish(sp){
   else { tl = app.querySelector('.hero svg'); tn = app.querySelector('.hero h1'); }
   if (!lo || !tl) { sp.classList.add('bye'); splDone(); return; }
   [tl, tn].forEach(e => e && (e.style.visibility = 'hidden'));
-  const mv = (src, dst) => { if (!src || !dst) return; const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
-    const sc = b.height / a.height; src.style.transformOrigin = '0 0';
-    src.style.transition = 'transform .85s cubic-bezier(.6,0,.2,1)'; src.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${sc})`; };
+  const box = el => { if (el.tagName === 'svg' || el.tagName === 'SVG') return el.getBoundingClientRect(); try { const r = document.createRange(); r.selectNodeContents(el); const q = r.getBoundingClientRect(); if (q.width) return q; } catch(e) {} return el.getBoundingClientRect(); };
+  const mv = (src, dst) => { if (!src || !dst) return; const a = box(src), b = box(dst);
+    const sc = b.height / a.height; src.style.transformOrigin = '50% 50%';
+    src.style.transition = 'transform .85s cubic-bezier(.6,0,.2,1)';
+    src.style.transform = `translate(${(b.left + b.width/2) - (a.left + a.width/2)}px,${(b.top + b.height/2) - (a.top + a.height/2)}px) scale(${sc})`; };
   sp.style.transition = 'background-color .7s ease .25s'; sp.style.backgroundColor = 'transparent';
   sp.querySelectorAll('#splst,#splm').forEach(e => e.style.opacity = 0);
   mv(lo, tl); mv(nm, tn);
