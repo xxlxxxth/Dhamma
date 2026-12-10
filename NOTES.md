@@ -226,3 +226,5 @@ the drafting), fix what it finds on the printed page, and only then call it done
 Report findings + fixes to the user in one line each.
 - 10 Dec: r.py / r3.py cache bug — they cached renders as /tmp/L_<p>.png and /tmp/r_<p>.png, and other tools overwrote those,
   so a render could show the WRONG page. Cache now in /home/claude/ans/cache_l3 and cache_ba. Always check the printed page header.
+- 10 Dec (user): when unsure about the user's meaning (e.g. which paper is "unofficial"), ASK instead of assuming.
+- 10 Dec: animations/transitions only where most phones handle them; LITE flag (reduced motion / ≤2 GB RAM / ≤2 cores) turns them off.
