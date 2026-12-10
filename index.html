@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210081010-->
+<!--build:20261210082447-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -118,6 +118,11 @@ html.ia .brand span{display:block!important;font-size:.74rem;line-height:1.35;wh
 #scue svg{display:block;margin:0 auto;animation:bob 1.6s ease-in-out infinite}
 #scue span{transition:opacity .3s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#so .sr .srk.sra{background:var(--okbg);color:var(--ok);margin-inline-start:6px}
+.xq.sfound{border-color:var(--acc)}
+.sahint{background:var(--accbg);border:1.5px dashed var(--acc);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:.9rem;line-height:1.8}
+.srch .ntg{position:absolute;top:-10px;right:-8px;background:var(--ok);color:var(--onok);font-size:.68rem;font-weight:700;border-radius:10px;padding:1px 7px;white-space:nowrap}
+.srch{position:relative}
 #srb{position:fixed;left:14px;bottom:16px;z-index:13;background:var(--card);color:var(--acc);border:2px solid var(--acc);border-radius:26px;padding:10px 16px;font:inherit;font-weight:700;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
 #srb.on{opacity:1;transform:none}
 body.hasinst #srb{bottom:90px}
@@ -645,7 +650,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   let st = {};
   const backBtn = (label, fn) => {
     requestAnimationFrame(fitTop);
-    setTimeout(srPillCheck, 80);
+    curView = null;
     navSet(label ? fn : null, label);
     topl.innerHTML = label ? '<button class="back" id="bk" aria-label="'.concat(label, '"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>') : "";
     if (label) document.getElementById("bk").onclick = () => goBack(true);
@@ -722,7 +727,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     f();
   }
   addEventListener("popstate", () => {
-    setTimeout(srPillCheck, 80);
     if (navSkip) {
       navSkip--;
       if (!navSkip && navAfter) {
@@ -734,6 +738,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     if (soOpen) {
       closeSearch(false);
+      return;
+    }
+    if (history.state && history.state.so && srCtx) {
+      openSearch(srCtx, true);
       return;
     }
     const f = navFn;
@@ -2872,7 +2880,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210081010";
+  const BUILD = "20261210082447";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -3059,15 +3067,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         (C.lessons || []).forEach((ls, i) => add(li, "သင်ခန်းစာ", ls.t, ls.cards.map((c) => c[0]).join(" "), () => lesson(li, ci, i), C.title + " · " + ls.pages));
         C.qs.forEach((q, qi) => add(li, "မေးခွန်း", q.p, (q.o || []).join(" ") + " " + (q.e || ""), () => begin(li, [{ ci, qi }], "ရှာဖွေမှု", null), C.title + " · " + (q.pg || "")));
       });
-      (L.exams || []).forEach((X, xi) => X.qs.forEach((q, qi) => add(li, "မေးခွန်းဟောင်း", q.q, (q.a || []).join(" "), () => {
+      (L.exams || []).forEach((X, xi) => X.qs.forEach((q, qi) => add(li, "မေးခွန်းဟောင်း", q.q, (q.a || []).join(" "), (inA) => {
         exam(li, xi);
         setTimeout(() => {
           const e = app.querySelectorAll(".xq")[qi];
           if (e) {
+            e.classList.add("sfound");
+            if (inA) {
+              const b = e.querySelector("[data-s]");
+              if (b) b.insertAdjacentHTML("beforebegin", '<div class="sahint">ရှာထားတဲ့ စကားလုံးက ဒီမေးခွန်းရဲ့ အဖြေထဲမှာ ပါပါတယ်။ မေးခွန်းကို အရင်ဖတ်ပြီး "အဖြေ ကြည့်မည်" ကို နှိပ်ပါ။</div>');
+            }
             e.scrollIntoView({ block: "start" });
-            scrollBy(0, -80);
-            const b = e.querySelector("[data-s]");
-            if (b) b.click();
+            scrollBy(0, -90);
           }
         }, 150);
       }, X.title + " · မေးခွန်း " + my(qi + 1))));
@@ -3097,8 +3108,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     let res = [];
     SIDX.forEach((d) => {
       const fn = d.full.replace(/\s+/g, "");
-      if (fn.indexOf(qn) >= 0) res.push({ d, sc: 3, hit: "x" });
-      else if (qs.length >= 2 && d.sk.s.indexOf(qs) >= 0) res.push({ d, sc: 2, hit: qs });
+      if (fn.indexOf(qn) >= 0) res.push({ d, sc: 3, hit: "x", inT: d.title.replace(/\s+/g, "").indexOf(qn) >= 0 });
+      else if (qs.length >= 2 && d.sk.s.indexOf(qs) >= 0) res.push({ d, sc: 2, hit: qs, inT: skel(d.title).s.indexOf(qs) >= 0 });
     });
     let how = res.some((r) => r.sc === 3) ? 1 : res.length ? 2 : 0;
     if (!res.length && qs.length >= 3) {
@@ -3106,7 +3117,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       for (let i = 0; i < qs.length; i++) vs.add(qs.slice(0, i) + qs.slice(i + 1));
       SIDX.forEach((d) => {
         for (const v of vs) if (v.length >= 2 && d.sk.s.indexOf(v) >= 0) {
-          res.push({ d, sc: 1, hit: v });
+          res.push({ d, sc: 1, hit: v, inT: skel(d.title).s.indexOf(v) >= 0 });
           break;
         }
       });
@@ -3183,15 +3194,23 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const one = (i) => '<p class="shint" style="margin:2px 0 6px"><b>'.concat(esc(DATA[i].level), '</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">').concat(sugFor(i).map((w) => '<button class="chip" data-w="'.concat(esc(w), '">').concat(esc(w), "</button>")).join(""), "</div>");
     return li >= 0 ? one(li) + '<button class="chip" id="soo" style="margin-bottom:12px">'.concat(esc(DATA[1 - li] ? DATA[1 - li].level : ""), " စကားလုံးများ ›</button>") : DATA.map((_, i) => one(i)).join("");
   }
-  let soOpen = false, soFrom = null;
-  function openSearch(rs) {
+  let soOpen = false, soRest = false, soOrigin = null, srCtx = null;
+  function openSearch(rs, restored) {
     if (soOpen) return;
     if (!SIDX) SIDX = buildIdx();
-    srPillOff();
     rs = rs && rs.q !== void 0 ? rs : null;
-    soFrom = rs;
+    if (!store.get("nt_srch", 0)) {
+      store.set("nt_srch", 1);
+      const t = document.querySelector("#srch .ntg");
+      if (t) t.remove();
+    }
     soOpen = true;
+    soRest = !!restored;
     let lv = rs ? rs.lv : -1, last = "";
+    if (!restored) {
+      soOrigin = curView;
+      srCtx = null;
+    }
     const so = document.createElement("div");
     so.id = "so";
     so.setAttribute("role", "dialog");
@@ -3199,10 +3218,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     so.innerHTML = '<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>\n  <p class="shint">စာလုံးပေါင်း အနည်းငယ်လွဲနေလည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်တဲ့ စကားလုံးတွေကို အောက်မှာ နှိပ်ရုံပါပဲ။</p>\n  <div id="soc">'.concat(sugHTML(), '</div><div id="sor"></div>');
     document.body.appendChild(so);
     document.body.style.overflow = "hidden";
-    try {
-      const d = history.state && history.state.dq || 0;
-      history.pushState({ dq: d + 1, so: 1 }, "");
-    } catch (e) {
+    if (!restored) {
+      try {
+        const d = history.state && history.state.dq || 0;
+        history.pushState({ dq: d + 1, so: 1 }, "");
+      } catch (e) {
+      }
     }
     const inp = so.querySelector("#soi"), out = so.querySelector("#sor");
     const run = () => {
@@ -3225,8 +3246,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (w && w !== r.q) did = '<div class="sdid">"<b>'.concat(esc(q.trim()), '</b>" ကို <b>').concat(esc(w), "</b> လို့ ယူဆပြီး ရှာထားပါတယ်</div>");
       }
       out.innerHTML = !r.res.length ? '<p class="shint">မတွေ့ပါ — စကားလုံး တိုတို (ဥပမာ ၂–၃ လုံး) နဲ့ ထပ်ရှာကြည့်ပါ။</p>' : '<div class="chips">'.concat([["အားလုံး", -1, r.res.length], [DATA[0].level, 0, cnt[0]], [DATA[1] ? DATA[1].level : "", 1, cnt[1]]].filter((c) => c[0] && c[2]).map((c) => '<button class="chip'.concat(lv === c[1] ? " on" : "", '" data-lv="').concat(c[1], '">').concat(esc(c[0]), " ").concat(my(c[2]), "</button>")).join(""), "</div>").concat(did) + list.map((x, i) => {
-        const m = sMark(x.d.full, r.q, x.hit);
-        return '<button class="sr" data-i="'.concat(i, '"><span class="srk">').concat(esc(x.d.kind), '</span><span class="srt">').concat(esc(x.d.title.length > 80 ? x.d.title.slice(0, 80) + "…" : x.d.title), '</span><span class="srx">').concat(m.html, '</span><span class="srw">').concat(esc(DATA[x.d.li].level), " · ").concat(esc(x.d.where || ""), "</span></button>");
+        const inA = !x.inT && (x.d.kind === "မေးခွန်းဟောင်း" || x.d.kind === "မေးခွန်း");
+        const m = sMark(inA ? x.d.text : x.d.full, r.q, x.hit);
+        return '<button class="sr" data-i="'.concat(i, '"><span class="srk">').concat(esc(x.d.kind), "</span>").concat(inA ? '<span class="srk sra">'.concat(x.d.kind === "မေးခွန်း" ? "ရွေးစရာ/ရှင်းလင်းချက်ထဲတွင် ပါသည်" : "အဖြေထဲတွင် ပါသည်", "</span>") : "", '<span class="srt">').concat(esc(x.d.title.length > 90 ? x.d.title.slice(0, 90) + "…" : x.d.title), "</span>").concat(inA && x.d.kind === "မေးခွန်းဟောင်း" ? '<span class="srx">အဖြေကို မေးခွန်းဟောင်း စာမျက်နှာမှာ ဖွင့်ကြည့်ပါ</span>' : '<span class="srx">'.concat(m.html, "</span>"), '<span class="srw">').concat(esc(DATA[x.d.li].level), " · ").concat(esc(x.d.where || ""), "</span></button>");
       }).join("");
       out.querySelectorAll("[data-lv]").forEach((b) => b.onclick = () => {
         lv = +b.dataset.lv;
@@ -3234,11 +3256,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       });
       out.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
         const x = list[+b.dataset.i];
-        const ret = { q: inp.value, lv, top: so.scrollTop };
-        closeSearch(true, () => {
-          x.d.open();
-          setTimeout(() => srPill(ret), 60);
-        });
+        srCtx = { q: inp.value, lv, top: so.scrollTop };
+        so.remove();
+        soOpen = false;
+        document.body.style.overflow = "";
+        x.d.open(!x.inT, r.q);
       });
     };
     let tm = 0;
@@ -3270,51 +3292,32 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       });
     } else setTimeout(() => inp.focus(), 50);
   }
-  let srRet = null;
-  function srPill(ret) {
-    srRet = ret;
-    srRet.depth = history.state && history.state.dq || 0;
-    let b = document.getElementById("srb");
-    if (!b) {
-      b = document.createElement("button");
-      b.id = "srb";
-      document.body.appendChild(b);
-    }
-    b.innerHTML = "‹ ရှာဖွေမှု ရလဒ်များသို့";
-    b.onclick = () => {
-      const r = srRet;
-      openSearch(r);
-    };
-    requestAnimationFrame(() => b.classList.add("on"));
-  }
-  function srPillOff() {
-    srRet = null;
-    const b = document.getElementById("srb");
-    if (b) b.remove();
-  }
-  function srPillCheck() {
-    if (!srRet) return;
-    const d = history.state && history.state.dq || 0;
-    if (d < srRet.depth || !navFn) srPillOff();
-  }
-  function closeSearch(popHist, then) {
+  function closeSearch(popHist) {
     const so = document.getElementById("so");
     if (!so) return;
     so.remove();
     soOpen = false;
     document.body.style.overflow = "";
-    if (!then && soFrom) {
-      const r = soFrom;
-      then = () => srPill(r);
-    }
-    soFrom = null;
+    const after = soRest ? () => {
+      const o = soOrigin || home;
+      srCtx = null;
+      navPop = true;
+      try {
+        o();
+      } finally {
+        navPop = false;
+      }
+    } : null;
+    soRest = false;
     if (popHist && history.state && history.state.so) {
       navSkip++;
-      navAfter = then || null;
+      navAfter = after;
       history.back();
-    } else if (then) setTimeout(then, 0);
+    } else if (after) after();
   }
-  document.getElementById("srch").onclick = openSearch;
+  const srchBtn = document.getElementById("srch");
+  srchBtn.onclick = () => openSearch();
+  if (!store.get("nt_srch", 0)) srchBtn.insertAdjacentHTML("beforeend", '<span class="ntg">အသစ်</span>');
   window.__splFin = (sp) => splFinish(sp);
   function splFinish(sp) {
     if (!INTRO || LITE) {
