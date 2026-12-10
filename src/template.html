@@ -63,10 +63,15 @@ html,body,button,a,input,label,.lotusb,.card,.tile,.act{touch-action:manipulatio
 .top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:-webkit-sticky;position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;border-bottom:1px solid transparent;transition:border-color .35s}
 .top.tsh{border-bottom-color:var(--line)}
 .top.cmp,.top.tight{flex-wrap:nowrap}
-.top.cmp #topl,.top.tight #topl{flex:none}
+.top.cmp #topl,.top.tight #topl{flex:1 1 0}
 .top.cmp #topl svg,.top.tight #topl svg{display:none}
 .top.cmp .back,.top.tight .back{white-space:nowrap;padding:6px 14px;min-height:48px}
 .back.ico .lbl{display:none}
+#topl{flex:1 1 0;min-width:0;display:flex}
+#topl .back{flex:1;min-width:0;max-width:340px;justify-content:flex-start;font-size:1rem;min-height:56px;padding:6px 14px}
+.back .chev{font-size:1.7rem;line-height:1;flex:none}
+.back .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
 .back .lbl{transition:opacity .3s}
 .brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--acc);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .35s ease,transform .35s ease;pointer-events:none;white-space:nowrap;max-width:100%;overflow:hidden}
 .brand.on{opacity:1;transform:none;pointer-events:auto}
@@ -120,8 +125,8 @@ button:disabled{cursor:default}
 .lvpanel{border:2px solid var(--acc);border-radius:18px;padding:12px;background:var(--accbg);margin:4px 0 10px}
 .lvpanel .hsec{color:var(--acc);text-align:center;font-weight:700;font-size:1rem;margin:0 0 10px}
 .lvpanel .tiles{margin:0}
-.ubadge{display:block;text-align:center;border-radius:12px;padding:6px 12px;margin-top:10px;font-size:.9rem;font-weight:700;line-height:1.7;color:#fff;animation:ubp 2.6s ease-in-out infinite}
-.ubadge.fix{background:#c4501f;--pc:rgba(216,90,48,.6)}.ubadge.new{background:#2f78c4;--pc:rgba(55,138,221,.6)}
+.ubadge{display:block;text-align:center;border-radius:12px;padding:6px 12px;margin-top:10px;font-size:.9rem;font-weight:700;line-height:1.7;animation:ubp 2.6s ease-in-out infinite}
+.ubadge.fix{background:var(--no);color:var(--onno);--pc:var(--no)}.ubadge.new{background:var(--acc);color:var(--onacc);--pc:var(--acc)}
 @keyframes ubp{0%,100%{box-shadow:0 0 0 0 var(--pc);transform:scale(1)}50%{box-shadow:0 0 0 9px rgba(0,0,0,0);transform:scale(1.03)}}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
 .lbt{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 8px 12px;text-align:center;color:var(--ink);line-height:1.6;min-height:104px;cursor:pointer}
@@ -129,10 +134,10 @@ button:disabled{cursor:default}
 .lbt i{display:block;font-style:normal;font-size:1.6rem;line-height:1.3}
 .lbt b{display:block;font-size:1.02rem}
 .lbt small{display:block;font-size:.8rem;color:var(--soft)}
-.lbt .ntg{position:absolute;top:-10px;right:8px;background:#d4537e;color:#fff;font-size:.72rem;font-weight:700;border-radius:10px;padding:1px 8px}
+.lbt .ntg{position:absolute;top:-10px;right:8px;background:var(--ok);color:var(--onok);font-size:.72rem;font-weight:700;border-radius:10px;padding:1px 8px}
 .lbt .udot{right:auto;left:8px}
-.tile,.ltab,.lbt{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:#c4501f;color:#fff;border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:rgba(216,90,48,.6);animation:ubp 2.6s ease-in-out infinite}
-.uban{background:var(--accbg);border:2px solid #c4501f;border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
+.tile,.ltab,.lbt{position:relative}.udot{position:absolute;top:-11px;right:-6px;background:var(--acc);color:var(--onacc);border-radius:12px;font-size:.75rem;font-weight:700;padding:2px 9px;--pc:var(--acc);animation:ubp 2.6s ease-in-out infinite}
+.uban{background:var(--accbg);border:2px solid var(--acc);border-radius:14px;padding:10px 14px;margin:0 0 14px;line-height:1.9;font-size:.92rem}
 .qtag{display:inline-block;background:#c4501f;color:#fff;border-radius:10px;padding:0 10px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0}.qtag.new{background:#2f78c4}
 @media (prefers-reduced-motion:reduce){.ubadge,.udot{animation:none}}
 .mhelp{display:block;margin:0 0 10px auto;background:none;border:2px solid var(--acc);color:var(--acc);border-radius:12px;padding:6px 14px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
@@ -311,7 +316,7 @@ body.hasinst main{padding-bottom:260px}
 .ochip.bad{border-color:var(--no);color:var(--no);animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .osl{animation:stgUp .4s}
-.ntag{display:inline-block;background:#2f78c4;color:#fff;border-radius:8px;padding:0 8px;font-size:.75rem;margin-inline-start:8px;vertical-align:2px;animation:ubp 2.6s ease-in-out infinite;--pc:rgba(55,138,221,.6)}
+.ntag{display:inline-block;background:var(--ok);color:var(--onok);border-radius:8px;padding:0 8px;font-size:.75rem;margin-inline-start:8px;vertical-align:2px;animation:ubp 2.6s ease-in-out infinite;--pc:var(--ok)}
 .trtb{display:flex;gap:8px;margin:0 0 10px}.trtb .btn{flex:1;margin:0}
 .trh{margin:18px 0 6px;color:var(--acc)}
 .trow{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;line-height:1.9}
@@ -320,6 +325,18 @@ body.hasinst main{padding-bottom:260px}
 .hide span{visibility:hidden}.hide:before{content:'👆 နှိပ်ပြီး ကြည့်ပါ';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:var(--mut);font-size:.85rem}
 .hide{position:relative}.hide.open span{visibility:visible}.hide.open:before{content:none}.hide.open{border-style:solid;border-color:var(--acc)}
 .trs{display:block;font-size:.9rem;color:var(--mut)}
+.ltop{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;font:inherit;color:var(--ink);text-align:start;line-height:1.8;min-height:56px}
+.ltop .lq{flex:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
+.ltop.dn .lq{background:var(--okbg);color:var(--ok)}
+.vcard{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 12px;font:inherit;color:var(--ink);perspective:1000px;text-align:start}
+.vfl{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.35,.6,.25,1),min-height .35s}
+.vfl>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px}
+.vfa{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);padding:14px 12px;min-height:64px;font-weight:700;text-align:center;line-height:1.8}
+.vsym{color:var(--acc);font-size:1.2rem}
+.vfb{display:none;transform:rotateY(180deg);background:var(--card);border:2px solid var(--acc);padding:10px}
+.vcard.open .vfb{display:block}.vcard.flip .vfl{transform:rotateY(180deg)}
+.vfb .vsg,.vfb .vsb,.vfb .vsh,.vfb .vsx{display:block}.vfb .vsg{display:grid}
+@media (prefers-reduced-motion:reduce){.vfl{transition:none}}
 .vsc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 14px}
 .vst{margin:0 0 8px;font-weight:700}
 .vsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -503,7 +520,7 @@ document.getElementById('mlight').onclick = () => { applyTheme('light'); tip(doc
 applyTheme(store.get('theme', 'dark'));
 
 let st = {};
-const backBtn = (label, fn) => { requestAnimationFrame(fitTop); topl.innerHTML = label ? `<span style="display:flex;align-items:center;gap:10px"><svg class="tlogo" width="40" height="40" aria-hidden="true" style="flex:none"><use href="#lotus" xlink:href="#lotus"/></svg><button class="back" id="bk" aria-label="${label}">‹<span class="lbl"> ${label}</span></button></span>` : ''; if (label) document.getElementById('bk').onclick = fn; };
+const backBtn = (label, fn) => { requestAnimationFrame(fitTop); topl.innerHTML = label ? `<button class="back" id="bk" aria-label="${label}"><span class="chev">‹</span><span class="lbl">နောက်သို့</span></button>` : ''; if (label) document.getElementById('bk').onclick = fn; };
 
 // small lotus beside the back button: hide it when the top bar would otherwise wrap onto two rows (big text sizes)
 function fitTop(){ const tp = document.querySelector('.top'); if (!tp) return; tp.classList.remove('tight'); const lg = topl.querySelector('.tlogo'); if (lg) lg.style.display = '';
@@ -682,7 +699,7 @@ function level(li){
   bindAskCd();
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
   on('trt', () => { store.set('nt_trt', 1); traitsView(li); });
-  on('lsb', () => { store.set('nt_ls', 1); listsView(li, store.get('lst_'+L.id, 0) % L.lists.length); });
+  on('lsb', () => { store.set('nt_ls', 1); listTopics(li); });
   on('vsb', () => { store.set('nt_vs', 1); vsView(li); });
   on('dly', () => startDaily(li, plan.done));
   on('mix', () => mixSetup(li));
@@ -697,7 +714,7 @@ function levelList(li, k){
   if (k === 'ch') app.innerHTML = `<h2>အခန်းများ</h2>
   ${L.chapters.some(c => chState(L,c) === 'fix') ? '<p class="uban">🪷 သင်ဖြေပြီးသား အခန်းအချို့မှာ ပြင်ဆင်ချက်တွေ ရှိလာပါတယ်။ အမှတ်အသား ပါတဲ့ အခန်းတွေကို ပြန်ကြည့်ပေးပါ။</p>' : ''}
   ${L.chapters.map((c,i)=>`<button class="card" data-c="${i}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span><span class="tag">${esc(c.pages)} · မေးခွန်း ${my(c.qs.length)} ခု</span>${c.lessons?`<span class="tag best">သင်ခန်းစာ ${my(c.lessons.filter((_,i)=>store.get('les_'+c.id+'_'+i,false)).length)} / ${my(c.lessons.length)}</span>`:''}${bestTag(c.id,c.qs.length)}<span class="rb"><i style="width:${readyOf(L,c)/c.qs.length*100}%"></i></span><span class="rbt">အသင့် ${my(readyOf(L,c))} / ${my(c.qs.length)}</span>${uBadge(chState(L,c))}</button>`).join('')}
-  <p class="note">နောက်ထပ် အခန်းများကို ဆက်လက်ထည့်သွင်းပါမည်။</p>`;
+`;
   else app.innerHTML = `<h2>မေးခွန်းဟောင်း</h2>
   ${L.exams.map((x,i)=>`<button class="card" data-x="${i}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><span class="tag">မေးခွန်း ${my(x.qs.length)} ပုဒ် · အဖြေပါ ${my(x.qs.filter(q=>!q.pending).length)} ပုဒ်</span>${uBadge(exState(x))}</button>`).join('')}`;
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const ci = +b.dataset.c, c = L.chapters[ci]; chSeen(c); if (c.lessons) chapter(li, ci); else begin(li, pool(li,[ci]), c.title, c.id); });
@@ -846,8 +863,18 @@ function traitsView(li){
 function vsView(li){
   const L = DATA[li];
   backBtn('အခန်းများသို့', ()=>level(li));
-  app.innerHTML = `<h1>ကွာခြားချက်များ</h1><p class="lead">တူသလို ထင်ရပေမယ့် မတူတဲ့ အရာ နှစ်ခုကို ဘေးချင်းယှဉ်ပြထားပါတယ်။</p>
-  ${L.vs.map(v=>`<div class="vsc"><p class="vst">${esc(v[0])}</p><div class="vsg"><div class="vsb"><div class="vsh">${esc(v[1])}</div><div class="vsx">${esc(v[2])}</div></div><div class="vsb"><div class="vsh">${esc(v[3])}</div><div class="vsx">${esc(v[4])}</div></div></div><span class="pg">(${esc(v[5])})</span></div>`).join('')}`;
+  curView = () => vsView(li);
+  app.innerHTML = `<h1>ကွာခြားချက်များ</h1><p class="lead">ကွာခြားချက်ကို ကြည့်ရန် နှိပ်ကြည့်ပါ။</p>
+  ${L.vs.map((v,i)=>`<button class="vcard" data-v="${i}" aria-expanded="false"><span class="vfl">
+    <span class="vfa"><span class="vhd">${esc(v[1])}</span><span class="vsym">⇄</span><span class="vhd">${esc(v[3])}</span></span>
+    <span class="vfb"><span class="vsg"><span class="vsb"><span class="vsh">${esc(v[1])}</span><span class="vsx">${esc(v[2])}</span></span><span class="vsb"><span class="vsh">${esc(v[3])}</span><span class="vsx">${esc(v[4])}</span></span></span><span class="pg">(${esc(v[5])})</span></span>
+  </span></button>`).join('')}`;
+  app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+    if (b.classList.contains('flip')) { b.classList.remove('flip'); b.setAttribute('aria-expanded','false'); setTimeout(() => { if (!b.classList.contains('flip')) b.classList.remove('open'); }, 650); return; }
+    b.classList.add('open'); b.setAttribute('aria-expanded','true'); void b.offsetWidth;
+    requestAnimationFrame(() => b.classList.add('flip'));
+    if (!store.get('nt_vs',0)) store.set('nt_vs',1);
+  });
   scrollTo(0,0); stagger(app);
 }
 const oqTag = ls => (ls.oq||[]).length ? `<span class="oqt">မေးခွန်းဟောင်း ${ls.oq.map(esc).join('၊ ')}</span>` : '';
@@ -879,10 +906,20 @@ function orderView(li, k){
   });
   scrollTo(0,0);
 }
+function listTopics(li){
+  const L = DATA[li], dn = store.get('lsd_'+L.id, []);
+  backBtn('အခန်းများသို့', ()=>level(li));
+  curView = () => listTopics(li);
+  app.innerHTML = `<h1>ဘယ်နှခု? (စာရင်းများ)</h1><p class="lead">ခေါင်းစဉ်ကို နှိပ်ပါ။ အရေအတွက်ကို အရင် ရွေးပါ — မှန်ရင် စာရင်း အပြည့်အစုံ ပေါ်ပါမယ်။</p>
+  ${L.lists.map((it,i)=>`<button class="ltop${dn.indexOf(i)>=0?' dn':''}" data-k="${i}"><span>${esc(it[0])}</span><span class="lq">${dn.indexOf(i)>=0?'✓ '+my(it[2].length):'?'} ${esc(it[1])}</span></button>`).join('')}`;
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => listsView(li, +b.dataset.k));
+  scrollTo(0,0); stagger(app);
+}
 function listsView(li, k){
   const L = DATA[li], n = L.lists.length; k = k || 0;
   const it = L.lists[k], cnt = it[2].length;
-  backBtn('အခန်းများသို့', ()=>level(li));
+  backBtn('စာရင်းများသို့', ()=>listTopics(li));
+  curView = () => listsView(li, k);
   const opts = [cnt]; [cnt-1, cnt+1, cnt+2, cnt-2, cnt+3].forEach(x => { if (x >= 2 && opts.length < 4 && opts.indexOf(x) < 0) opts.push(x); });
   opts.sort((a,b)=>a-b);
   app.innerHTML = `<div class="bar"><span>ဘယ်နှခု?</span><span>${my(k+1)} / ${my(n)}</span></div>
@@ -893,10 +930,11 @@ function listsView(li, k){
     const fb = document.getElementById('fb');
     if (+b.dataset.n !== cnt) { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = '<div class="msg no">မမှန်သေးပါ — ထပ်စမ်းကြည့်ပါ</div>'; return; }
     app.querySelectorAll('[data-n]').forEach(x => x.disabled = true); b.classList.add('right');
+    const dn = store.get('lsd_'+L.id, []); if (dn.indexOf(k) < 0) { dn.push(k); store.set('lsd_'+L.id, dn); }
     fb.innerHTML = `<div class="lst"><div class="lroot">${esc(it[0])} (${my(cnt)}) ${esc(it[1])}</div>${it[2].map((x,i)=>`<div class="lit"><span class="lno">${my(i+1)}</span><span>${esc(x)}</span></div>`).join('')}<div class="hook"><b>မှတ်စရာ</b> ${it[2].map(x=>esc(syl1(x))).join(' · ')}</div><span class="pg">(${esc(it[3])})</span></div>
       ${cnt>2?`<button class="btn alt" id="ord">အစဉ်လိုက် စီကြည့်မည်</button>`:''}
       ${k+1<n?`<button class="btn" id="nx">နောက်တစ်ခု</button>`:`<button class="btn" id="nx">ပြီးပါပြီ — ပြန်သွားမည်</button>`}`;
-    document.getElementById('nx').onclick = () => { if (k+1<n) { store.set('lst_'+L.id, k+1); listsView(li, k+1); } else { store.set('lst_'+L.id, 0); level(li); } };
+    document.getElementById('nx').onclick = () => { if (k+1<n) { store.set('lst_'+L.id, k+1); listsView(li, k+1); } else { listTopics(li); } };
     const ob = document.getElementById('ord'); if (ob) ob.onclick = () => orderView(li, k);
     showFb(fb);
   });

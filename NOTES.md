@@ -224,3 +224,5 @@ the drafting), fix what it finds on the printed page, and only then call it done
 6. Page numbers (book page vs PDF page offsets) on everything.
 7. App changes: t21.py + Playwright screenshot before every push.
 Report findings + fixes to the user in one line each.
+- 10 Dec: r.py / r3.py cache bug — they cached renders as /tmp/L_<p>.png and /tmp/r_<p>.png, and other tools overwrote those,
+  so a render could show the WRONG page. Cache now in /home/claude/ans/cache_l3 and cache_ba. Always check the printed page header.
