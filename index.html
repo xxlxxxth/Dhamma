@@ -2,7 +2,7 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<!--build:20261210075934-->
+<!--build:20261210080627-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ဓမ္မ လေ့ကျင့်ခန်း</title>
 <meta property="og:type" content="website">
@@ -2867,7 +2867,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     tip(document.getElementById("cdt"), cdOn() ? "စာမေးပွဲ ကျန်ရက် ပြလိုက်ပါပြီ" : "စာမေးပွဲ ကျန်ရက် ဖျောက်လိုက်ပါပြီ", "a-drop");
     refresh();
   };
-  const BUILD = "20261210075934";
+  const BUILD = "20261210080627";
   let updChecked = 0;
   function updBarText(bar) {
     bar = bar || document.getElementById("updbar");
@@ -3140,6 +3140,44 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return { html: (s0 ? "…" : "") + esc(t.slice(s0, a)) + "<mark>" + esc(t.slice(a, b)) + "</mark>" + esc(t.slice(b, s1)) + (s1 < t.length ? "…" : ""), word: t.slice(a, b) };
   }
   const STOP = ["မေတ္တာ", "နိဗ္ဗာန်", "သောတာပန်", "ရတနသုတ်", "ဝိပဿနာ", "နီဝရဏ", "သစ္စာ", "ရဟန္တာ", "ပညာ", "သတိ", "ဈာန်", "ကံ"];
+  let SUG = null;
+  function sugFor(li) {
+    SUG = SUG || {};
+    if (SUG[li]) return SUG[li];
+    const L = DATA[li], ex = (L.exams || []).map((x) => x.qs.map((q) => q.q).join(" ")).join(" ");
+    const body = SIDX.filter((d) => d.li === li && d.kind !== "မေးခွန်းဟောင်း").map((d) => d.full).join(" ");
+    const cand = new Set(STOP);
+    (L.glossary || []).forEach((g) => String(g[0]).replace(/\s*\(.*?\)\s*/g, "").split(/\s*\/\s*/).forEach((w) => {
+      w = w.trim();
+      if (w && !/\s/.test(w) && w.length <= 18) cand.add(w);
+    }));
+    (L.vs || []).forEach((v) => [v[1], v[3]].forEach((w) => {
+      w = String(w).replace(/\s*\(.*?\)\s*/g, "").trim();
+      if (w && !/\s/.test(w) && w.length <= 18) cand.add(w);
+    }));
+    const cnt = (t, w) => {
+      let n = 0, i = 0;
+      while ((i = t.indexOf(w, i)) >= 0) {
+        n++;
+        i += w.length;
+      }
+      return n;
+    };
+    const hard = (w) => /[္ဿဉဏဋ-ဎဠဣ-ဪ]/.test(w);
+    const seen = /* @__PURE__ */ new Set(), sc = [...cand].filter((w) => skel(w).s.length >= 2 && (loose(w).length >= 3 || STOP.indexOf(w) >= 0)).map((w) => [w, cnt(ex, w) * 4 + cnt(body, w)]).filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).filter((x) => {
+      const k = loose(x[0]);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    const h = sc.filter((x) => hard(x[0])).slice(0, 16), e = sc.filter((x) => !hard(x[0])).slice(0, 4);
+    return SUG[li] = h.concat(e).map((x) => x[0]);
+  }
+  function sugHTML() {
+    const id = store.get("lastL", null), li = DATA.findIndex((x) => x.id === id);
+    const one = (i) => '<p class="shint" style="margin:2px 0 6px"><b>'.concat(esc(DATA[i].level), '</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">').concat(sugFor(i).map((w) => '<button class="chip" data-w="'.concat(esc(w), '">').concat(esc(w), "</button>")).join(""), "</div>");
+    return li >= 0 ? one(li) + '<button class="chip" id="soo" style="margin-bottom:12px">'.concat(esc(DATA[1 - li] ? DATA[1 - li].level : ""), " စကားလုံးများ ›</button>") : DATA.map((_, i) => one(i)).join("");
+  }
   let soOpen = false;
   function openSearch() {
     if (soOpen) return;
@@ -3150,7 +3188,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     so.id = "so";
     so.setAttribute("role", "dialog");
     so.setAttribute("aria-label", "ရှာဖွေရန်");
-    so.innerHTML = '<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>\n  <p class="shint">မှားရိုက်လည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်ရင် ကီးဘုတ်က 🎤 ကို နှိပ်ပြီး ပြောလည်း ရပါတယ်။ အောက်က ခေါင်းစဉ်ကိုလည်း နှိပ်နိုင်ပါတယ်။</p>\n  <div class="chips" id="soc">'.concat(STOP.map((w) => '<button class="chip" data-w="'.concat(esc(w), '">').concat(esc(w), "</button>")).join(""), '</div><div id="sor"></div>');
+    so.innerHTML = '<div class="soh"><button class="sox" id="sox" aria-label="ပိတ်မည်">‹</button><input id="soi" type="search" inputmode="search" autocomplete="off" placeholder="စကားလုံး ရိုက်ပါ" aria-label="ရှာမည့် စကားလုံး"></div>\n  <p class="shint">စာလုံးပေါင်း အနည်းငယ်လွဲနေလည်း အနီးစပ်ဆုံးကို ရှာပေးပါတယ်။ ရိုက်ရ ခက်တဲ့ စကားလုံးတွေကို အောက်မှာ နှိပ်ရုံပါပဲ။</p>\n  <div id="soc">'.concat(sugHTML(), '</div><div id="sor"></div>');
     document.body.appendChild(so);
     document.body.style.overflow = "hidden";
     try {
@@ -3196,11 +3234,21 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       clearTimeout(tm);
       tm = setTimeout(run, 180);
     };
-    so.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => {
-      inp.value = b.dataset.w;
-      lv = -1;
-      run();
-    });
+    const bindSug = () => {
+      so.querySelectorAll("#soc [data-w]").forEach((b) => b.onclick = () => {
+        inp.value = b.dataset.w;
+        lv = -1;
+        run();
+      });
+      const o = so.querySelector("#soo");
+      if (o) o.onclick = () => {
+        const id = store.get("lastL", null), li = DATA.findIndex((x) => x.id === id);
+        const j = 1 - li;
+        so.querySelector("#soc").innerHTML = '<p class="shint" style="margin:2px 0 6px"><b>'.concat(esc(DATA[j].level), '</b> — စာမေးပွဲမှာ မကြာခဏ ပါတဲ့ စကားလုံးများ</p><div class="chips">').concat(sugFor(j).map((w) => '<button class="chip" data-w="'.concat(esc(w), '">').concat(esc(w), "</button>")).join(""), "</div>");
+        bindSug();
+      };
+    };
+    bindSug();
     so.querySelector("#sox").onclick = () => closeSearch(true);
     setTimeout(() => inp.focus(), 50);
   }
